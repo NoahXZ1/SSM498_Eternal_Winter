@@ -25,11 +25,10 @@ void APlayerCharacter::BeginPlay()
 
 void APlayerCharacter::Move(const FInputActionInstance &Instance)
 {
-	FVector ForwardVector = GetActorForwardVector();
-	MovementDirection = Instance.GetValue().Get<FVector>();
+	MovementDirection = Instance.GetValue().Get<FVector>().RotateAngleAxis(GetActorRotation().Euler().Z, FVector::UpVector);
 	UE_LOG(LogInput, Log,
-		   TEXT("Vector forward: %s Vector movement: %s"),
-		   *ForwardVector.ToCompactString(),
+		   TEXT("Actor rotation: %s Vector movement: %s"),
+		   *GetActorRotation().Euler().ToCompactString(),
 		   *MovementDirection.ToCompactString());
 }
 
@@ -40,7 +39,7 @@ void APlayerCharacter::Tick(float DeltaTime)
 
 	FVector Location = GetActorLocation();
 
-	Location += GetActorForwardVector() * MovementDirection * (DeltaTime * MovementSpeed);
+	Location += MovementDirection * (DeltaTime * MovementSpeed);
 	SetActorLocation(Location);
 }
 
@@ -55,4 +54,6 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent *PlayerInputCom
 
 	UEnhancedInputComponent *Input = Cast<UEnhancedInputComponent>(PlayerInputComponent);
 	Input->BindAction(IA_Move, ETriggerEvent::Triggered, this, &APlayerCharacter::Move);
+
+	UE_LOG(LogInit, Log, TEXT("PlayerCharacter input initialized"));
 }

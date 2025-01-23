@@ -11,7 +11,7 @@
 #include "PlayerCharacter.generated.h"
 
 /**
- * @brief Main player controller.
+ * @brief Main player character.
  */
 UCLASS()
 class SSMUNREAL_API APlayerCharacter : public ACharacter
@@ -90,3 +90,4 @@ protected:
 	UInputAction *IA_Move;
 #pragma endregion
 };
+
