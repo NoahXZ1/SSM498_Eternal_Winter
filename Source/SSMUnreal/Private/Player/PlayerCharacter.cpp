@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "Player/PlayerCharacter.h"
+#include "CharacterMovementComponent.generated.h"
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -14,6 +15,7 @@ APlayerCharacter::APlayerCharacter()
 	Camera->bUsePawnControlRotation = true;
 
 	MovementSpeed = 100;
+	MovementAccel = 5;
 }
 
 // Called when the game starts or when spawned
@@ -25,11 +27,7 @@ void APlayerCharacter::BeginPlay()
 
 void APlayerCharacter::Move(const FInputActionInstance &Instance)
 {
-	MovementDirection = Instance.GetValue().Get<FVector>().RotateAngleAxis(GetActorRotation().Euler().Z, FVector::UpVector);
-	UE_LOG(LogInput, Log,
-		   TEXT("Actor rotation: %s Vector movement: %s"),
-		   *GetActorRotation().Euler().ToCompactString(),
-		   *MovementDirection.ToCompactString());
+	MovementDirection = Instance.GetValue().Get<FVector>();
 }
 
 // Called every frame
@@ -40,6 +38,8 @@ void APlayerCharacter::Tick(float DeltaTime)
 	FVector Location = GetActorLocation();
 
 	Location += MovementDirection * (DeltaTime * MovementSpeed);
+	// UCharacterMovementComponent *MovementComponent = GetCharacterMovement();
+	// MovementComponent->AddForce(MovementDirection * DeltaTime, NAME_None, true);
 	SetActorLocation(Location);
 }
 

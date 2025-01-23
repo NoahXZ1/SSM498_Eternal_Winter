@@ -66,10 +66,16 @@ protected:
 	FVector MovementDirection;
 
 	/**
-	 * @brief Speed of user-controlled movement.
+	 * @brief Maximum speed of user-controlled movement.
 	 */
 	UPROPERTY(EditAnywhere, Category = "EnhancedInput")
 	float MovementSpeed;
+
+	/**
+	 * @brief Acceleration of the movement.
+	 */
+	UPROPERTY(EditAnywhere, Category = "EnhancedInput")
+	float MovementAccel;
 
 	/**
 	 * @brief The player camera.
