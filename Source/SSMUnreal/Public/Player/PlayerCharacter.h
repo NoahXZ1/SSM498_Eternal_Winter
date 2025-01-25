@@ -3,10 +3,10 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
 #include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
-#include "EnhancedInputSubsystems.h"
-#include "EnhancedInputComponent.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
@@ -19,6 +19,7 @@ class SSMUNREAL_API APlayerCharacter : public ACharacter
 	GENERATED_BODY()
 
 #pragma region Methods
+
 public:
 	/**
 	 * @brief Sets default values for this character's properties.
@@ -29,16 +30,26 @@ public:
 protected:
 	/**
 	 * @brief Called when the game starts or when spawned.
-	 *
 	 */
 	virtual void BeginPlay() override;
 
 	/**
 	 * @brief Handle player movement axis.
-	 *
 	 * @param Instance The movement instance.
 	 */
-	void Move(const FInputActionInstance &Instance);
+	void PlayerMove(const FInputActionInstance& Instance);
+
+	/**
+	 * @brief Handle player jumping.
+	 * @param Instance The movement instance.
+	 */
+	void PlayerJump(const FInputActionInstance& Instance);
+
+	/**
+	 * @brief Handle player looking.
+	 * @param Instance The movement instance.
+	 */
+	void PlayerLook(const FInputActionInstance& Instance);
 
 public:
 	/**
@@ -53,47 +64,47 @@ public:
 	 *
 	 * @param PlayerInputComponent The player input data.
 	 */
-	virtual void SetupPlayerInputComponent(class UInputComponent *PlayerInputComponent) override;
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 #pragma endregion Methods
 
 #pragma region Variables
+
 protected:
 	/**
 	 * @brief Movement direction.
 	 */
-	UPROPERTY(VisibleInstanceOnly, Category = "EnhancedInput")
+	UPROPERTY(VisibleInstanceOnly, Category = "Input")
 	FVector MovementDirection;
 
 	/**
 	 * @brief Maximum speed of user-controlled movement.
 	 */
-	UPROPERTY(EditAnywhere, Category = "EnhancedInput")
+	UPROPERTY(EditAnywhere, Category = "Input")
 	float MovementSpeed;
-
-	/**
-	 * @brief Acceleration of the movement.
-	 */
-	UPROPERTY(EditAnywhere, Category = "EnhancedInput")
-	float MovementAccel;
 
 	/**
 	 * @brief The player camera.
 	 */
 	UPROPERTY(EditAnywhere)
-	UCameraComponent *Camera;
+	UCameraComponent* Camera;
 
 	/**
 	 * @brief MappingContext for player input.
 	 */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "EnhancedInput")
-	UInputMappingContext *InputMapping;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputMappingContext* InputMapping;
 
 	/**
 	 * @brief The input action for movement.
 	 */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "EnhancedInput")
-	UInputAction *IA_Move;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputAction* IA_Move;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputAction* IA_Jump;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputAction* IA_Look;
 #pragma endregion
 };
-
