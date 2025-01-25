@@ -8,6 +8,7 @@
 #include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
 #include "GameFramework/Character.h"
+#include "GameFramework/SpringArmComponent.h"
 #include "SkillTree/SkillType.h"
 #include "PlayerCharacter.generated.h"
 
@@ -64,6 +65,17 @@ protected:
 	 * @param Instance The movement instance.
 	 */
 	void PlayerLook(const FInputActionInstance& Instance);
+	
+	/**
+	 * @brief Handle player dash.
+	 * @param Instance The movement instance.
+	 */
+	void PlayerDash(const FInputActionInstance& Instance);
+
+	bool CanDash() const
+	{
+		return (DashTime <= 0 || DashCooldown < 0) && bDashAbilityEnabled;
+	}
 
 public:
 	/**
@@ -91,17 +103,47 @@ protected:
 	UPROPERTY(VisibleInstanceOnly, Category = "Input")
 	FVector MovementDirection;
 
+	UPROPERTY(VisibleInstanceOnly, Category = "Input")
+	FVector LookInput;
+
 	/**
 	 * @brief Maximum speed of user-controlled movement.
 	 */
-	UPROPERTY(EditAnywhere, Category = "Input")
-	float MovementSpeed;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	float MovementSpeed = 1000;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	float DashImpulse = 25;
+
+	/**
+	 * @brief How long to wait between dashes? If negative, no limit.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	float DashCooldown = 5;
+
+	/**
+	 * @brief How long till the player can dash again?
+	 */
+	UPROPERTY(VisibleInstanceOnly, Category = "Input")
+	float DashTime = 0;
 
 	/**
 	 * @brief The player camera.
 	 */
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera")
 	UCameraComponent* Camera;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
+	USpringArmComponent* SpringArm;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
+	FVector CameraTarget = FVector(0, 0, 1);
+
+	UPROPERTY(EditDefaultsOnly, Category = "Camera")
+	float MaxCameraPitch = 60;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Camera")
+	float MinCameraPitch = -60;
 
 	/**
 	 * @brief MappingContext for player input.
@@ -115,10 +157,36 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* IA_Move;
 
+	/**
+	 * @brief The input action for jumping.
+	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* IA_Jump;
 
+	/**
+	 * @brief The input action for looking around.
+	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* IA_Look;
+
+	/**
+	 * @brief The input action for dashing.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputAction* IA_Dash;
+
+	/**
+	 * @brief The input action to bring up the skill tree menu.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputAction* IA_Menu_SkillTree;
+
+#pragma region Skill Flags
+	/**
+	 * @brief Whether the dash skill has been unlocked.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Skill Flags")
+	bool bDashAbilityEnabled = false;
+#pragma endregion 
 #pragma endregion
 };

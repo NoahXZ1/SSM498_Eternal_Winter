@@ -3,24 +3,33 @@
 #include "Player/PlayerCharacter.h"
 
 // Sets default values
-APlayerCharacter::APlayerCharacter()
+APlayerCharacter::APlayerCharacter(): DashImpulse(25)
 {
 	// Set this character to call Tick() every frame. You can turn this off to
 	// improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Player Camera"));
-	Camera->SetupAttachment(RootComponent);
-	Camera->bUsePawnControlRotation = true;
+	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("Spring Arm"));
 
-	MovementSpeed = 100;
+	GetMesh()->SetupAttachment(SpringArm);
+	SpringArm->SetupAttachment(RootComponent);
+	Camera->SetupAttachment(SpringArm, USpringArmComponent::SocketName);
+
+	Camera->bUsePawnControlRotation = true;
+	SpringArm->SetRelativeLocationAndRotation(FVector(0.0f, 0.0f, 50.0f), FRotator(-60.0f, 0.0f, 0.0f));
+	SpringArm->TargetArmLength = 400.f;
+	SpringArm->bEnableCameraLag = true;
+	SpringArm->CameraLagSpeed = 3.0f;
+
+	AutoPossessPlayer = EAutoReceiveInput::Player0;
 }
 
 APlayerCharacter* APlayerCharacter::GetPrimaryPlayerCharacter(const UWorld* World)
 {
 	if (const APlayerController* Control = GEngine->GetFirstLocalPlayerController(World); Control != nullptr)
 		return Cast<APlayerCharacter>(Control->GetPawn());
-		
+
 	return nullptr;
 }
 
@@ -37,7 +46,7 @@ void APlayerCharacter::AcceptSkill(const ESkillType Skill)
 	case SpeedBoost2:
 		break;
 	case DashAbility:
-		// DashAbilityEnabled = true;
+		bDashAbilityEnabled = true;
 		break;
 	}
 }
@@ -58,21 +67,49 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 {
 	// Use the default jumping function that's provided.
-	const FVector JumpInput = Instance.GetValue().Get<FVector>();
-	if (JumpInput.X > 0)
+	const bool JumpInput = Instance.GetValue().Get<bool>();
+	if (JumpInput)
 		Jump();
 	else
 		StopJumping();
 
-	UE_LOG(LogInput, Log, TEXT("Recieved jump input: %s"), *JumpInput.ToString());
-	UE_LOG(LogTemp, Log, TEXT("%s"), *GetPrimaryPlayerCharacter(GetWorld())->GetName())
+	UE_LOG(LogInput, Log, TEXT("Recieved jump input: %s"), (JumpInput ? TEXT("True") : TEXT("False")));
+	// UE_LOG(LogTemp, Log, TEXT("%s"), *GetPrimaryPlayerCharacter(GetWorld())->GetName())
+
+	if (JumpInput && CanJump())
+	{
+		// Handle jumping.
+		// JumpCurrentCount++;
+		// LaunchCharacter(FVector::UpVector * 500, false, true);
+		Jump();
+		UE_LOG(LogInput, Log, TEXT("Performing jump"));
+	}
 }
 
 void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 {
-	const FVector LookInput = Instance.GetValue().Get<FVector>();
-
+	LookInput = Instance.GetValue().Get<FVector>();
 	UE_LOG(LogInput, Log, TEXT("Recieved look input: %s"), *LookInput.ToString());
+}
+
+void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
+{
+	if (bDashAbilityEnabled)
+	{
+		const bool DashInput = Instance.GetValue().Get<bool>();
+		
+		UE_LOG(LogInput, Log, TEXT("Recieved dash input: %s"), (DashInput ? TEXT("True") : TEXT("False")));
+
+		if (DashInput && CanDash())
+		{
+			// Do dash.
+			const FVector DashDirection = MovementDirection.IsNearlyZero() ? GetActorForwardVector() : MovementDirection;
+			LaunchCharacter(DashDirection * DashImpulse, true, true);
+			DashTime = DashCooldown;
+			UE_LOG(LogInput, Log, TEXT("Dash successful"));
+		}
+
+	}
 }
 
 // Called every frame
@@ -94,17 +131,21 @@ void APlayerCharacter::Tick(const float DeltaTime)
 		UE_LOG(LogTemp, Log, TEXT("Player Movement: %s"), *(MovementDirection.ToString()));
 	}
 
-	if (CanJump())
+	if (bDashAbilityEnabled && DashTime > 0)
 	{
-		// Handle jumping.
-		JumpCurrentCount++;
-		GetMesh()->AddImpulse(FVector::UpVector * 100000);
+		// Handle dashing cooldown.
+		DashTime -= DeltaTime;
+		UE_LOG(LogTemp, Log, TEXT("Dash Timer: %f"), DashTime);
 	}
+
+	// Handle looking.
+	AddControllerYawInput(LookInput.X);
+	AddControllerPitchInput(LookInput.Y);
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
-	APlayerController* PlayerController = Cast<APlayerController>(GetController());
+	const APlayerController* PlayerController = Cast<APlayerController>(GetController());
 
 	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(
 		PlayerController->GetLocalPlayer());
@@ -116,6 +157,10 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 	Input->BindAction(IA_Move, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerMove);
 	Input->BindAction(IA_Jump, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerJump);
 	Input->BindAction(IA_Look, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerLook);
+	Input->BindAction(IA_Dash, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerDash);
+
+	// Once skill tree is implemented, overwrite the following line to bind control to the menu.
+	// Input->BindAction(IA_Menu_SkillTree, ETriggerEvent::Triggered, SkillTree, &SkillTree::MenuOpenSkillTree);
 
 	UE_LOG(LogInit, Log, TEXT("PlayerCharacter input initialized"));
 }
