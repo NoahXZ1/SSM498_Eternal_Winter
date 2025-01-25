@@ -16,6 +16,32 @@ APlayerCharacter::APlayerCharacter()
 	MovementSpeed = 100;
 }
 
+APlayerCharacter* APlayerCharacter::GetPrimaryPlayerCharacter(const UWorld* World)
+{
+	if (const APlayerController* Control = GEngine->GetFirstLocalPlayerController(World); Control != nullptr)
+		return Cast<APlayerCharacter>(Control->GetPawn());
+		
+	return nullptr;
+}
+
+void APlayerCharacter::AcceptSkill(const ESkillType Skill)
+{
+	switch (Skill)
+	{
+	case HealthBoost1:
+		break;
+	case HealthBoost2:
+		break;
+	case SpeedBoost1:
+		break;
+	case SpeedBoost2:
+		break;
+	case DashAbility:
+		// DashAbilityEnabled = true;
+		break;
+	}
+}
+
 // Called when the game starts or when spawned
 void APlayerCharacter::BeginPlay()
 {
@@ -39,6 +65,7 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 		StopJumping();
 
 	UE_LOG(LogInput, Log, TEXT("Recieved jump input: %s"), *JumpInput.ToString());
+	UE_LOG(LogTemp, Log, TEXT("%s"), *GetPrimaryPlayerCharacter(GetWorld())->GetName())
 }
 
 void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
@@ -60,7 +87,7 @@ void APlayerCharacter::Tick(const float DeltaTime)
 		FVector CurrentLocation = GetActorLocation();
 		const FTransform Transform = GetTransform();
 		const FVector WorldMoveDirection = Transform.TransformVector(MovementDirection);
-				
+
 		CurrentLocation += WorldMoveDirection * MovementSpeed * DeltaTime;
 		SetActorLocation(CurrentLocation);
 

@@ -8,6 +8,7 @@
 #include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
 #include "GameFramework/Character.h"
+#include "SkillTree/SkillType.h"
 #include "PlayerCharacter.generated.h"
 
 /**
@@ -23,9 +24,22 @@ class SSMUNREAL_API APlayerCharacter : public ACharacter
 public:
 	/**
 	 * @brief Sets default values for this character's properties.
-	 *
 	 */
 	APlayerCharacter();
+
+	/**
+	 * @brief Attempts to obtain the primary PlayerCharacter in the game world.
+	 * @param World The world in which to retrieve the player from.
+	 * @return The primary player, if found. Otherwise, nullptr.
+	 */
+	static APlayerCharacter* GetPrimaryPlayerCharacter(const UWorld* World);
+
+	/**
+	 * @brief Accepts some skill from the skill tree. You can get the PlayerCharacter with the GetPrimaryPlayerCharacter
+	 * command.
+	 * @param Skill The SkillType being obtained by the player.
+	 */
+	void AcceptSkill(const ESkillType Skill);
 
 protected:
 	/**
