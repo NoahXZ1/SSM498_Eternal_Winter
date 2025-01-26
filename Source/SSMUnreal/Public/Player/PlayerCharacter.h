@@ -65,7 +65,7 @@ protected:
 	 * @param Instance The movement instance.
 	 */
 	void PlayerLook(const FInputActionInstance& Instance);
-	
+
 	/**
 	 * @brief Handle player dash.
 	 * @param Instance The movement instance.
@@ -97,21 +97,36 @@ public:
 #pragma region Variables
 
 protected:
+#pragma region Member Variables
 	/**
-	 * @brief Movement direction.
+	 * @brief Movement input.
 	 */
 	UPROPERTY(VisibleInstanceOnly, Category = "Input")
-	FVector MovementDirection;
+	FVector MoveInput;
 
+	/**
+	 * @brief Camera pan input.
+	 */
 	UPROPERTY(VisibleInstanceOnly, Category = "Input")
 	FVector LookInput;
 
+	/**
+	 * @brief How long till the player can dash again?
+	 */
+	UPROPERTY(VisibleInstanceOnly, Category = "Input")
+	float DashTime = 0;
+#pragma endregion
+
+#pragma region Settings
 	/**
 	 * @brief Maximum speed of user-controlled movement.
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
 	float MovementSpeed = 1000;
 
+	/**
+	 * @brief Impulse given to the dash movement.
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
 	float DashImpulse = 25;
 
@@ -122,10 +137,43 @@ protected:
 	float DashCooldown = 5;
 
 	/**
-	 * @brief How long till the player can dash again?
+	 * @brief Maximum pitch of the camera, in degrees.
 	 */
-	UPROPERTY(VisibleInstanceOnly, Category = "Input")
-	float DashTime = 0;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
+	float MaxCameraPitch = 60;
+
+	/**
+	 * @brief Minimum pitch of the camera, in degrees.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
+	float MinCameraPitch = -60;
+
+	/**
+	 * @brief Camera sensitivity for the Yaw and Pitch (x, y).
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
+	FVector2D CameraSensitivity = FVector2D(0.1f, 0.1f);
+
+	/**
+	 * @brief Ending position where the camera arm ends (where the camera is attached to).
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
+	FVector CameraArmLocation = FVector(0.0f, 0.0f, 50.0f);
+
+	/**
+	 * @brief Rotation of the camera arm.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
+	FRotator CameraArmRotation = FRotator(-60.0f, 0.0f, 0.0f);
+
+#pragma region Skill Flags
+	/**
+	 * @brief Whether the dash skill has been unlocked.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Skill Flags")
+	bool bDashAbilityEnabled = false;
+#pragma endregion
+#pragma endregion
 
 	/**
 	 * @brief The player camera.
@@ -133,17 +181,11 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera")
 	UCameraComponent* Camera;
 
+	/**
+	 * @brief Spring arm controlling the camera.
+	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
 	USpringArmComponent* SpringArm;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
-	FVector CameraTarget = FVector(0, 0, 1);
-
-	UPROPERTY(EditDefaultsOnly, Category = "Camera")
-	float MaxCameraPitch = 60;
-
-	UPROPERTY(EditDefaultsOnly, Category = "Camera")
-	float MinCameraPitch = -60;
 
 	/**
 	 * @brief MappingContext for player input.
@@ -180,13 +222,5 @@ protected:
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* IA_Menu_SkillTree;
-
-#pragma region Skill Flags
-	/**
-	 * @brief Whether the dash skill has been unlocked.
-	 */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Skill Flags")
-	bool bDashAbilityEnabled = false;
-#pragma endregion 
 #pragma endregion
 };

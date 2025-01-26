@@ -2,6 +2,9 @@
 
 #include "Player/PlayerCharacter.h"
 
+#include "Extensions/VectorExt.h"
+#include "Extensions/VectorExt.h"
+
 // Sets default values
 APlayerCharacter::APlayerCharacter(): DashImpulse(25)
 {
@@ -9,15 +12,18 @@ APlayerCharacter::APlayerCharacter(): DashImpulse(25)
 	// improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
+	// Create components.
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Player Camera"));
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("Spring Arm"));
 
-	GetMesh()->SetupAttachment(SpringArm);
-	SpringArm->SetupAttachment(RootComponent);
+	// Attach components.
+	GetMesh()->SetupAttachment(RootComponent);
+	SpringArm->SetupAttachment(GetMesh());
 	Camera->SetupAttachment(SpringArm, USpringArmComponent::SocketName);
 
+	// Assign variables for components/
 	Camera->bUsePawnControlRotation = true;
-	SpringArm->SetRelativeLocationAndRotation(FVector(0.0f, 0.0f, 50.0f), FRotator(-60.0f, 0.0f, 0.0f));
+	SpringArm->SetRelativeLocationAndRotation(CameraArmLocation, CameraArmRotation);
 	SpringArm->TargetArmLength = 400.f;
 	SpringArm->bEnableCameraLag = true;
 	SpringArm->CameraLagSpeed = 3.0f;
@@ -60,8 +66,8 @@ void APlayerCharacter::BeginPlay()
 
 void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 {
-	MovementDirection = Instance.GetValue().Get<FVector>();
-	UE_LOG(LogInput, Log, TEXT("Recieved move input: %s"), *MovementDirection.ToString());
+	MoveInput = Instance.GetValue().Get<FVector>();
+	UE_LOG(LogInput, Log, TEXT("Recieved move input: %s"), *MoveInput.ToString());
 }
 
 void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
@@ -74,13 +80,10 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 		StopJumping();
 
 	UE_LOG(LogInput, Log, TEXT("Recieved jump input: %s"), (JumpInput ? TEXT("True") : TEXT("False")));
-	// UE_LOG(LogTemp, Log, TEXT("%s"), *GetPrimaryPlayerCharacter(GetWorld())->GetName())
 
 	if (JumpInput && CanJump())
 	{
 		// Handle jumping.
-		// JumpCurrentCount++;
-		// LaunchCharacter(FVector::UpVector * 500, false, true);
 		Jump();
 		UE_LOG(LogInput, Log, TEXT("Performing jump"));
 	}
@@ -89,6 +92,7 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 {
 	LookInput = Instance.GetValue().Get<FVector>();
+	LookInput = LookInput * VectorExt::ToVector3(CameraSensitivity);
 	UE_LOG(LogInput, Log, TEXT("Recieved look input: %s"), *LookInput.ToString());
 }
 
@@ -97,18 +101,18 @@ void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 	if (bDashAbilityEnabled)
 	{
 		const bool DashInput = Instance.GetValue().Get<bool>();
-		
+
 		UE_LOG(LogInput, Log, TEXT("Recieved dash input: %s"), (DashInput ? TEXT("True") : TEXT("False")));
 
 		if (DashInput && CanDash())
 		{
 			// Do dash.
-			const FVector DashDirection = MovementDirection.IsNearlyZero() ? GetActorForwardVector() : MovementDirection;
+			const FVector DashDirection =
+				MoveInput.IsNearlyZero() ? GetActorForwardVector() : MoveInput;
 			LaunchCharacter(DashDirection * DashImpulse, true, true);
 			DashTime = DashCooldown;
 			UE_LOG(LogInput, Log, TEXT("Dash successful"));
 		}
-
 	}
 }
 
@@ -118,17 +122,17 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	Super::Tick(DeltaTime);
 	CheckJumpInput(DeltaTime);
 
-	if (!MovementDirection.IsNearlyZero())
+	if (!MoveInput.IsNearlyZero())
 	{
 		// Handle movement.
 		FVector CurrentLocation = GetActorLocation();
 		const FTransform Transform = GetTransform();
-		const FVector WorldMoveDirection = Transform.TransformVector(MovementDirection);
+		const FVector WorldMoveDirection = Transform.TransformVector(MoveInput);
 
 		CurrentLocation += WorldMoveDirection * MovementSpeed * DeltaTime;
 		SetActorLocation(CurrentLocation);
 
-		UE_LOG(LogTemp, Log, TEXT("Player Movement: %s"), *(MovementDirection.ToString()));
+		UE_LOG(LogTemp, Log, TEXT("Player Movement: %s"), *(MoveInput.ToString()));
 	}
 
 	if (bDashAbilityEnabled && DashTime > 0)
@@ -139,8 +143,13 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	}
 
 	// Handle looking.
-	AddControllerYawInput(LookInput.X);
-	AddControllerPitchInput(LookInput.Y);
+	FRotator Rotation = GetActorRotation();
+	Rotation.Yaw += LookInput.X;
+	SetActorRotation(Rotation);
+
+	Rotation = SpringArm->GetComponentRotation();
+	Rotation.Pitch = FMath::ClampAngle(Rotation.Pitch + LookInput.Y, MinCameraPitch, MaxCameraPitch);
+	SpringArm->SetWorldRotation(Rotation);
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
