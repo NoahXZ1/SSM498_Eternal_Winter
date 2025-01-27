@@ -2,5 +2,22 @@
 tags:
   - Register
 ---
-## Outside resources
+## Outside Resources
+
+Art
 - 
+
+Audio
+- 
+  
+Design
+- 
+
+Programing
+- 
+  
+Other
+- 
+
+
+

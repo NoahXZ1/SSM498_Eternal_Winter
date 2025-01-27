@@ -1,11 +1,12 @@
 ---
 tags:
   - ProjectManagement/People
-rgb: 0, 0, 255
+rgb: 128, 128, 128
 role: 
 portfolio: 
 picture: 
-discord-username:
+discord-username: 
+Pronouns:
 ---
 %% Ordered list of professional priorities (1 is highest priority) during the duration of this project. %%
 1. THIS "PERSON" CANNOT BE DELETED FROM THE PROJECT (it messes up the functionality of the Project page if this is deleted)
