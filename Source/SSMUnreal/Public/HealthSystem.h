@@ -1,0 +1,46 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Components/ActorComponent.h"
+#include "HealthSystem.generated.h"
+
+DECLARE_EVENT(UHealthSystem, FOnDeath)
+
+/// <summary>
+/// A class for handling health.
+/// </summary>
+UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+class SSMUNREAL_API UHealthSystem : public UActorComponent
+{
+	GENERATED_BODY()
+
+public:	
+	// Sets default values for this component's properties
+	UHealthSystem();
+	// max health
+	UPROPERTY(EditInstanceOnly)
+	uint8 maxHealth;
+	// current health
+	UPROPERTY(EditInstanceOnly)
+	uint8 curHealth;
+
+	// Death Event
+	FOnDeath OnDeath;
+
+
+protected:
+	// Called when the game starts
+	virtual void BeginPlay() override;
+
+public:	
+	// Called every frame
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+
+	// Taking Damage
+	UFUNCTION(BlueprintCallable)
+	void TakeDamage(uint8 dmg);
+
+	void TriggerDeath();
+};
