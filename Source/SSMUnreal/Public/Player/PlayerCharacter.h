@@ -72,10 +72,19 @@ protected:
 	 */
 	void PlayerDash(const FInputActionInstance& Instance);
 
+	/**
+	 * @return Whether the player can perform a dash at any given moment.
+	 */
 	bool CanDash() const
 	{
 		return (DashTime <= 0 || DashCooldown < 0) && bDashAbilityEnabled;
 	}
+
+	/**
+	 * @brief Handle player primary attack.
+	 * @param Instance The movement instance.
+	 */
+	void PlayerAttackPrimary(const FInputActionInstance& Instance);
 
 public:
 	/**
@@ -216,6 +225,12 @@ protected:
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* IA_Dash;
+
+	/**
+	 * @brief The input action for primary attacks.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputAction* IA_AttackPrimary;
 
 	/**
 	 * @brief The input action to bring up the skill tree menu.

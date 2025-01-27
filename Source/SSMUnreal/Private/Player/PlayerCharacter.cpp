@@ -116,6 +116,11 @@ void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 	}
 }
 
+void APlayerCharacter::PlayerAttackPrimary(const FInputActionInstance& Instance)
+{
+	
+}
+
 // Called every frame
 void APlayerCharacter::Tick(const float DeltaTime)
 {
@@ -167,6 +172,7 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 	Input->BindAction(IA_Jump, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerJump);
 	Input->BindAction(IA_Look, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerLook);
 	Input->BindAction(IA_Dash, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerDash);
+	Input->BindAction(IA_AttackPrimary, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerAttackPrimary);
 
 	// Once skill tree is implemented, overwrite the following line to bind control to the menu.
 	// Input->BindAction(IA_Menu_SkillTree, ETriggerEvent::Triggered, SkillTree, &SkillTree::MenuOpenSkillTree);
