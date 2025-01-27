@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Draugr Combat Design
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Maher Fawaz]]"
 Due-Date: 2025-01-27T10:20:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
