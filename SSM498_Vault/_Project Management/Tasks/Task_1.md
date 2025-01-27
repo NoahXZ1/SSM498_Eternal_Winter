@@ -1,14 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Status: To Do
+Task Name: Unreal Set-Up
+Status: Done
 Assignee:
   - "[[@Cameron Otten]]"
 Due-Date: 2025-01-16T10:20:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: 
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -25,6 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
+**Unreal Set-Up**
 Set up the gitlab repo and unreal project
 
 ### Recommended Approach
@@ -203,3 +205,4 @@ button.addEventListener('click', async () => {
 });
 ```
 ## Notes
+I'm not sure how many hours you expected this task to take, please update the Hours-Estimated property based on your expectations for the task - Cat

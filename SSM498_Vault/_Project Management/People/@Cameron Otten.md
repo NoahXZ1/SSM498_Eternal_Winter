@@ -1,11 +1,11 @@
 ---
 tags:
   - ProjectManagement/People
-rgb: 0, 0, 255
+rgb: 0,128,0
 role: 
 portfolio: 
-picture: 
-discord-username:
+discord-username: 
+Pronouns:
 ---
 ## Personal Goals
 %% Ordered list of professional priorities (1 is highest priority) during the duration of this project. %%

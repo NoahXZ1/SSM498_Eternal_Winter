@@ -5,24 +5,10 @@ Project-Start: 2024-12-01T06:00:00
 Project-End: 2025-05-01T23:59:00
 UnityEngineVersion: Unreal Version 5.5.1
 ---
-## Meet the Team
-```dataviewjs
-const pages = dv.pages('#ProjectManagement/People')
-	.filter(page => page.file.name != '@Test Person' && page.file.name != 'People_Template')
-	.sort(function(a,b){return a.file.role - b})
-
-pages.forEach(page => {
-	if (page.picture) {
-		dv.header(3, dv.fileLink(page.file.name) + ": " + page.role);
-		dv.paragraph(page.portfolio)
-		dv.paragraph('!' + page.picture);
-	}
-})
-```
 ## Project Details
 > Check out the [[MASTER DESIGN DOC|Master Design Document (MASTER DOC)]] for more design details
 
-Unity Engine Version: `INPUT[text(showcase):UnityEngineVersion]`
+Engine Version: `INPUT[text(showcase):UnityEngineVersion]`
 
 ```dataviewjs
 dv.header(3, 'Sprints')

@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/People
-rgb: 0, 0, 255
+rgb: 199,21,133
 role: 
 portfolio: 
-picture: 
-discord-username:
+discord-username: 
+Pronouns: She/They
 ---
 %% Ordered list of professional priorities (1 is highest priority) during the duration of this project. %%
-1. EXAMPLE GOAL: EARN 12 STRIKES AND GET KICKED OFF THE TEAM
+1. Get more experience tracking sprints and managing scope
 ## Time Invested
 ```dataviewjs
 // Function to get the resolved page path from a link

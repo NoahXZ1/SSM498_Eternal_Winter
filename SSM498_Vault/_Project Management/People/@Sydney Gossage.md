@@ -1,11 +1,11 @@
 ---
 tags:
   - ProjectManagement/People
-rgb: 0, 0, 255
+rgb: 255,105,180
 role: 
 portfolio: 
-picture: 
-discord-username:
+discord-username: 
+Pronouns:
 ---
 %% Ordered list of professional priorities (1 is highest priority) during the duration of this project. %%
 1. EXAMPLE GOAL: EARN 12 STRIKES AND GET KICKED OFF THE TEAM
