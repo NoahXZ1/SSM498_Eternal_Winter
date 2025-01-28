@@ -71,7 +71,7 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 
 	const FTransform Transform = GetTransform();
 	const FVector WorldMoveDirection = Transform.TransformVector(MoveInput);
-	
+
 	GetCharacterMovement()->AddInputVector(WorldMoveDirection);
 	UE_LOG(LogInput, Log, TEXT("Recieved move input: %s"), *MoveInput.ToString());
 }
@@ -114,7 +114,8 @@ void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 		{
 			// Do dash.
 			const FVector DashDirection =
-				MoveInput.IsNearlyZero() ? GetActorForwardVector() : MoveInput;
+				MoveInput.IsNearlyZero() ? GetActorForwardVector() : GetTransform().TransformVector(MoveInput);
+
 			LaunchCharacter(DashDirection * DashImpulse, true, true);
 			DashTime = DashCooldown;
 			UE_LOG(LogInput, Log, TEXT("Dash successful"));
