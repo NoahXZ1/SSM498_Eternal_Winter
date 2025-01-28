@@ -4,6 +4,7 @@
 
 #include "Extensions/VectorExt.h"
 #include "Extensions/VectorExt.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 // Sets default values
 APlayerCharacter::APlayerCharacter(): DashImpulse(25)
@@ -62,13 +63,16 @@ void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	UE_LOG(LogInit, Log, TEXT("PlayerCharacter initialized"));
-
-	UClass* Shit = GetMesh()->GetAnimClass();
 }
 
 void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 {
 	MoveInput = Instance.GetValue().Get<FVector>();
+
+	const FTransform Transform = GetTransform();
+	const FVector WorldMoveDirection = Transform.TransformVector(MoveInput);
+	
+	GetCharacterMovement()->AddInputVector(WorldMoveDirection);
 	UE_LOG(LogInput, Log, TEXT("Recieved move input: %s"), *MoveInput.ToString());
 }
 
@@ -127,19 +131,6 @@ void APlayerCharacter::Tick(const float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 	CheckJumpInput(DeltaTime);
-
-	if (!MoveInput.IsNearlyZero())
-	{
-		// Handle movement.
-		FVector CurrentLocation = GetActorLocation();
-		const FTransform Transform = GetTransform();
-		const FVector WorldMoveDirection = Transform.TransformVector(MoveInput);
-
-		CurrentLocation += WorldMoveDirection * MovementSpeed * DeltaTime;
-		SetActorLocation(CurrentLocation);
-
-		UE_LOG(LogTemp, Log, TEXT("Player Movement: %s"), *(MoveInput.ToString()));
-	}
 
 	if (bDashAbilityEnabled && DashTime > 0)
 	{

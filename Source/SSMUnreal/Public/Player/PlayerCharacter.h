@@ -128,12 +128,6 @@ protected:
 
 #pragma region Settings
 	/**
-	 * @brief Maximum speed of user-controlled movement.
-	 */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
-	float MovementSpeed = 1000;
-
-	/**
 	 * @brief Impulse given to the dash movement.
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
@@ -184,6 +178,7 @@ protected:
 #pragma endregion
 #pragma endregion
 
+#pragma region References
 	/**
 	 * @brief The player camera.
 	 */
@@ -237,5 +232,6 @@ protected:
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* IA_Menu_SkillTree;
+#pragma endregion
 #pragma endregion
 };
