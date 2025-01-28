@@ -62,6 +62,8 @@ void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	UE_LOG(LogInit, Log, TEXT("PlayerCharacter initialized"));
+
+	UClass* Shit = GetMesh()->GetAnimClass();
 }
 
 void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
@@ -118,7 +120,6 @@ void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 
 void APlayerCharacter::PlayerAttackPrimary(const FInputActionInstance& Instance)
 {
-	
 }
 
 // Called every frame
