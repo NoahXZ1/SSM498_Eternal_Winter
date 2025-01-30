@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_Project Management/Tasks/Task_17.md",
+                "file": "_Project Management/People/@Yixi Knapp.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Task_17"
+              "title": "@Yixi Knapp"
             }
           },
           {
@@ -31,7 +31,8 @@
               "title": "Calendar"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -177,8 +178,20 @@
       "obsidian-full-calendar:Open Full Calendar": false
     }
   },
-  "active": "c1960b66a01706e0",
+  "active": "b3333110c553c91a",
   "lastOpenFiles": [
+    "_Project Management/People/@Tianjian (Travis) He.md",
+    "_Project Management/People/@Ryan Chang.md",
+    "_Project Management/People/@Maher Fawaz.md",
+    "_Project Management/People/@Qixuan (Mark) Huang.md",
+    "_Project Management/Tasks/Task_14.md",
+    "_Project Management/People/@Xunzhuo (Noah) Zhang.md",
+    "_Project Management/People/@Claire Oselador.md",
+    "_Project Management/People/@Cat Start.md",
+    "_Project Management/People/@Cameron Otten.md",
+    "__Vault Management/Templates/Task_Template.md",
+    "__Vault Management/Templates/People_Template.md",
+    "_Project Management/Tasks/Task_17.md",
     "_Project Management/Tasks/Task_16.md",
     "_Project Management/Tasks/Task_15.md",
     "_Project Management/Tasks/Task_6.md",
@@ -187,24 +200,12 @@
     "_Project Management/Tasks/Task_3.md",
     "_Project Management/Tasks/Task_2.md",
     "_Project Management/Tasks/Task_1.md",
-    "_Project Management/Tasks/Task_17.md",
-    "_Project Management/Tasks/Task_14.md",
     "_Project Management/Tasks/Task_13.md",
     "_Project Management/Tasks/Task_12.md",
     "_Project Management/Tasks/Task_11.md",
     "_Project Management/Tasks/Task_10.md",
     "_Project Management/Tasks/Task_9.md",
     "_Project Management/Tasks/Task_8.md",
-    "_Project Management/Tasks/Task_7.md",
-    "_Project Management/Sprints/Sprint_1.md",
-    "_Project Management/Events/2025-02-20 Sprint 2 Deadline.md",
-    "_Project Management/Sprints/Sprint_2.md",
-    "_Project Management/_Project.md",
-    "_Project Management/People/@Maher Fawaz.md",
-    "_Project Management/People/@Xunzhuo (Noah) Zhang.md",
-    "_Project Management/People/@Ryan Chang.md",
-    "_Project Management/People/@Cameron Otten.md",
-    "_Project Management/Events/2025-01-30 Sprint 1 Deadline.md",
     "_Project Management/Organization Chart.canvas",
     "Resources/People Pics/DemoPerson.png",
     "_Project Management/Events",
