@@ -3,6 +3,8 @@
 
 # Visual Studio Code files
 .vscode/
+.ignore
+SSMUnreal.code-workspace
 
 # Obsidian user-specific files
 SSM498_Vault/.obsidian/app.json
