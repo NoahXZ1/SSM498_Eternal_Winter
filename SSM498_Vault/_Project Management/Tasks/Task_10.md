@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Level Blockout
-Status: To Do
+Status: In Progress
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-02-05T00:00:00
-Hours-Estimated: 
+Hours-Estimated: 20
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -26,6 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
+Level Design Documents link : https://docs.google.com/document/d/1T5Z_wqQFiwlpnZSX8o9uJ7G_Sklh1poQW3glLiMNaZQ/edit?usp=drive_link
 **Level Blockout**
 - Demo all enemy interactions
 - Demo all player movement options
@@ -33,7 +34,8 @@ if (pages.length > 0) {
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
-
+Find more refs on pinterest/artstation/games/movies...
+Finish the Level Design Documents before starting the block to make sure we figured out what kind of level we want.
 ## Work Log
 ```dataviewjs
 // Function to get the resolved page path from a link
@@ -208,3 +210,4 @@ button.addEventListener('click', async () => {
 ```
 ## Notes
 Please update the Hours-Estimated property based on how long you expect this task to take - Cat
+1/31 9:12 ~ 11:00 A.M. Update the LDD, Try to do some blockout tonight - M.H

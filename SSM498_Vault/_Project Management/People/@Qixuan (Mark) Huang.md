@@ -2,13 +2,16 @@
 tags:
   - ProjectManagement/People
 rgb: " 148,0,211"
-role: 
-portfolio: 
+role: Level Designer
+portfolio: https://drive.google.com/file/d/1RlTQxivIuWv4CLVt5z2dDgQqMyIa3i_8/view?usp=drive_link
 discord-username: 
 Pronouns:
 ---
 %% Ordered list of professional priorities (1 is highest priority) during the duration of this project. %%
-1. EXAMPLE GOAL: EARN 12 STRIKES AND GET KICKED OFF THE TEAM
+1. Level Design : Blockout , show scripts(not programming works).
+2. Gameplay Design : Levels might need some puzzles.
+3. Narrative Design : Try my best to make the story more interesting.
+4. 3D Art : If our lead artist really need help, I can do some PBR 3D modelling.
 ## Time Invested
 ```dataviewjs
 // Function to get the resolved page path from a link
