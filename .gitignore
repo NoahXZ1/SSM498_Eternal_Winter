@@ -5,7 +5,7 @@
 .vscode/
 
 # Obsidian user-specific files
-.obsidian/appearance.json
+*/.obsidian/appearance.json
 
 # Compiled Object files
 *.slo

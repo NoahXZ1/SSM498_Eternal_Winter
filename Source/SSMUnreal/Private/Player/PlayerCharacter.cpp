@@ -123,6 +123,11 @@ void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 	}
 }
 
+void APlayerCharacter::PlayerSlide(const FInputActionInstance& Instance)
+{
+	
+}
+
 void APlayerCharacter::PlayerAttackPrimary(const FInputActionInstance& Instance)
 {
 }

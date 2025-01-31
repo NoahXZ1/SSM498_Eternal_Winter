@@ -73,6 +73,12 @@ protected:
 	void PlayerDash(const FInputActionInstance& Instance);
 
 	/**
+	 * @brief Handle player slides.
+	 * @param Instance The movement instance.
+	 */
+	void PlayerSlide(const FInputActionInstance& Instance);
+
+	/**
 	 * @return Whether the player can perform a dash at any given moment.
 	 */
 	bool CanDash() const
@@ -127,6 +133,15 @@ protected:
 #pragma endregion
 
 #pragma region Settings
+	/**
+	 * @brief Maximum sprint speed.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character Movement: Walking", meta=(Units="cm/s"))
+	float MaxSprintSpeed = 900;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character Movement: Walking", meta=(Units="cm/s"))
+	float MaxSlideSpeed = 1800;
+	
 	/**
 	 * @brief Impulse given to the dash movement.
 	 */
@@ -220,6 +235,12 @@ protected:
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* IA_Dash;
+
+	/**
+	 * @brief The input action for sliding.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputAction* IA_Slide;
 
 	/**
 	 * @brief The input action for primary attacks.
