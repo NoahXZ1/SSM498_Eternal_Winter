@@ -3,6 +3,26 @@
 
 # Visual Studio Code files
 .vscode/
+.ignore
+SSMUnreal.code-workspace
+
+# Obsidian user-specific files
+SSM498_Vault/.obsidian/app.json
+SSM498_Vault/.obsidian/appearance.json
+SSM498_Vault/.obsidian/canvas.json
+SSM498_Vault/.obsidian/command-palette.json
+SSM498_Vault/.obsidian/core-plugins-migration.json
+SSM498_Vault/.obsidian/graph.json
+SSM498_Vault/.obsidian/workspace.json
+SSM498_Vault/.makemd/fileCache.mdc
+SSM498_Vault/.makemd/superstate.mdc
+SSM498_Vault/.space/
+SSM498_Vault/Untitled*
+SSM498_Vault/null*
+SSM498_Vault/.trash/
+SSM498_Vault/.DS_Store
+SSM498_Vault/.obsidian/plugins/obsidian-style-settings
+SSM498_Vault/.obsidian-git-data
 
 # Compiled Object files
 *.slo
