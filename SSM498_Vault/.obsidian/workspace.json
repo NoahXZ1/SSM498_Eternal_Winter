@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_Project Management/_Project.md",
+                "file": "_Project Management/People/@Cat Start.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "_Project"
+              "title": "@Cat Start"
             }
           },
           {
@@ -58,23 +58,8 @@
               "icon": "lucide-file",
               "title": "_Project"
             }
-          },
-          {
-            "id": "b48311d218f20eae",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "_Project Management/Work Log Entries/WL_18-1.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "WL_18-1"
-            }
           }
-        ],
-        "currentTab": 4
+        ]
       }
     ],
     "direction": "vertical"
@@ -220,19 +205,22 @@
       "obsidian-full-calendar:Open Full Calendar": false
     }
   },
-  "active": "b48311d218f20eae",
+  "active": "c1960b66a01706e0",
   "lastOpenFiles": [
+    "_Project Management/People/@Cameron Otten.md",
     "_Project Management/_Project.md",
-    "_Project Management/People/@Cat Start.md",
-    "_Project Management/Work Log Entries/WL_18-1.md",
-    "_Project Management/Tasks/Task_18.md",
+    "_Project Management/Tasks/Task_9.md",
+    "_Project Management/Work Log Entries/WL_7-1.md",
+    "_Project Management/Tasks/Task_7.md",
     "_Project Management/Sprints/Sprint_1.md",
+    "_Project Management/Sprints/Sprint_0.md",
+    "_Project Management/Work Log Entries/WL_18-1.md",
+    "_Project Management/People/@Cat Start.md",
+    "_Project Management/Tasks/Task_18.md",
     "_Project Management/Tasks/Task_1.md",
     "_Project Management/Work Log Entries/WL_1-1.md",
     "_Project Management/Work Log Entries",
-    "_Project Management/Tasks/Task_9.md",
     "_Project Management/Tasks/Task_10.md",
-    "_Project Management/Tasks/Task_7.md",
     "_Project Management/Tasks/Task_8.md",
     "_Project Management/Tasks/Task_6.md",
     "_Project Management/Tasks/Task_5.md",
@@ -246,9 +234,6 @@
     "_Project Management/Events/2025-03-28 Present to Ryan.md",
     "_Project Management/Events/2025-03-18 Present to Valeta.md",
     "_Project Management/Events/2025-03-11 Present to Susan.md",
-    "_Project Management/Events/2025-02-18 Present to Jeremy.md",
-    "_Project Management/Events/2025-02-11 Present to Cory.md",
-    "_Project Management/Events/2025-02-04 Present to Andrew.md",
     "_Project Management/Organization Chart.canvas",
     "Resources/People Pics/DemoPerson.png",
     "_Project Management/Events",

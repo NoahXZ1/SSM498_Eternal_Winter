@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/People
 rgb: 199,21,133
-role: 
+role: Producer, Project Manager
 portfolio: 
 discord-username: 
 Pronouns: She/They
