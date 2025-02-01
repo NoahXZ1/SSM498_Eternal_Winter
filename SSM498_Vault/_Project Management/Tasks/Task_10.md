@@ -210,4 +210,3 @@ button.addEventListener('click', async () => {
 ```
 ## Notes
 Please update the Hours-Estimated property based on how long you expect this task to take - Cat
-1/31 9:12 ~ 11:00 A.M. Update the LDD, Try to do some blockout tonight - M.H
