@@ -37,12 +37,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_Project Management/Tasks/Task_10.md",
+                "file": "_Project Management/Work Log Entries/WL_10-4.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Task_10"
+              "title": "WL_10-4"
             }
           }
         ],
@@ -195,9 +195,10 @@
   },
   "active": "502ff87a9ccfc79e",
   "lastOpenFiles": [
+    "_Project Management/Tasks/Task_10.md",
+    "_Project Management/Work Log Entries/WL_10-4.md",
     "_Project Management/Work Log Entries/WL_10-2.md",
     "_Project Management/People/@Qixuan (Mark) Huang.md",
-    "_Project Management/Tasks/Task_10.md",
     "_Project Management/Work Log Entries/WL_10-3.md",
     "_Project Management/Work Log Entries/WL_10-1.md",
     "ReadMe.md",
@@ -221,7 +222,6 @@
     "_Project Management/People/@Cameron Otten.md",
     "_Project Management/Tasks/Task_14.md",
     "__Vault Management/Templates/Task_Template.md",
-    "__Vault Management/Templates/People_Template.md",
     "_Project Management/Organization Chart.canvas",
     "Resources/People Pics/DemoPerson.png",
     "_Project Management/Events",
