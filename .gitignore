@@ -24,6 +24,38 @@ SSM498_Vault/.DS_Store
 SSM498_Vault/.obsidian/plugins/obsidian-style-settings
 SSM498_Vault/.obsidian-git-data
 
+# --------------------------------------------------------------------------------
+# ========================= OBSIDIAN MD RELATED IGNORES ==========================
+# From https://github.com/trustedsec/Obsidian-Vault-Structure/blob/main/.gitignore
+
+# Exclude certain .obsidian files
+SSM498_Vault/.obsidian/app.json
+SSM498_Vault/.obsidian/appearance.json
+SSM498_Vault/.obsidian/canvas.json
+SSM498_Vault/.obsidian/command-palette.json
+SSM498_Vault/.obsidian/core-plugins-migration.json
+SSM498_Vault/.obsidian/graph.json
+SSM498_Vault/.obsidian/workspace.json
+SSM498_Vault/.makemd/fileCache.mdc
+SSM498_Vault/.makemd/superstate.mdc
+SSM498_Vault/.space/
+
+
+# Exclude Untitled Notes
+SSM498_Vault/Untitled*
+
+# Exclude "bad" names
+SSM498_Vault/null*
+
+# Add below lines to exclude OS settings and caches
+SSM498_Vault/.trash/
+SSM498_Vault/.DS_Store
+SSM498_Vault/.obsidian/plugins/obsidian-style-settings
+
+# This file is used to keep track of last auto backup/pull
+SSM498_Vault/.obsidian-git-data
+
+
 # Compiled Object files
 *.slo
 *.lo
