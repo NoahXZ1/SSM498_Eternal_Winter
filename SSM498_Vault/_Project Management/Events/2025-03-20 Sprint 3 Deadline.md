@@ -1,5 +1,5 @@
 ---
-title: Sprint 2 Deadline
+title: Sprint 3 Deadline
 allDay: true
 date: 2025-03-20
 completed: null
