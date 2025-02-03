@@ -15,7 +15,7 @@ Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-02-02T21:02:00
 Hours-Estimated: 1
-Priority: 
+Priority: Medium
 Deliverable-Location: ""
 Blocks:
 ---
