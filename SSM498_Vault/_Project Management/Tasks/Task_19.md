@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Narrative Design
-Status: In Progress
+Task Name: Boss Recolor
+Status: To Do
 Assignee:
-  - "[[@Qixuan (Mark) Huang]]"
-Due-Date: 2025-02-06T23:59:00
-Hours-Estimated: 10
-Priority: 
-Deliverable-Location: 
-Blocks: 
+  - "[[@Sydney Gossage]]"
+Due-Date: 2025-02-08T00:00:00
+Hours-Estimated: 
+Priority: Medium
+Deliverable-Location: ""
+Blocks:
 ---
 ## Status:
 ```dataviewjs
@@ -25,8 +25,8 @@ if (pages.length > 0) {
 ### Asset Location (when applicable):
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
-Need to nail down the narrative design.
-
+%% What does this task entail? Think of deliverables! %%
+Boss Recolor: recoloring the bosses design, adding more purple
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 
