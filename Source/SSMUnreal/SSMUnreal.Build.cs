@@ -13,7 +13,7 @@ public class SSMUnreal : ModuleRules
 			"Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "RC_Helpers"
 		});
 
-		PrivateDependencyModuleNames.AddRange(new string[] {  });
+		PrivateDependencyModuleNames.AddRange(new string[] { "AI_Module" });
 
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });

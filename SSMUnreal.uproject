@@ -13,7 +13,18 @@
 				"Engine",
 				"CoreUObject"
 			]
+		},
+		{
+			"Name": "AI_Module",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"AIModule",
+				"Engine",
+				"CoreUObject"
+			]
 		}
+
 	],
 	"Plugins": [
 		{
