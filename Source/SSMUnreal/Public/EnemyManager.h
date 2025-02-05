@@ -5,11 +5,14 @@
 #include "CoreMinimal.h"
 #include "SmoothTurnAIController.generated.h"
 #include "Components/ActorComponent.h"
+#include "EnvironmentQuery/EnvQueryManager.h"
+#include "EnvironmentQuery/EnvQueryTypes.h"
+#include "EnvironmentQuery/EnvQueryInstanceBlueprintWrapper.h"
 #include "EnemyManager.generated.h"
 
 class UEnemyManager;
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class SSMUNREAL_API UEnemyManager : public UActorComponent
 {
 	GENERATED_BODY()
@@ -25,8 +28,8 @@ public:
 	static UEnemyManager* instance;
 
 	// Max power allowed to attack the player;
-	UPROPERTY(EditInstanceOnly)
-	int power;
+	UPROPERTY(EditAnywhere)
+	int maxPower;
 
 	// The location to send the enemy to
 	FVector location;
@@ -36,9 +39,16 @@ protected:
 	virtual void BeginPlay() override;
 
 private:
-	std::vector<std::shared_ptr<ASmoothTurnAIController>> enemies;
+	// current power attacking the player
+	int curPower;
 
-public:	
+	int waiting = 0;
+
+	UPROPERTY(EditAnywhere)
+	UEnvQuery* AggroQuery;
+	FEnvQueryRequest AggroQueryRequest;
+
+public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
@@ -46,8 +56,13 @@ public:
 	UFUNCTION(BlueprintPure)
 	FVector GetLocation() const { return location; };
 
-	UFUNCTION(BlueprintCallable)
-	void Test() {};
+	void RunAggroEQSQuery();
 
-		
+	void OnAggroQueryFinished(TSharedPtr<FEnvQueryResult> Result);
+
+	// Returns if the enemy can be aggro
+	bool AddEnemy(int pwr);
+
+	void RemoveEnemy(int pwr);
+
 };

@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Damage System Prototype
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Cameron Otten]]"
 Due-Date: 2025-01-27T00:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

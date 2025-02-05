@@ -10,7 +10,7 @@ public class SSMUnreal : ModuleRules
 
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
-			"Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "RC_Helpers"
+			"Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "RC_Helpers",
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "AI_Module" });
