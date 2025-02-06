@@ -2,12 +2,12 @@
 
 #include "Player/PlayerCharacter.h"
 
-#include "Extensions/VectorExt.h"
+#include "EnhancedInputComponent.h"
 #include "Extensions/VectorExt.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 // Sets default values
-APlayerCharacter::APlayerCharacter(): DashImpulse(25)
+APlayerCharacter::APlayerCharacter()
 {
 	// Set this character to call Tick() every frame. You can turn this off to
 	// improve performance if you don't need it.
@@ -62,7 +62,7 @@ void APlayerCharacter::AcceptSkill(const ESkillType Skill)
 void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	UE_LOG(LogInit, Log, TEXT("PlayerCharacter initialized"));
+	UE_LOG(LogInit, Verbose, TEXT("PlayerCharacter initialized"));
 }
 
 void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
@@ -73,7 +73,7 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 	const FVector WorldMoveDirection = Transform.TransformVector(MoveInput);
 
 	GetCharacterMovement()->AddInputVector(WorldMoveDirection);
-	UE_LOG(LogInput, Log, TEXT("Recieved move input: %s"), *MoveInput.ToString());
+	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved move input: %s"), *MoveInput.ToString());
 }
 
 void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
@@ -85,13 +85,13 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 	else
 		StopJumping();
 
-	UE_LOG(LogInput, Log, TEXT("Recieved jump input: %s"), (JumpInput ? TEXT("True") : TEXT("False")));
+	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved jump input: %s"), (JumpInput ? TEXT("True") : TEXT("False")));
 
 	if (JumpInput && CanJump())
 	{
 		// Handle jumping.
 		Jump();
-		UE_LOG(LogInput, Log, TEXT("Performing jump"));
+		UE_LOG(LogInput, Verbose, TEXT("Performing jump"));
 	}
 }
 
@@ -99,7 +99,7 @@ void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 {
 	LookInput = Instance.GetValue().Get<FVector>();
 	LookInput = LookInput * VectorExt::ToVector3(CameraSensitivity);
-	UE_LOG(LogInput, Log, TEXT("Recieved look input: %s"), *LookInput.ToString());
+	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved look input: %s"), *LookInput.ToString());
 }
 
 void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
@@ -108,7 +108,7 @@ void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 	{
 		const bool DashInput = Instance.GetValue().Get<bool>();
 
-		UE_LOG(LogInput, Log, TEXT("Recieved dash input: %s"), (DashInput ? TEXT("True") : TEXT("False")));
+		UE_LOG(LogInput, VeryVerbose, TEXT("Recieved dash input: %s"), (DashInput ? TEXT("True") : TEXT("False")));
 
 		if (DashInput && CanDash())
 		{
@@ -118,14 +118,13 @@ void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 
 			LaunchCharacter(DashDirection * DashImpulse, true, true);
 			DashTime = DashCooldown;
-			UE_LOG(LogInput, Log, TEXT("Dash successful"));
+			UE_LOG(LogInput, Verbose, TEXT("Dash successful"));
 		}
 	}
 }
 
 void APlayerCharacter::PlayerSlide(const FInputActionInstance& Instance)
 {
-	
 }
 
 void APlayerCharacter::PlayerAttackPrimary(const FInputActionInstance& Instance)
@@ -142,7 +141,7 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	{
 		// Handle dashing cooldown.
 		DashTime -= DeltaTime;
-		UE_LOG(LogTemp, Log, TEXT("Dash Timer: %f"), DashTime);
+		UE_LOG(LogTemp, VeryVerbose, TEXT("Dash Timer: %f"), DashTime);
 	}
 
 	// Handle looking.
@@ -175,5 +174,5 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 	// Once skill tree is implemented, overwrite the following line to bind control to the menu.
 	// Input->BindAction(IA_Menu_SkillTree, ETriggerEvent::Triggered, SkillTree, &SkillTree::MenuOpenSkillTree);
 
-	UE_LOG(LogInit, Log, TEXT("PlayerCharacter input initialized"));
+	UE_LOG(LogInit, Verbose, TEXT("PlayerCharacter input initialized"));
 }
