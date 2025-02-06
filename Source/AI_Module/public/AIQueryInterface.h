@@ -24,7 +24,4 @@ class AI_MODULE_API IAIQueryInterface
 public:
 	UFUNCTION(BlueprintNativeEvent)
 	bool GetStunned();
-
-	UFUNCTION(BlueprintNativeEvent)
-	void SetAggro();
 };

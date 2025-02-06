@@ -1,6 +1,6 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "AI_Module/public/AIQueryInterface.h"
+#include "IEnemyManagerAPI.h"
 #include "EnemyManager.h"
 
 // Static reference to manager instance
@@ -55,7 +55,7 @@ void UEnemyManager::OnAggroQueryFinished(TSharedPtr<FEnvQueryResult> Result)
 	if (Result->IsSuccessful())
 	{
 		AActor* bestEnemy = Result->GetItemAsActor(0);
-		IAIQueryInterface::Execute_SetAggro(bestEnemy);
+		IIEnemyManagerAPI::Execute_SetAggro(bestEnemy);
 	}
 }
 
