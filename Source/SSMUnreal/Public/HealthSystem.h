@@ -20,10 +20,10 @@ public:
 	// Sets default values for this component's properties
 	UHealthSystem();
 	// max health
-	UPROPERTY(EditInstanceOnly)
+	UPROPERTY(EditAnywhere)
 	uint8 maxHealth;
 	// current health
-	UPROPERTY(EditInstanceOnly)
+	UPROPERTY(EditAnywhere)
 	uint8 curHealth;
 
 	// Death Event

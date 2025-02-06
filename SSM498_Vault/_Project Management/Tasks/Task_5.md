@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Basic AI Enemy
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Cameron Otten]]"
 Due-Date: 2025-01-15T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

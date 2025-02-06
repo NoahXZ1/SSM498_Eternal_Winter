@@ -12,7 +12,7 @@ Deliverable-Location: ""
 Blocks:
 ---
 ## Status:
-```dataviewjs
+	```dataviewjs
 const pages = dv.pages('#ProjectManagement/Task')
     .filter(p => p.Blocks && 
         p.Blocks.map(b => dv.page(b).file.path == dv.current().file.path).includes(true))

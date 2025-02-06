@@ -11,9 +11,21 @@
 			"AdditionalDependencies": [
 				"AIModule",
 				"Engine",
+				"CoreUObject",
+				"AI_Module"
+			]
+		},
+		{
+			"Name": "AI_Module",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"AIModule",
+				"Engine",
 				"CoreUObject"
 			]
 		}
+
 	],
 	"Plugins": [
 		{
