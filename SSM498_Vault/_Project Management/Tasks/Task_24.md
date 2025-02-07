@@ -28,6 +28,11 @@ if (pages.length > 0) {
 %% What does this task entail? Think of deliverables! %%
 Player Swing Animation
 (like a grapple of some sort)
+
+throw
+swing
+land
+
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 [review gameplay documentation](https://docs.google.com/document/d/1zNCyNWIaIOvO9y4taKVX2IFJhuh7pEQU5wqa4P5YbEA/edit?tab=t.5g7cjqji6yzm#heading=h.t0wz2elddwn3)
