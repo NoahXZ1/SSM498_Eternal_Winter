@@ -2,11 +2,11 @@
 tags:
   - ProjectManagement/Task
 Task Name: Initial Concept Art
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-01-22T00:00:00
-Hours-Estimated: 
+Hours-Estimated: 20
 Priority: High
 Deliverable-Location: Linked in Description
 Blocks:

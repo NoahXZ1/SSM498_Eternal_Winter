@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: Moodboard
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
   - "[[@Yixi Knapp]]"
@@ -10,7 +10,7 @@ Due-Date: 2025-01-20T00:00:00
 Hours-Estimated: 1
 Priority: High
 Deliverable-Location: link in task notes section
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

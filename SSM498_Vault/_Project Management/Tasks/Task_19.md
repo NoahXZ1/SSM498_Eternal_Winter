@@ -2,11 +2,11 @@
 tags:
   - ProjectManagement/Task
 Task Name: Boss Recolor
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-02-08T00:00:00
-Hours-Estimated: 
+Hours-Estimated: 0.5
 Priority: Medium
 Deliverable-Location: ""
 Blocks:
