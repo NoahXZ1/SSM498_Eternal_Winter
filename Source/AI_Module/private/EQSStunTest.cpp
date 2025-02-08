@@ -1,9 +1,10 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "EQSStunTest.h"
+#include "AI_Module/public/EQSStunTest.h"
+
+#include "AI_Module/public/AIQueryInterface.h"
 #include "EnvironmentQuery/Items/EnvQueryItemType_ActorBase.h"
-#include "AIQueryInterface.h"
 
 UEQSStunTest::UEQSStunTest()
 {

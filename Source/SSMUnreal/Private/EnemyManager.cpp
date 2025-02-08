@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "IEnemyManagerAPI.h"
 #include "EnemyManager.h"
+#include "IEnemyManagerAPI.h"
 
 // Static reference to manager instance
 UEnemyManager* UEnemyManager::instance = nullptr;

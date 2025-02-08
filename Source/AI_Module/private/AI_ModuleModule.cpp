@@ -1,4 +1,5 @@
-#include "AI_ModuleModule.h"
+#include "AI_Module/public/AI_ModuleModule.h"
+
 #include "Modules/ModuleManager.h"
 
 IMPLEMENT_MODULE(FAI_Module, AI_Module);
