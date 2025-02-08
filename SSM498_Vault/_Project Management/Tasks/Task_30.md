@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Level Design Nodes
-Status: To Do
+Status: In Progress
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-02-08T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Level Design Nodes
+Level Design Nodes(Pacing)
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
