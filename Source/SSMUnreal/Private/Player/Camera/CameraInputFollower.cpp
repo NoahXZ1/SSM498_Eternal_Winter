@@ -8,7 +8,9 @@ ACameraInputFollower::ACameraInputFollower()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.TickGroup = TG_PostPhysics;
 
+	Distance = 5;
 }
 
 // Called when the game starts or when spawned
@@ -20,10 +22,12 @@ void ACameraInputFollower::BeginPlay()
 }
 
 // Called every frame
-void ACameraInputFollower::Tick(float DeltaTime)
+void ACameraInputFollower::Tick(const float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
 	DrawDebugPoint(GetWorld(), GetActorLocation(), 10.0f, FColorList::Copper, true);
+
+	
 }
 

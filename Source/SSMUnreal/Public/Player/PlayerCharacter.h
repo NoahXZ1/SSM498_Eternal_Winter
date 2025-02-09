@@ -109,9 +109,9 @@ public:
 #pragma endregion Methods
 
 #pragma region Variables
+#pragma region Member Variables
 
 protected:
-#pragma region Member Variables
 	/**
 	 * @brief Movement input.
 	 */
@@ -140,7 +140,7 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character Movement: Walking", meta=(Units="cm/s"))
 	float MaxSlideSpeed = 1800;
-	
+
 	/**
 	 * @brief Impulse given to the dash movement.
 	 */

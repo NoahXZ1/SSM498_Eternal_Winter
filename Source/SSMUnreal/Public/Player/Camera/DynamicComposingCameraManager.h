@@ -15,23 +15,27 @@ class SSMUNREAL_API ADynamicComposingCameraManager : public APlayerCameraManager
 {
 	GENERATED_BODY()
 
-#pragma region Variables
-#pragma region Memebers
+public:
+	ADynamicComposingCameraManager();
 
-protected:
-	/**
-	 * The thing to look at.
-	 */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera Target")
-	ACameraMainTarget* TargetMain;
-#pragma endregion
-#pragma endregion
-
+private:
 #pragma region Methods
 
 public:
 	virtual void BeginPlay() override;
 
 	virtual void UpdateCamera(const float DeltaTime) override;
+#pragma endregion
+
+#pragma region Variables
+#pragma region Memebers
+
+protected:
+	/**
+	 * @brief The thing to look at.
+	 */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera Target")
+	ACameraMainTarget* TargetMain;
+#pragma endregion
 #pragma endregion
 };

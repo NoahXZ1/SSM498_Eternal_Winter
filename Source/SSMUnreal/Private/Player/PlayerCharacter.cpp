@@ -145,6 +145,7 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	}
 
 	// Handle looking.
+	
 	FRotator Rotation = GetActorRotation();
 	Rotation.Yaw += LookInput.X;
 	SetActorRotation(Rotation);

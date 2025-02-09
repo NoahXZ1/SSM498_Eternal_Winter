@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "CameraTarget.generated.h"
 
+class APlayerCharacter;
 DECLARE_LOG_CATEGORY_CLASS(LogCameraTargeting, Log, All);
 
 /**
@@ -23,9 +24,15 @@ protected:
 #pragma region Variables
 protected:
 	/**
-	 * The camera manager that will be following this target.
+	 * @brief The camera manager that will be following this target.
 	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	APlayerCameraManager* CameraManager;
+
+	/**
+	 * @brief The player character associated with the CameraManager.
+	 */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
+	APlayerCharacter* PlayerCharacter;
 #pragma endregion
 };

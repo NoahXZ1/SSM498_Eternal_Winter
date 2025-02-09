@@ -19,6 +19,7 @@ class SSMUNREAL_API ACameraMainTarget : public ACameraTarget
 	GENERATED_BODY()
 
 #pragma region Methods
+
 public:
 	// Sets default values for this actor's properties
 	ACameraMainTarget();
@@ -34,11 +35,32 @@ protected:
 	virtual void Tick(float DeltaTime) override;
 #pragma endregion
 
+#pragma region Getters
+
+public:
+	/**
+	 * @return The EnemyFollower.
+	 */
+	const ACameraEnemyFollower* GetEnemyFollower() const { return EnemyFollower; }
+
+	/**
+	 * @return The InputFollower. 
+	 */
+	const ACameraInputFollower* GetInputFollower() const { return InputFollower; }
+#pragma endregion
+
 #pragma region Variables
+
 protected:
+	/**
+	 * @brief The CameraTarget that follows some enemy.
+	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Sub-Targets")
 	ACameraEnemyFollower* EnemyFollower;
-	
+
+	/**
+	 * @brief The CameraTarget that follows the player's input.
+	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Sub-Targets")
 	ACameraInputFollower* InputFollower;
 #pragma endregion

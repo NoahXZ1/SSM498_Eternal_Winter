@@ -14,17 +14,31 @@ UCLASS()
 class SSMUNREAL_API ACameraInputFollower : public ACameraTarget
 {
 	GENERATED_BODY()
-	
-public:	
-	// Sets default values for this actor's properties
+
+#pragma region Methods
+
+public:
+	/**
+	 * @brief Sets default values for this actor's properties.
+	 */
 	ACameraInputFollower();
 
-protected:
-	// Called when the game starts or when spawned
-	virtual void BeginPlay() override;
-
-public:	
-	// Called every frame
+	/**
+	 * @brief Called every frame.
+	 * @param DeltaTime Time between updates.
+	 */
 	virtual void Tick(float DeltaTime) override;
 
+protected:
+	/**
+	 * @brief Called when the game starts or when spawned.
+	 */
+	virtual void BeginPlay() override;
+#pragma endregion
+
+#pragma region Variables
+protected:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
+	float Distance;
+#pragma endregion
 };

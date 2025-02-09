@@ -1,7 +1,8 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "SmoothTurnAIController.h"
+#include "AI_Module/public/SmoothTurnAIController.h"
+
 #include "Kismet/KismetMathLibrary.h"
 
 void ASmoothTurnAIController::UpdateControlRotation(float DeltaTime, bool bUpdatePawn)

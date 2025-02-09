@@ -11,6 +11,7 @@ ACameraMainTarget::ACameraMainTarget(): EnemyFollower(nullptr), InputFollower(nu
 {
 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.TickGroup = TG_PostPhysics;
 }
 
 // Called when the game starts or when spawned
@@ -22,6 +23,8 @@ void ACameraMainTarget::BeginPlay()
 
 	EnemyFollower = ActorExt::SpawnActor<ACameraEnemyFollower>(CameraManager, "Enemy Follower");
 	InputFollower = ActorExt::SpawnActor<ACameraInputFollower>(CameraManager, "Input Follower");
+	AddTickPrerequisiteActor(EnemyFollower);
+	AddTickPrerequisiteActor(InputFollower);
 }
 
 void ACameraMainTarget::Tick(const float DeltaTime)
@@ -31,7 +34,7 @@ void ACameraMainTarget::Tick(const float DeltaTime)
 	DrawDebugPoint(GetWorld(), GetActorLocation(), 20.0f, FColorList::Orchid, true);
 
 	UE_LOG(LogCameraTargeting, Display,
-		   TEXT("[CameraMainTarget: %s] Child Targets Activated: (self @ %s) (enemy @ %s) (input @ %s)"),
+		   TEXT("[CameraMainTarget: %s] Child Targets Activated:\n\t(self  @ %s)\n\t(enemy @ %s)\n\t(input @ %s)"),
 		   *GetName(),
 		   *VectorExt::CoordStr(GetActorLocation()),
 		   *VectorExt::CoordStr(EnemyFollower->GetActorLocation()),

@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "SSMTeamSettings.h"
+#include "AI_Module/public/SSMTeamSettings.h"
 
 USSMTeamSettings::USSMTeamSettings(const FObjectInitializer& ObjectInitializer)
 {
