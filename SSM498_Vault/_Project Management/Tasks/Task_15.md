@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: watch obsidian video
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Cameron Otten]]"
   - "[[@Claire Oselador]]"
@@ -17,7 +17,7 @@ Due-Date: 2025-02-02T21:02:00
 Hours-Estimated: 1
 Priority: Medium
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

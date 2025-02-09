@@ -5,7 +5,7 @@ Task Name: Base Player Controller
 Status: To Do
 Assignee:
   - "[[@Ryan Chang]]"
-Due-Date: 2025-01-27T00:00:00
+Due-Date: 2025-02-16T00:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
@@ -28,6 +28,8 @@ if (pages.length > 0) {
 %% What does this task entail? Think of deliverables! %%
 Base Player Controller
 - interface function for skill tree w unlockable skill
+- update according ot design doc
+- add animations
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
