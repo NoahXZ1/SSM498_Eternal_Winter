@@ -3,20 +3,21 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "CameraTarget.h"
 #include "GameFramework/Actor.h"
-#include "DynamicComposingFixedFollower.generated.h"
+#include "CameraInputFollower.generated.h"
 
 /**
  * Follows the camera input.
  */
 UCLASS()
-class SSMUNREAL_API ADynamicComposingFixedFollower : public AActor
+class SSMUNREAL_API ACameraInputFollower : public ACameraTarget
 {
 	GENERATED_BODY()
 	
 public:	
 	// Sets default values for this actor's properties
-	ADynamicComposingFixedFollower();
+	ACameraInputFollower();
 
 protected:
 	// Called when the game starts or when spawned
