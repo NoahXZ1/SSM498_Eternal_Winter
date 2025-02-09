@@ -49,6 +49,8 @@ private:
 	FEnvQueryRequest AggroQueryRequest;
 
 public:
+	// Getter for the instance
+	static UEnemyManager* GetInstance() { return instance; };
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
@@ -61,8 +63,22 @@ public:
 	void OnAggroQueryFinished(TSharedPtr<FEnvQueryResult> Result);
 
 	// Returns if the enemy can be aggro
+	UFUNCTION(BlueprintCallable)
 	bool AddEnemy(int pwr);
 
+	UFUNCTION(BlueprintCallable)
 	void RemoveEnemy(int pwr);
 
+};
+
+UCLASS()
+class SSMUNREAL_API UEnemyHelperLibrary : public UBlueprintFunctionLibrary
+{
+	GENERATED_BODY()
+
+	UFUNCTION(BlueprintPure, Category = "Enemy Helper Library")
+	static inline UEnemyManager* GetEnemyManagerInstance()
+	{
+		return UEnemyManager::GetInstance();
+	}
 };
