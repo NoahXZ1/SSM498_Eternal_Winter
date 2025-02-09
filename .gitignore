@@ -24,6 +24,9 @@ SSM498_Vault/.DS_Store
 SSM498_Vault/.obsidian/plugins/obsidian-style-settings
 SSM498_Vault/.obsidian-git-data
 
+# Mac Temp files
+*.DS_Store
+
 # Compiled Object files
 *.slo
 *.lo
