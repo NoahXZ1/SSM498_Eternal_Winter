@@ -5,7 +5,7 @@ Task Name: Player Camera Manager
 Status: In Progress
 Assignee:
   - "[[@Ryan Chang]]"
-Due-Date: YYYY-MM-DD
+Due-Date: 2025-02-09T00:00:00
 Hours-Estimated: 8
 Priority: Medium
 Deliverable-Location: The sun
