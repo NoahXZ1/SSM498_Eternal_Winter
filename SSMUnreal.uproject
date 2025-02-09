@@ -22,10 +22,10 @@
 			"AdditionalDependencies": [
 				"AIModule",
 				"Engine",
-				"CoreUObject"
+				"CoreUObject",
+				"DeveloperSettings"
 			]
 		}
-
 	],
 	"Plugins": [
 		{

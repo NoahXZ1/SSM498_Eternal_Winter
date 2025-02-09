@@ -4,12 +4,17 @@
 
 #include "CoreMinimal.h"
 #include "AIController.h"
+#include "EGameTeam.h"
 #include "SmoothTurnAIController.generated.h"
 
 UCLASS()
-class SSMUNREAL_API ASmoothTurnAIController : public AAIController
+class AI_MODULE_API ASmoothTurnAIController : public AAIController
 {
     GENERATED_BODY()
+public:
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    EGameTeam TeamID;
+
 protected:
     FRotator SmoothTargetRotation;
 
@@ -18,5 +23,8 @@ protected:
 
 public:
     virtual void UpdateControlRotation(float DeltaTime, bool bUpdatePawn) override;
+
+    virtual void SetGenericTeamId(const FGenericTeamId& InTeamID) override;
+    virtual FGenericTeamId GetGenericTeamId() const override;
 
 };
