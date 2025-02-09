@@ -11,6 +11,8 @@
 #include "SkillTree/SkillType.h"
 #include "PlayerCharacter.generated.h"
 
+DECLARE_DELEGATE_OneParam(FInputUpdated, const FVector&);
+
 /**
  * @brief Main player character.
  */
@@ -22,17 +24,19 @@ class SSMUNREAL_API APlayerCharacter : public ACharacter
 #pragma region Methods
 
 public:
+#pragma region Instantiation
 	/**
 	 * @brief Sets default values for this character's properties.
 	 */
 	APlayerCharacter();
 
 	/**
-	 * @brief Attempts to obtain the primary PlayerCharacter in the game world.
-	 * @param World The world in which to retrieve the player from.
-	 * @return The primary player, if found. Otherwise, nullptr.
+	 * @brief Called to bind functionality to input.
+	 *
+	 * @param PlayerInputComponent The player input data.
 	 */
-	static APlayerCharacter* GetPrimaryPlayerCharacter(const UWorld* World);
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+#pragma endregion
 
 	/**
 	 * @brief Accepts some skill from the skill tree. You can get the PlayerCharacter with the GetPrimaryPlayerCharacter
@@ -47,6 +51,7 @@ protected:
 	 */
 	virtual void BeginPlay() override;
 
+#pragma region Input Handlers
 	/**
 	 * @brief Handle player movement axis.
 	 * @param Instance The movement instance.
@@ -90,6 +95,7 @@ protected:
 	 * @param Instance The movement instance.
 	 */
 	void PlayerAttackPrimary(const FInputActionInstance& Instance);
+#pragma endregion
 
 public:
 	/**
@@ -99,17 +105,41 @@ public:
 	 */
 	virtual void Tick(float DeltaTime) override;
 
-	/**
-	 * @brief Called to bind functionality to input.
-	 *
-	 * @param PlayerInputComponent The player input data.
-	 */
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+#pragma region Getters
 
+	[[nodiscard]] FVector GetMoveInput() const
+	{
+		return MoveInput;
+	}
+
+	[[nodiscard]] FVector GetLookInput() const
+	{
+		return LookInput;
+	}
+
+	/**
+	 * @brief Attempts to obtain the primary PlayerCharacter in the game world.
+	 * @param World The world in which to retrieve the player from.
+	 * @return The primary player, if found. Otherwise, nullptr.
+	 */
+	static APlayerCharacter* GetPrimaryPlayerCharacter(const UWorld* World);
+#pragma endregion
 #pragma endregion Methods
 
 #pragma region Variables
 #pragma region Member Variables
+
+public:
+	/**
+	 * @brief Called when the player's move input is updated. Allows for other scripts to use this data.
+	 * @note The input will NOT have been processed yet by the physics at this point.
+	 */
+	FInputUpdated MoveInputUpdated;
+
+	/**
+	 * @brief Called when the player's look input is updated. Allows for other scripts to use this data.
+	 */
+	FInputUpdated LookInputUpdated;
 
 protected:
 	/**
@@ -252,6 +282,8 @@ protected:
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* IA_Menu_SkillTree;
+
+
 #pragma endregion
 #pragma endregion
 };

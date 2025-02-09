@@ -7,7 +7,6 @@
 #include "Extensions/VectorExt.h"
 #include "Player/PlayerCharacter.h"
 #include "Player/Camera/CameraMainTarget.h"
-#include "Player/Camera/DynamicComposingCameraManager.h"
 
 // Sets default values
 ACameraEnemyFollower::ACameraEnemyFollower()

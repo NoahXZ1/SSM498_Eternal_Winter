@@ -3,7 +3,9 @@
 #include "Player/Camera/DynamicComposingCameraManager.h"
 
 #include "Extensions/ActorExt.h"
+#include "Kismet/GameplayStatics.h"
 #include "Math/Quat.h"
+#include "Player/PlayerCharacter.h"
 #include "Player/Camera/CameraMainTarget.h"
 
 ADynamicComposingCameraManager::ADynamicComposingCameraManager(): TargetMain(nullptr)

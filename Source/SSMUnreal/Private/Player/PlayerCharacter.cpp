@@ -62,6 +62,7 @@ void APlayerCharacter::AcceptSkill(const ESkillType Skill)
 void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+
 	UE_LOG(LogInit, Verbose, TEXT("PlayerCharacter initialized"));
 }
 
@@ -74,6 +75,8 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 
 	GetCharacterMovement()->AddInputVector(WorldMoveDirection);
 	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved move input: %s"), *MoveInput.ToString());
+
+	MoveInputUpdated.Execute(MoveInput);
 }
 
 void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
@@ -100,6 +103,8 @@ void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 	LookInput = Instance.GetValue().Get<FVector>();
 	LookInput = LookInput * VectorExt::ToVector3(CameraSensitivity);
 	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved look input: %s"), *LookInput.ToString());
+
+	LookInputUpdated.Execute(LookInput);
 }
 
 void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
@@ -144,15 +149,14 @@ void APlayerCharacter::Tick(const float DeltaTime)
 		UE_LOG(LogTemp, VeryVerbose, TEXT("Dash Timer: %f"), DashTime);
 	}
 
-	// Handle looking.
-	
-	FRotator Rotation = GetActorRotation();
-	Rotation.Yaw += LookInput.X;
-	SetActorRotation(Rotation);
-
-	Rotation = SpringArm->GetComponentRotation();
-	Rotation.Pitch = FMath::ClampAngle(Rotation.Pitch + LookInput.Y, MinCameraPitch, MaxCameraPitch);
-	SpringArm->SetWorldRotation(Rotation);
+	// // Handle looking.
+	// FRotator Rotation = GetActorRotation();
+	// Rotation.Yaw += LookInput.X;
+	// SetActorRotation(Rotation);
+	//
+	// Rotation = SpringArm->GetComponentRotation();
+	// Rotation.Pitch = FMath::ClampAngle(Rotation.Pitch + LookInput.Y, MinCameraPitch, MaxCameraPitch);
+	// SpringArm->SetWorldRotation(Rotation);
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
