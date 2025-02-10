@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_Project Management/Tasks/Task_81.md",
+                "file": "_Project Management/Tasks/Task_27.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Task_81"
+              "title": "Task_27"
             }
           },
           {
@@ -31,8 +31,7 @@
               "title": "Calendar"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -85,8 +84,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -186,8 +184,12 @@
       "obsidian-full-calendar:Open Full Calendar": false
     }
   },
-  "active": "d0f463c8747a4e7c",
+  "active": "351e1da5c45bf2f1",
   "lastOpenFiles": [
+    "_Project Management/Work Log Entries/WL_27-4.md",
+    "_Project Management/Tasks/Task_27.md",
+    "_Project Management/Work Log Entries/WL_27-3.md",
+    "_Project Management/Tasks/Task_81.md",
     "_Project Management/Events/(Every F,R,W,T,M) Spring Break.md",
     "_Project Management/Events/2025-02-13 Feb 13th Remembrance (no class).md",
     "_Project Management/People/@Cameron Otten.md",
@@ -206,14 +208,10 @@
     "_Project Management/Tasks/Task_46.md",
     "_Project Management/Tasks/Task_45.md",
     "_Project Management/Sprints/Sprint_4.md",
-    "_Project Management/Tasks/Task_81.md",
     "_Project Management/Tasks/Task_64.md",
     "_Project Management/Tasks/Task_62.md",
     "_Project Management/Tasks/Task_63.md",
     "_Project Management/Tasks/Task_53.md",
-    "_Project Management/Tasks/Task_52.md",
-    "_Project Management/Tasks/Task_44.md",
-    "_Project Management/Tasks/Task_43.md",
     "_Project Management/Organization Chart.canvas",
     "_Project Management/Work Log Entries",
     "Resources/People Pics/DemoPerson.png",
