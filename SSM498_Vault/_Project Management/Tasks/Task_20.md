@@ -2,11 +2,11 @@
 tags:
   - ProjectManagement/Task
 Task Name: Boss Room Concept Art
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-02-08T00:00:00
-Hours-Estimated: 
+Hours-Estimated: 1.5
 Priority: Medium
 Deliverable-Location: 
 Blocks:
