@@ -75,8 +75,6 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 
 	GetCharacterMovement()->AddInputVector(WorldMoveDirection);
 	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved move input: %s"), *MoveInput.ToString());
-
-	MoveInputUpdated.Execute(MoveInput);
 }
 
 void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
@@ -103,8 +101,6 @@ void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 	LookInput = Instance.GetValue().Get<FVector>();
 	LookInput = LookInput * VectorExt::ToVector3(CameraSensitivity);
 	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved look input: %s"), *LookInput.ToString());
-
-	LookInputUpdated.Execute(LookInput);
 }
 
 void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
@@ -149,14 +145,22 @@ void APlayerCharacter::Tick(const float DeltaTime)
 		UE_LOG(LogTemp, VeryVerbose, TEXT("Dash Timer: %f"), DashTime);
 	}
 
-	// // Handle looking.
-	// FRotator Rotation = GetActorRotation();
-	// Rotation.Yaw += LookInput.X;
-	// SetActorRotation(Rotation);
-	//
-	// Rotation = SpringArm->GetComponentRotation();
-	// Rotation.Pitch = FMath::ClampAngle(Rotation.Pitch + LookInput.Y, MinCameraPitch, MaxCameraPitch);
-	// SpringArm->SetWorldRotation(Rotation);
+	// Handle looking.
+	const FQuat RotateTo = GetActorTransform().InverseTransformVector(LookAtPoint).Rotation().Quaternion();
+	const FQuat RotateFrom = GetActorForwardVector().Rotation().Quaternion();
+
+	// const FRotator Rotator = FQuat::Slerp(RotateFrom, RotateTo, 1).Rotator();
+	const FRotator Rotator = RotateFrom.Rotator() - RotateTo.Rotator();
+
+	UE_LOG(LogTemp, Log, TEXT("%s from %s"), *Rotator.ToString(), *RotateTo.Rotator().ToString());
+	
+	FRotator Rotation = GetActorRotation();
+	Rotation.Yaw = Rotator.Yaw;
+	SetActorRotation(Rotation);
+	
+	Rotation = SpringArm->GetComponentRotation();
+	Rotation.Pitch = FMath::ClampAngle(Rotator.Pitch, MinCameraPitch, MaxCameraPitch);
+	SpringArm->SetWorldRotation(Rotation);
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

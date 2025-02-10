@@ -63,5 +63,18 @@ protected:
 	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Sub-Targets")
 	ACameraInputFollower* InputFollower;
+
+	/**
+	 * @brief Maximum distance between the enemy and input followers. If the distance is larger than this, only follow
+	 * the input follower.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sub-Targets", meta=(Units="rad"))
+	float MaxTargetSeparation = 0.2618f;	// pi / 12 radians
+
+	/**
+	 * @brief Distance from the player to this object.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sub-Targets")
+	float DistanceToPlayer = 1000;
 #pragma endregion
 };

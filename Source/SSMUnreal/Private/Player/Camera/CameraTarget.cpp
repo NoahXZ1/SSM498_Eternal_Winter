@@ -9,45 +9,42 @@ void ACameraTarget::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (Owner)
+	CameraManager = nullptr;
+	PlayerCharacter = nullptr;
+
+	if (!Owner)
 	{
-		if (Owner->IsA<APlayerCameraManager>())
-		{
-			CameraManager = Cast<APlayerCameraManager>(Owner);
-		}
-		else if (Owner->IsA<ACameraTarget>())
-		{
-			CameraManager = Cast<ACameraTarget>(Owner)->CameraManager;
+		UE_LOG(LogCameraTargeting, Error, TEXT("Owner not set to a value!"))
+		return;
+	}
 
-			UE_CLOG(!CameraManager, LogCameraTargeting, Warning, TEXT("CameraManager not set in '%s'"), *CameraManager->GetName());
-		}
-		else
-		{
-			UE_LOG(LogCameraTargeting, Error, TEXT("Owner not of type APlayerCameraManager!"));
-			CameraManager = nullptr;
-		}
-
-		if (CameraManager && CameraManager->PCOwner)
-		{
-			if (APlayerCharacter* Player = Cast<APlayerCharacter>(CameraManager->PCOwner->GetPawn()))
-			{
-				PlayerCharacter = Player;
-			}
-			else
-			{
-				UE_LOG(LogCameraTargeting, Error, TEXT("Pawn controlled by CameraManager is not a APlayerCharacter."))
-				PlayerCharacter = nullptr;
-			}
-		}
-		else
-		{
-			UE_LOG(LogCameraTargeting, Error, TEXT("CameraManager is not managing anything."))
-			PlayerCharacter = nullptr;
-		}
+	if ((CameraManager = Cast<APlayerCameraManager>(Owner)) != nullptr)
+	{
+		UE_LOG(LogCameraTargeting, Log, TEXT("%s: CameraManager set (successful cast to APlayerCameraManager)."),
+		       *GetName());
 	}
 	else
 	{
-		UE_LOG(LogInit, Error, TEXT("Owner not set to a value!"))
-		CameraManager = nullptr;
+		UE_LOG(LogCameraTargeting, Error, TEXT("%s: CameraManager NOT set (failed cast to APlayerCameraManager)."),
+		       *GetName());
+		return;
+	}
+
+	if (!CameraManager->PCOwner || !CameraManager->PCOwner->GetPawn())
+	{
+		UE_LOG(LogCameraTargeting, Error, TEXT("%s: CameraManager not connected to a player controller."), *GetName());
+		return;
+	}
+
+	if (APlayerCharacter* Player = Cast<APlayerCharacter>(CameraManager->PCOwner->GetPawn()))
+	{
+		PlayerCharacter = Player;
+		UE_LOG(LogCameraTargeting, Log, TEXT("%s: Player found and set successfully."),
+		       *GetName());
+	}
+	else
+	{
+		UE_LOG(LogCameraTargeting, Error, TEXT("%s: Pawn controlled by CameraManager is not a APlayerCharacter."),
+		       *GetName());
 	}
 }

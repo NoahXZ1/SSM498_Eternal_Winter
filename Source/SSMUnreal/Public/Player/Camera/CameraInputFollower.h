@@ -35,26 +35,16 @@ protected:
 	 */
 	virtual void BeginPlay() override;
 
-	void AcceptInput(const FVector& LookInput);
 #pragma endregion
 
 #pragma region Variables
-#pragma region Settings
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera")
-	FVector InputSensitivity = FVector(0.1f);
-#pragma endregion
 #pragma region Members
 	/**
 	 * @brief Distance from the player to the follower, in meters.
 	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera", Meta = (Units="m"))
-	float Distance = 25;
+	float Distance = 1000;
 
-	/**
-	 * @brief Input received from the player.
-	 */
-	UPROPERTY(VisibleInstanceOnly, NotBlueprintable)
-	FVector LookInput = FVector::ZeroVector;
 #pragma endregion
 #pragma endregion
 };

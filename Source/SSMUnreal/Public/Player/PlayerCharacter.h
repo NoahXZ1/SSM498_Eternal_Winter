@@ -11,8 +11,6 @@
 #include "SkillTree/SkillType.h"
 #include "PlayerCharacter.generated.h"
 
-DECLARE_DELEGATE_OneParam(FInputUpdated, const FVector&);
-
 /**
  * @brief Main player character.
  */
@@ -105,7 +103,7 @@ public:
 	 */
 	virtual void Tick(float DeltaTime) override;
 
-#pragma region Getters
+#pragma region Getters/Setters
 
 	[[nodiscard]] FVector GetMoveInput() const
 	{
@@ -115,6 +113,16 @@ public:
 	[[nodiscard]] FVector GetLookInput() const
 	{
 		return LookInput;
+	}
+
+	[[nodiscard]] const FVector& GetLookAtPoint() const
+	{
+		return LookAtPoint;
+	}
+
+	void SetLookAtPoint(const FVector& LookAtPoint)
+	{
+		this->LookAtPoint = LookAtPoint;
 	}
 
 	/**
@@ -127,19 +135,7 @@ public:
 #pragma endregion Methods
 
 #pragma region Variables
-#pragma region Member Variables
-
-public:
-	/**
-	 * @brief Called when the player's move input is updated. Allows for other scripts to use this data.
-	 * @note The input will NOT have been processed yet by the physics at this point.
-	 */
-	FInputUpdated MoveInputUpdated;
-
-	/**
-	 * @brief Called when the player's look input is updated. Allows for other scripts to use this data.
-	 */
-	FInputUpdated LookInputUpdated;
+#pragma region Members
 
 protected:
 	/**
@@ -154,11 +150,20 @@ protected:
 	UPROPERTY(VisibleInstanceOnly, Category = "Input")
 	FVector LookInput;
 
+
 	/**
 	 * @brief How long till the player can dash again?
 	 */
 	UPROPERTY(VisibleInstanceOnly, Category = "Input")
 	float DashTime = 0;
+
+	/**
+	 * @brief What should the player be looking at (in world space)?
+	 */
+	UPROPERTY(VisibleInstanceOnly, Category = "Camera Movement")
+	FVector LookAtPoint;
+
+protected:
 #pragma endregion
 
 #pragma region Settings

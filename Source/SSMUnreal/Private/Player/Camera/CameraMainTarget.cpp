@@ -5,6 +5,7 @@
 
 #include "Extensions/ActorExt.h"
 #include "Extensions/VectorExt.h"
+#include "Player/PlayerCharacter.h"
 
 // Sets default values
 ACameraMainTarget::ACameraMainTarget(): EnemyFollower(nullptr), InputFollower(nullptr)
@@ -31,12 +32,35 @@ void ACameraMainTarget::Tick(const float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	DrawDebugPoint(GetWorld(), GetActorLocation(), 20.0f, FColorList::Orchid, true);
+	const FVector EnemyLoc = EnemyFollower->GetActorLocation();
+	const FVector InputLoc = InputFollower->GetActorLocation();
+	const double Delta = acos(FVector::DotProduct(EnemyLoc, InputLoc) / (EnemyLoc.Length() * InputLoc.Length()));
+	FVector TargetLoc;
+	
 
-	UE_LOG(LogCameraTargeting, Display,
-		   TEXT("[CameraMainTarget: %s] Child Targets Activated:\n\t(self  @ %s)\n\t(enemy @ %s)\n\t(input @ %s)"),
-		   *GetName(),
-		   *VectorExt::CoordStr(GetActorLocation()),
-		   *VectorExt::CoordStr(EnemyFollower->GetActorLocation()),
-		   *VectorExt::CoordStr(InputFollower->GetActorLocation()));
+	if (Delta > MaxTargetSeparation)
+	{
+		// Only follow the input loc.
+		TargetLoc = InputLoc;
+	}
+	else
+	{
+		TargetLoc = (EnemyLoc + InputLoc) / 2.0f;
+	}
+
+	// const FTransform PlayerTransform = PlayerCharacter->GetActorTransform();
+	// TargetLoc = PlayerTransform.InverseTransformPosition(TargetLoc);
+	// TargetLoc = TargetLoc.GetSafeNormal() * DistanceToPlayer;
+	// TargetLoc = PlayerTransform.TransformPosition(TargetLoc);
+	SetActorLocation(TargetLoc);
+	PlayerCharacter->SetLookAtPoint(TargetLoc);
+
+	// Draw all targets in space and log positions.
+	DrawDebugPoint(GetWorld(), GetActorLocation(), 20.0f, FColorList::Orchid, false, DeltaTime);
+	UE_LOG(LogCameraTargeting, Log,
+	       TEXT("[CameraMainTarget: %s] Child Targets Activated:\n\t(self  @ %s)\n\t(enemy @ %s)\n\t(input @ %s)"),
+	       *GetName(),
+	       *VectorExt::CoordStr(GetActorLocation()),
+	       *VectorExt::CoordStr(EnemyFollower->GetActorLocation()),
+	       *VectorExt::CoordStr(InputFollower->GetActorLocation()));
 }

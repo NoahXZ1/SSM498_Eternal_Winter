@@ -3,7 +3,6 @@
 
 #include "Player/Camera/CameraInputFollower.h"
 
-#include "Extensions/VectorExt.h"
 #include "Player/PlayerCharacter.h"
 
 // Sets default values
@@ -18,16 +17,7 @@ ACameraInputFollower::ACameraInputFollower()
 void ACameraInputFollower::BeginPlay()
 {
 	Super::BeginPlay();
-
-	APlayerCharacter::GetPrimaryPlayerCharacter(GetWorld())->
-		LookInputUpdated.BindUObject(this, &ACameraInputFollower::AcceptInput);
-	UE_LOG(LogInit, Display, TEXT("[CameraInputFollower: %s] Initialized"), *GetName());
-}
-
-void ACameraInputFollower::AcceptInput(const FVector& LookInput)
-{
-	this->LookInput = LookInput;
-	UE_LOG(LogCameraTargeting, Log, TEXT("Input Recieved: %s"), *VectorExt::CoordStr(LookInput))
+	UE_LOG(LogInit, Verbose, TEXT("[CameraInputFollower: %s] Initialized"), *GetName());
 }
 
 // Called every frame
@@ -35,5 +25,16 @@ void ACameraInputFollower::Tick(const float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	DrawDebugPoint(GetWorld(), GetActorLocation(), 10.0f, FColorList::Copper, true);
+	// Handle looking.
+	const FVector LookInput = PlayerCharacter->GetLookInput(); 
+	FRotator Rotation = GetActorRotation();
+	Rotation.Yaw += LookInput.X;
+	Rotation.Pitch += LookInput.Y;
+	SetActorRotation(Rotation);
+
+	// Slide it along the new forward angle.
+	SetActorLocation(PlayerCharacter->GetActorLocation() + Rotation.Vector() * Distance);
+
+	// Draw the point in space.
+	DrawDebugPoint(GetWorld(), GetActorLocation(), 10.0f, FColorList::Copper, false, DeltaTime);
 }
