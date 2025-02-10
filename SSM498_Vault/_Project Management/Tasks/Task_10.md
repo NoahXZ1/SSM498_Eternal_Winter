@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Level Blockout
-Status: In Progress
+Status: Done
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-02-12T00:00:00
 Hours-Estimated: 20
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
