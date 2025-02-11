@@ -13,11 +13,11 @@ Assignee:
   - "[[@Tianjian (Travis) He]]"
   - "[[@Xunzhuo (Noah) Zhang]]"
   - "[[@Yixi Knapp]]"
-Due-Date: 2025-02-02T21:02:00
+Due-Date: 2025-02-02T00:00:00
 Hours-Estimated: 1
 Priority: Medium
 Deliverable-Location: ""
-Blocks: 
+Blocks:
 ---
 ## Status:
 ```dataviewjs
