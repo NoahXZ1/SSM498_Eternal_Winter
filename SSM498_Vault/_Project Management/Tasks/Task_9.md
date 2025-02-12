@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: High Concept Design Doc Initial Notes
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Maher Fawaz]]"
   - "[[@Qixuan (Mark) Huang]]"
@@ -11,7 +11,7 @@ Due-Date: 2025-01-30T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: D2l Dropbox
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

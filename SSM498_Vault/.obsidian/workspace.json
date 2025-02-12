@@ -4,31 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "9a218b9b13d0b53c",
+        "id": "c8464803928cc486",
         "type": "tabs",
         "children": [
           {
-            "id": "351e1da5c45bf2f1",
+            "id": "5a12a63d67cb1bd0",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_Project Management/Tasks/Task_30.md",
+                "file": "_Project Management/People/@Sydney Gossage.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Task_30"
-            }
-          },
-          {
-            "id": "d0f463c8747a4e7c",
-            "type": "leaf",
-            "state": {
-              "type": "full-calendar-view",
-              "state": {},
-              "icon": "calendar-glyph",
-              "title": "Calendar"
+              "title": "@Sydney Gossage"
             }
           }
         ]
@@ -63,7 +53,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "Spring",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -104,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "_Project Management/Tasks/Task_81.md",
+                "file": "_Project Management/Tasks/Task_1.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -114,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for Task_81"
+              "title": "Backlinks for Task_1"
             }
           },
           {
@@ -123,12 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "_Project Management/Tasks/Task_81.md",
+                "file": "_Project Management/Tasks/Task_1.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from Task_81"
+              "title": "Outgoing links from Task_1"
             }
           },
           {
@@ -138,9 +128,7 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
+                "useHierarchy": true
               },
               "icon": "lucide-tags",
               "title": "Tags"
@@ -152,17 +140,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "_Project Management/Tasks/Task_81.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
+                "file": "_Project Management/Tasks/Task_1.md"
               },
               "icon": "lucide-list",
-              "title": "Outline of Task_81"
+              "title": "Outline of Task_1"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -184,36 +168,36 @@
       "obsidian-full-calendar:Open Full Calendar": false
     }
   },
-  "active": "351e1da5c45bf2f1",
+  "active": "5a12a63d67cb1bd0",
   "lastOpenFiles": [
-    "_Project Management/Work Log Entries/WL_30-1.md",
-    "_Project Management/Tasks/Task_30.md",
-    "_Project Management/People/@Qixuan (Mark) Huang.md",
-    "_Project Management/Tasks/Task_9.md",
-    "_Project Management/Tasks/Task_15.md",
-    "_Project Management/Tasks/Task_40.md",
-    "_Project Management/Tasks/Task_10.md",
+    "_Project Management/Tasks/Task_20.md",
+    "_Project Management/Work Log Entries/WL_20-1.md",
+    "_Project Management/Tasks/Task_19.md",
+    "_Project Management/Tasks/Task_18.md",
+    "_Project Management/Tasks/Task_16.md",
+    "_Project Management/Tasks/Task_22.md",
+    "_Project Management/Tasks/Task_24.md",
+    "_Project Management/Tasks/Task_25.md",
+    "_Project Management/Tasks/Task_26.md",
     "_Project Management/Tasks/Task_27.md",
+    "_Project Management/People/@Sydney Gossage.md",
     "_Project Management/Work Log Entries/WL_27-4.md",
     "_Project Management/Work Log Entries/WL_27-3.md",
-    "_Project Management/Tasks/Task_81.md",
-    "_Project Management/Events/(Every F,R,W,T,M) Spring Break.md",
-    "_Project Management/Events/2025-02-13 Feb 13th Remembrance (no class).md",
-    "_Project Management/People/@Cameron Otten.md",
-    "_Project Management/Sprints/Sprint_3.md",
-    "_Project Management/Sprints/Sprint_2.md",
-    "_Project Management/Tasks/Task_61.md",
-    "_Project Management/Tasks/Task_80.md",
-    "_Project Management/Sprints/Sprint_5.md",
+    "_Project Management/Work Log Entries/WL_27-2.md",
+    "_Project Management/Work Log Entries/WL_27-1.md",
+    "_Project Management/Work Log Entries/WL_10-14.md",
+    "_Project Management/Tasks/Task_85.md",
+    "_Project Management/Tasks/Task_84.md",
+    "_Project Management/Tasks/Task_83.md",
     "_Project Management/Tasks/Task_82.md",
-    "_Project Management/Tasks/Task_67.md",
-    "_Project Management/Tasks/Task_65.md",
-    "_Project Management/Tasks/Task_66.md",
-    "_Project Management/Tasks/Task_55.md",
-    "_Project Management/Tasks/Task_54.md",
-    "_Project Management/Tasks/Task_47.md",
-    "_Project Management/Organization Chart.canvas",
+    "_Project Management/Tasks/Task_81.md",
+    "_Project Management/Tasks/Task_80.md",
+    "_Project Management/Tasks/Task_79.md",
+    "_Project Management/Tasks/Task_78.md",
+    "_Project Management/Tasks/Task_77.md",
+    "_Project Management/Tasks/Task_76.md",
     "_Project Management/Work Log Entries",
+    "_Project Management/Organization Chart.canvas",
     "Resources/People Pics/DemoPerson.png",
     "_Project Management/Events",
     "_Project Management/Tasks"

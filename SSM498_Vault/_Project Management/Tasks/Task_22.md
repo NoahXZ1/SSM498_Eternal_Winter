@@ -2,11 +2,11 @@
 tags:
   - ProjectManagement/Task
 Task Name: Player Attack Animations
-Status: To Do
+Status: Done
 Assignee:
-  - "[[@Sydney Gossage]]"
+  - "[[@Cat Start]]"
 Due-Date: 2025-02-08T16:19:00
-Hours-Estimated: 
+Hours-Estimated: 1
 Priority: High
 Deliverable-Location: ""
 Blocks:
