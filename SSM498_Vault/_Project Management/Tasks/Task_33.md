@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: wisp flowchart
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Maher Fawaz]]"
 Due-Date: 2025-02-08T12:05:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

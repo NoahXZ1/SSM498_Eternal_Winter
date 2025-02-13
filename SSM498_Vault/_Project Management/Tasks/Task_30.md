@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Level Design Nodes
+Task Name: Level Design Macro Chart
 Status: In Progress
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
@@ -9,7 +9,7 @@ Due-Date: 2025-02-08T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks: 
+Blocks:
 ---
 ## Status:
 ```dataviewjs
@@ -26,10 +26,27 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Level Design Nodes(Pacing)
+Level Design Macro Chart
+
+Nodes(Pacing)
+- mechanics
+	- exploration (jump, swing, icy floor, etc)
+	- combat (light attack, range attack, etc)
+- plot point
+- player emotion
+- player motivation
+- storyboard thumbnail
+- rune (relavant to narrative node and progression)
+- difficulty
+- time
+- controls
+- player movement
+- keys and lock
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
+format the macro chart however is most helpful to you
+you dont necessarily need to include *every* node, i just listed all of info we talked about in class that might be helpful to include. also all of the nodes are subject to change during playtesting, so dont worry about anything being final, just put what you think works for now and we can change it later : )
 
 ## Work Log
 ```dataviewjs
