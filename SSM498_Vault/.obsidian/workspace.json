@@ -13,15 +13,26 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_Project Management/People/@Sydney Gossage.md",
+                "file": "_Project Management/Events/2025-02-13 Feb 13th Remembrance (no class).md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "@Sydney Gossage"
+              "title": "2025-02-13 Feb 13th Remembrance (no class)"
+            }
+          },
+          {
+            "id": "ce7e15e5ab2bf5e0",
+            "type": "leaf",
+            "state": {
+              "type": "full-calendar-view",
+              "state": {},
+              "icon": "calendar-glyph",
+              "title": "Calendar"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -168,8 +179,9 @@
       "obsidian-full-calendar:Open Full Calendar": false
     }
   },
-  "active": "5a12a63d67cb1bd0",
+  "active": "ce7e15e5ab2bf5e0",
   "lastOpenFiles": [
+    "_Project Management/People/@Sydney Gossage.md",
     "_Project Management/Tasks/Task_20.md",
     "_Project Management/Work Log Entries/WL_20-1.md",
     "_Project Management/Tasks/Task_19.md",
@@ -180,7 +192,6 @@
     "_Project Management/Tasks/Task_25.md",
     "_Project Management/Tasks/Task_26.md",
     "_Project Management/Tasks/Task_27.md",
-    "_Project Management/People/@Sydney Gossage.md",
     "_Project Management/Work Log Entries/WL_27-4.md",
     "_Project Management/Work Log Entries/WL_27-3.md",
     "_Project Management/Work Log Entries/WL_27-2.md",
