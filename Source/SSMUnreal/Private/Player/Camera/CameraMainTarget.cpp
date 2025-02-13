@@ -4,7 +4,8 @@
 #include "Player/Camera/CameraMainTarget.h"
 
 #include "Extensions/ActorExt.h"
-#include "Extensions/VectorExt.h"
+#include "Extensions/ShortcutsExt.h"
+#include "Extensions/TransformExt.h"
 #include "Player/PlayerCharacter.h"
 
 // Sets default values
@@ -31,6 +32,7 @@ void ACameraMainTarget::BeginPlay()
 void ACameraMainTarget::Tick(const float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	SetCenter(PlayerCharacter->GetActorLocation());
 
 	const FVector EnemyLoc = EnemyFollower->GetActorLocation();
 	const FVector InputLoc = InputFollower->GetActorLocation();
@@ -52,15 +54,16 @@ void ACameraMainTarget::Tick(const float DeltaTime)
 	// TargetLoc = PlayerTransform.InverseTransformPosition(TargetLoc);
 	// TargetLoc = TargetLoc.GetSafeNormal() * DistanceToPlayer;
 	// TargetLoc = PlayerTransform.TransformPosition(TargetLoc);
-	SetActorLocation(TargetLoc);
+	SetCenter(TargetLoc); // < DEBUG VAR
 	PlayerCharacter->SetLookAtPoint(TargetLoc);
 
 	// Draw all targets in space and log positions.
-	DrawDebugPoint(GetWorld(), GetActorLocation(), 20.0f, FColorList::Orchid, false, DeltaTime);
+	// Draw the point in space.
+	ShortcutsExt::DebugDrawLocation(this, FColorList::Orchid, DeltaTime);
 	UE_LOG(LogCameraTargeting, Log,
 	       TEXT("[CameraMainTarget: %s] Child Targets Activated:\n\t(self  @ %s)\n\t(enemy @ %s)\n\t(input @ %s)"),
 	       *GetName(),
-	       *VectorExt::CoordStr(GetActorLocation()),
-	       *VectorExt::CoordStr(EnemyFollower->GetActorLocation()),
-	       *VectorExt::CoordStr(InputFollower->GetActorLocation()));
+	       *TransformExt::CoordStr(GetActorLocation()),
+	       *TransformExt::CoordStr(EnemyFollower->GetActorLocation()),
+	       *TransformExt::CoordStr(InputFollower->GetActorLocation()));
 }

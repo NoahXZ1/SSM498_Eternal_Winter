@@ -18,6 +18,9 @@ class SSMUNREAL_API ACameraTarget : public AActor
 
 #pragma region Methods
 protected:
+	/**
+	 * @brief Called when actor is instantiated or when game starts.
+	 */
 	virtual void BeginPlay() override;
 #pragma endregion
 	
