@@ -3,7 +3,7 @@
 #include "Player/PlayerCharacter.h"
 
 #include "EnhancedInputComponent.h"
-#include "Extensions/VectorExt.h"
+#include "Extensions/TransformExt.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 // Sets default values
@@ -28,6 +28,8 @@ APlayerCharacter::APlayerCharacter()
 	SpringArm->TargetArmLength = 400.f;
 	SpringArm->bEnableCameraLag = true;
 	SpringArm->CameraLagSpeed = 3.0f;
+
+	GetCharacterMovement()->bOrientRotationToMovement = true;
 
 	AutoPossessPlayer = EAutoReceiveInput::Player0;
 }
@@ -70,10 +72,9 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 {
 	MoveInput = Instance.GetValue().Get<FVector>();
 
-	const FTransform Transform = GetTransform();
-	const FVector WorldMoveDirection = Transform.TransformVector(MoveInput);
+	const FRotator LookRotator = FRotator(0, SpringArm->GetComponentRotation().Yaw, 0);
+	GetCharacterMovement()->AddInputVector(LookRotator.RotateVector(MoveInput));
 
-	GetCharacterMovement()->AddInputVector(WorldMoveDirection);
 	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved move input: %s"), *MoveInput.ToString());
 }
 
@@ -99,7 +100,7 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 {
 	LookInput = Instance.GetValue().Get<FVector>();
-	LookInput = LookInput * VectorExt::ToVector3(CameraSensitivity);
+	LookInput = LookInput * TransformExt::ToVector3(CameraSensitivity);
 	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved look input: %s"), *LookInput.ToString());
 }
 
@@ -146,21 +147,33 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	}
 
 	// Handle looking.
-	const FQuat RotateTo = GetActorTransform().InverseTransformVector(LookAtPoint).Rotation().Quaternion();
-	const FQuat RotateFrom = GetActorForwardVector().Rotation().Quaternion();
+	// const FQuat RotateTo = GetActorTransform().InverseTransformVector(LookAtPoint).Rotation().Quaternion();
+	// const FQuat RotateFrom = GetActorQuat();
+	//
+	// // const FRotator Rotator = FQuat::Slerp(RotateFrom, RotateTo, 1).Rotator();
+	// const FRotator Rotator = RotateFrom.Rotator() - RotateTo.Rotator();
+	//
+	// UE_LOG(LogTemp, Log, TEXT("%s from %s"), *Rotator.ToString(), *RotateTo.Rotator().ToString());
 
-	// const FRotator Rotator = FQuat::Slerp(RotateFrom, RotateTo, 1).Rotator();
-	const FRotator Rotator = RotateFrom.Rotator() - RotateTo.Rotator();
+	// const FRotator RotateFrom = TransformExt::WithoutRoll(GetActorRotation());
+	// const FRotator RotateTo = (LookAtPoint - GetActorLocation()).ToOrientationRotator();
+	// const FRotator RotateDelta = (RotateTo - RotateFrom) * DeltaTime * 500;
+	// const FRotator LookRotator = RotateFrom + RotateDelta;
 
-	UE_LOG(LogTemp, Log, TEXT("%s from %s"), *Rotator.ToString(), *RotateTo.Rotator().ToString());
+	const FRotator LookRotator = (LookAtPoint - GetActorLocation()).ToOrientationRotator();
 	
-	FRotator Rotation = GetActorRotation();
-	Rotation.Yaw = Rotator.Yaw;
-	SetActorRotation(Rotation);
+	FRotator Rotation = SpringArm->GetComponentRotation();
+	Rotation.Yaw = LookRotator.Yaw;
+	Rotation.Pitch = FMath::ClampAngle(LookRotator.Pitch, MinCameraPitch, MaxCameraPitch);
+
 	
-	Rotation = SpringArm->GetComponentRotation();
-	Rotation.Pitch = FMath::ClampAngle(Rotator.Pitch, MinCameraPitch, MaxCameraPitch);
 	SpringArm->SetWorldRotation(Rotation);
+
+	// if (!MoveInput.IsNearlyZero())
+	// {
+	// 	// Non-zero movement, face direction of movement.
+	// 	SetActorRotation(FRotator(0, Rotation.Yaw, 0));
+	// }
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

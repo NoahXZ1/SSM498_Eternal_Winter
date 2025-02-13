@@ -4,9 +4,9 @@
 #include "Player/Camera/CameraEnemyFollower.h"
 
 #include "EngineUtils.h"
-#include "Extensions/VectorExt.h"
+#include "Extensions/ShortcutsExt.h"
+#include "Extensions/TransformExt.h"
 #include "Player/PlayerCharacter.h"
-#include "Player/Camera/CameraMainTarget.h"
 
 // Sets default values
 ACameraEnemyFollower::ACameraEnemyFollower()
@@ -29,7 +29,8 @@ void ACameraEnemyFollower::Tick(const float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	DrawDebugPoint(GetWorld(), GetActorLocation(), 10.0f, FColorList::Coral, true);
+	// Draw the point in space.
+	ShortcutsExt::DebugDrawLocation(this, FColorList::Coral, DeltaTime);
 
 	if (!CameraManager || !CameraManager->PCOwner)
 	{
@@ -52,8 +53,8 @@ void ACameraEnemyFollower::Tick(const float DeltaTime)
 			UE_LOG(LogCameraTargeting, Log, TEXT("[Targeting: '%s', (%s)] %s * %s = %f"),
 			       *ActorItr->GetName(),
 			       bInRange ? TEXT("In Range") : TEXT("Out Range"),
-			       *VectorExt::CoordStr(ActorLocationRel),
-			       *VectorExt::CoordStr(PlayerForward),
+			       *TransformExt::CoordStr(ActorLocationRel),
+			       *TransformExt::CoordStr(PlayerForward),
 			       Theta);
 
 			if (bInRange)

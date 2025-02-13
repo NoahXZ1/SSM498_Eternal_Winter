@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "CameraEnemyFollower.h"
 #include "CameraInputFollower.h"
-#include "CameraTarget.h"
+#include "CameraOrbitalTarget.h"
 #include "GameFramework/Actor.h"
 #include "CameraMainTarget.generated.h"
 
@@ -14,7 +14,7 @@
  * fix and enemy follower is too great, then always be fixed to target.
  */
 UCLASS()
-class SSMUNREAL_API ACameraMainTarget : public ACameraTarget
+class SSMUNREAL_API ACameraMainTarget : public ACameraOrbitalTarget
 {
 	GENERATED_BODY()
 
@@ -70,11 +70,5 @@ protected:
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sub-Targets", meta=(Units="rad"))
 	float MaxTargetSeparation = 0.2618f;	// pi / 12 radians
-
-	/**
-	 * @brief Distance from the player to this object.
-	 */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sub-Targets")
-	float DistanceToPlayer = 1000;
 #pragma endregion
 };

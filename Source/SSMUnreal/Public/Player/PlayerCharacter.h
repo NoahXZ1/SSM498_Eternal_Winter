@@ -115,7 +115,7 @@ public:
 		return LookInput;
 	}
 
-	[[nodiscard]] const FVector& GetLookAtPoint() const
+	[[nodiscard]] FVector GetLookAtPoint() const
 	{
 		return LookAtPoint;
 	}

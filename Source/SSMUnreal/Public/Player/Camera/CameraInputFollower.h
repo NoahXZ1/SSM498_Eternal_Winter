@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "CameraTarget.h"
+#include "CameraOrbitalTarget.h"
 #include "GameFramework/Actor.h"
 #include "CameraInputFollower.generated.h"
 
@@ -11,7 +11,7 @@
  * Follows the camera input.
  */
 UCLASS()
-class SSMUNREAL_API ACameraInputFollower : public ACameraTarget
+class SSMUNREAL_API ACameraInputFollower : public ACameraOrbitalTarget
 {
 	GENERATED_BODY()
 
@@ -35,16 +35,5 @@ protected:
 	 */
 	virtual void BeginPlay() override;
 
-#pragma endregion
-
-#pragma region Variables
-#pragma region Members
-	/**
-	 * @brief Distance from the player to the follower, in meters.
-	 */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera", Meta = (Units="m"))
-	float Distance = 1000;
-
-#pragma endregion
 #pragma endregion
 };
