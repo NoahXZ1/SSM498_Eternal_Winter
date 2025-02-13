@@ -6,7 +6,6 @@
 .vscode/
 .ignore
 SSMUnreal.code-workspace
-Makefile
 
 # Obsidian user-specific files
 SSM498_Vault/.obsidian/app.json
@@ -28,6 +27,9 @@ SSM498_Vault/.obsidian-git-data
 
 # Mac Temp files
 *.DS_Store
+
+# Linux
+Makefile
 
 # Compiled Object files
 *.slo
