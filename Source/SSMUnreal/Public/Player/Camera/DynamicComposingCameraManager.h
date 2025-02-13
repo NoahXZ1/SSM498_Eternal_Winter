@@ -23,8 +23,6 @@ private:
 
 public:
 	virtual void BeginPlay() override;
-
-	virtual void UpdateCamera(const float DeltaTime) override;
 #pragma endregion
 
 #pragma region Variables

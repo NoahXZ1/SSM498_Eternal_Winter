@@ -4,7 +4,7 @@
 
 FVector ACameraOrbitalTarget::SetTheta(const FQuat& Rotation)
 {
-	const FVector NewLocation = Rotation.GetForwardVector() * Distance + Center;
+	const FVector NewLocation = Rotation.GetForwardVector() * OrbitRadius + OrbitCenter;
 	SetActorLocationAndRotation(NewLocation, Rotation);
 	return NewLocation;
 }
@@ -16,7 +16,7 @@ FVector ACameraOrbitalTarget::SetTheta(const FRotator& Rotation)
 
 FVector ACameraOrbitalTarget::SetTheta(const FVector& Forwards)
 {
-	const FVector NewLocation = Forwards * Distance + Center;
+	const FVector NewLocation = Forwards * OrbitRadius + OrbitCenter;
 	SetActorLocationAndRotation(NewLocation, Forwards.Rotation());
 	return NewLocation;
 }
@@ -30,8 +30,8 @@ FVector ACameraOrbitalTarget::SetOrbit(const FVector& Center,
 
 FVector ACameraOrbitalTarget::SetOrbit(const FVector& Target)
 {
-	const FVector NewLocation = (Target - Center).GetSafeNormal() *
-		Distance + Center;
+	const FVector NewLocation = (Target - OrbitCenter).GetSafeNormal() *
+		OrbitRadius + OrbitCenter;
 	SetActorLocation(NewLocation);
 	return NewLocation;
 }

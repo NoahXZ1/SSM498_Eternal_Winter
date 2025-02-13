@@ -20,13 +20,13 @@ protected:
 	 * @brief The distance from the target to the orbital point.
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera", meta=(Units="m"))
-	double Distance = 2500.0;
+	double OrbitRadius = 2500.0;
 
 	/**
 	 * @brief The center of the orbit.
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera", meta=(Units="m"))
-	FVector Center = FVector::Zero();
+	FVector OrbitCenter = FVector::Zero();
 
 protected:
 #pragma endregion
@@ -40,18 +40,18 @@ public:
 	 * @brief Gets the distance from the target to the orbital point.
 	 * @return The distance from the target to the orbital point.
 	 */
-	[[nodiscard]] double GetDistance() const
+	[[nodiscard]] double GetRadius() const
 	{
-		return Distance;
+		return OrbitRadius;
 	}
 
 	/**
 	 * @brief Sets the distance from the target to the orbital point.
 	 * @param Distance The new distance from the target to the orbital point.
 	 */
-	void SetDistance(const double Distance)
+	void SetRadius(const double Distance)
 	{
-		this->Distance = Distance;
+		this->OrbitRadius = Distance;
 	}
 
 	/**
@@ -60,7 +60,7 @@ public:
 	 */
 	[[nodiscard]] FVector GetCenter() const
 	{
-		return Center;
+		return OrbitCenter;
 	}
 
 	/**
@@ -69,7 +69,7 @@ public:
 	 */
 	void SetCenter(const FVector& Center)
 	{
-		this->Center = Center;
+		this->OrbitCenter = Center;
 	}
 
 	/**

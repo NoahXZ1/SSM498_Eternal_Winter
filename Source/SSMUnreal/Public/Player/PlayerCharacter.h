@@ -120,9 +120,9 @@ public:
 		return LookAtPoint;
 	}
 
-	void SetLookAtPoint(const FVector& LookAtPoint)
+	void SetLookAtPoint(const FVector& Target)
 	{
-		this->LookAtPoint = LookAtPoint;
+		this->LookAtPoint = Target;
 	}
 
 	/**
