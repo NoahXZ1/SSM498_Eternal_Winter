@@ -1,10 +1,12 @@
 # Visual Studio 2015 user specific files
 .vs/
+.vsconfig
 
 # Visual Studio Code files
 .vscode/
 .ignore
 SSMUnreal.code-workspace
+Makefile
 
 # Obsidian user-specific files
 SSM498_Vault/.obsidian/app.json
