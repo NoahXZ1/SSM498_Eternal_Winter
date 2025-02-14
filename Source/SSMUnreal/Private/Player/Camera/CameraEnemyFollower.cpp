@@ -21,7 +21,11 @@ void ACameraEnemyFollower::BeginPlay()
 {
 	Super::BeginPlay();
 
-	UE_LOG(LogInit, Display, TEXT("[CameraEnemyFollower: %s] Initialized"), *GetName());
+	UE_LOG(
+		LogInit,
+		Display,
+		TEXT("[CameraEnemyFollower: %s] Initialized"),
+		*GetName());
 }
 
 // Called every frame
@@ -30,15 +34,33 @@ void ACameraEnemyFollower::Tick(const float DeltaTime)
 	Super::Tick(DeltaTime);
 
 	// Draw the point in space.
-	ShortcutsExt::DebugDrawLocation(this, FColorList::Coral, DeltaTime);
+	ShortcutsExt::DrawDebugLocation(
+		this,
+		FColorList::Coral,
+		DeltaTime,
+		10,
+		4);
 
 	if (!CameraManager || !CameraManager->PCOwner)
 	{
-		UE_LOG(LogCameraTargeting, Error, TEXT("Invalid or unset CameraManager in '%s'"), *GetName());
+		UE_LOG(
+			LogCameraTargeting,
+			Error,
+			TEXT("Invalid or unset CameraManager in '%s'"),
+			*GetName());
 		return;
 	}
 
-	const FVector PlayerForward = PlayerCharacter->GetActorForwardVector();
+	const FVector CamForward = CameraManager->GetCameraRotation().Quaternion().
+	                                          GetForwardVector();
+	ShortcutsExt::DrawDebugRay(
+		GetWorld(),
+		PlayerCharacter->GetActorLocation(),
+		CamForward.GetSafeNormal() * 250,
+		50,
+		FColor::Cyan,
+		DeltaTime);
+
 	FVector TotalPosition = FVector::ZeroVector;
 	int PositionCount = 0;
 
@@ -46,16 +68,31 @@ void ACameraEnemyFollower::Tick(const float DeltaTime)
 	{
 		if (ActorItr->ActorHasTag("camera_targetable"))
 		{
-			const FVector ActorLocationRel = PlayerCharacter->GetActorLocation() - ActorItr->GetActorLocation();
-			const double Theta = FQuat::FindBetweenVectors(-PlayerForward, ActorLocationRel).GetAngle();
+			const FVector ActorLocationRel = ActorItr->GetActorLocation() -
+				PlayerCharacter->GetActorLocation();
+			const double Theta = FQuat::FindBetweenVectors(
+				CamForward,
+				ActorLocationRel).GetAngle();
 			const bool bInRange = abs(Theta) <= AutotargetHalfArc;
 
-			UE_LOG(LogCameraTargeting, Log, TEXT("[Targeting: '%s', (%s)] %s * %s = %f"),
-			       *ActorItr->GetName(),
-			       bInRange ? TEXT("In Range") : TEXT("Out Range"),
-			       *TransformExt::CoordStr(ActorLocationRel),
-			       *TransformExt::CoordStr(PlayerForward),
-			       Theta);
+			ShortcutsExt::DrawDebugRay(
+				GetWorld(),
+				PlayerCharacter->GetActorLocation(),
+				ActorLocationRel.GetSafeNormal() * 250,
+				50,
+				bInRange ? FColor::Green : FColor::Red,
+				DeltaTime
+			);
+
+			UE_LOG(
+				LogCameraTargeting,
+				Log,
+				TEXT("[Targeting: '%s', (%s)] %s * %s = %f"),
+				*ActorItr->GetName(),
+				bInRange ? TEXT("In Range") : TEXT("Out Range"),
+				*TransformExt::CoordStr(ActorLocationRel),
+				*TransformExt::CoordStr(CamForward),
+				Theta);
 
 			if (bInRange)
 			{

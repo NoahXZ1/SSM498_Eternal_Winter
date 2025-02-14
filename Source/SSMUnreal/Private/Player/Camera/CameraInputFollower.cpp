@@ -19,7 +19,11 @@ ACameraInputFollower::ACameraInputFollower()
 void ACameraInputFollower::BeginPlay()
 {
 	Super::BeginPlay();
-	UE_LOG(LogInit, Verbose, TEXT("[CameraInputFollower: %s] Initialized"), *GetName());
+	UE_LOG(
+		LogInit,
+		Verbose,
+		TEXT("[CameraInputFollower: %s] Initialized"),
+		*GetName());
 }
 
 // Called every frame
@@ -38,6 +42,16 @@ void ACameraInputFollower::Tick(const float DeltaTime)
 	SetTheta(Rotation);
 
 	// Draw the point in space.
-	UE_LOG(LogCameraTargeting, Log, TEXT("Input: %s"), *TransformExt::CoordStr(LookInput));
-	ShortcutsExt::DebugDrawLocation(this, FColorList::Copper, DeltaTime);
+	UE_LOG(
+		LogCameraTargeting,
+		Log,
+		TEXT("Input: %s"),
+		*TransformExt::CoordStr(LookInput));
+
+	ShortcutsExt::DrawDebugLocation(
+		this,
+		FColorList::Copper,
+		DeltaTime,
+		10,
+		4);
 }

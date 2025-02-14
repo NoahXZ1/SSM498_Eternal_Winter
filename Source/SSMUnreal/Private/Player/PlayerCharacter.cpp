@@ -3,6 +3,7 @@
 #include "Player/PlayerCharacter.h"
 
 #include "EnhancedInputComponent.h"
+#include "Extensions/ShortcutsExt.h"
 #include "Extensions/TransformExt.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
@@ -24,7 +25,9 @@ APlayerCharacter::APlayerCharacter()
 
 	// Assign variables for components/
 	Camera->bUsePawnControlRotation = true;
-	SpringArm->SetRelativeLocationAndRotation(CameraArmLocation, CameraArmRotation);
+	SpringArm->SetRelativeLocationAndRotation(
+		FVector(0.0f, 0.0f, 50.0f),
+		FRotator(-60.0f, 0.0f, 0.0f));
 	SpringArm->TargetArmLength = 400.f;
 	SpringArm->bEnableCameraLag = true;
 	SpringArm->CameraLagSpeed = 3.0f;
@@ -87,7 +90,7 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 	else
 		StopJumping();
 
-	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved jump input: %s"), (JumpInput ? TEXT("True") : TEXT("False")));
+	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved jump input: %s"), TF_TEXT(JumpInput));
 
 	if (JumpInput && CanJump())
 	{

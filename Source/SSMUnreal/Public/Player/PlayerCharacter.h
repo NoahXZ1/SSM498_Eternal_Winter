@@ -150,7 +150,6 @@ protected:
 	UPROPERTY(VisibleInstanceOnly, Category = "Input")
 	FVector LookInput;
 
-
 	/**
 	 * @brief How long till the player can dash again?
 	 */
@@ -162,11 +161,11 @@ protected:
 	 */
 	UPROPERTY(VisibleInstanceOnly, Category = "Camera Movement")
 	FVector LookAtPoint;
-
-protected:
 #pragma endregion
 
 #pragma region Settings
+
+protected:
 	/**
 	 * @brief Maximum sprint speed.
 	 */
@@ -205,18 +204,6 @@ protected:
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
 	FVector2D CameraSensitivity = FVector2D(0.1f, 0.1f);
-
-	/**
-	 * @brief Ending position where the camera arm ends (where the camera is attached to).
-	 */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
-	FVector CameraArmLocation = FVector(0.0f, 0.0f, 50.0f);
-
-	/**
-	 * @brief Rotation of the camera arm.
-	 */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
-	FRotator CameraArmRotation = FRotator(-60.0f, 0.0f, 0.0f);
 
 #pragma region Skill Flags
 	/**

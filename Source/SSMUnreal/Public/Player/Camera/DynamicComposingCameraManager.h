@@ -8,7 +8,8 @@
 
 class ACameraMainTarget;
 /**
- * Camera manager that automatically frames several visible targets, keeping them in the viewport of the camera.
+ * Camera manager that automatically frames several visible targets, keeping
+ * them in the viewport of the camera.
  */
 UCLASS()
 class SSMUNREAL_API ADynamicComposingCameraManager : public APlayerCameraManager

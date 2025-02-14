@@ -41,12 +41,18 @@ public:
 	/**
 	 * @return The EnemyFollower.
 	 */
-	const ACameraEnemyFollower* GetEnemyFollower() const { return EnemyFollower; }
+	const ACameraEnemyFollower* GetEnemyFollower() const
+	{
+		return EnemyFollower;
+	}
 
 	/**
 	 * @return The InputFollower. 
 	 */
-	const ACameraInputFollower* GetInputFollower() const { return InputFollower; }
+	const ACameraInputFollower* GetInputFollower() const
+	{
+		return InputFollower;
+	}
 #pragma endregion
 
 #pragma region Variables
@@ -64,11 +70,34 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Sub-Targets")
 	ACameraInputFollower* InputFollower;
 
+	UPROPERTY(
+		VisibleAnywhere,
+		BlueprintReadOnly,
+		Category = "Sub-Targets",
+		meta=(Units="rad/s"))
+	double RotationRate = PI / 16; 
+
 	/**
-	 * @brief Maximum distance between the enemy and input followers. If the distance is larger than this, only follow
-	 * the input follower.
+	 * @brief Maximum angular distance between the enemy and input followers. If
+	 * the distance is larger than this, only follow the input follower.
+	 * @remark Default value is about pi / 6 radians.
 	 */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sub-Targets", meta=(Units="rad"))
-	float MaxTargetSeparation = 0.2618f;	// pi / 12 radians
+	UPROPERTY(
+		EditAnywhere,
+		BlueprintReadWrite,
+		Category = "Sub-Targets",
+		meta=(Units="rad"))
+	double MaxTargetSeparation = 0.5236;
+
+	/**
+	 * @brief How much "weight" should we give to the enemy follower? Higher
+	 * values means that the enemy follower is followed more closely. 
+	 */
+	UPROPERTY(
+		EditAnywhere,
+		BlueprintReadWrite,
+		Category = "Sub-Targets",
+		meta=(ClampMin="0.0", ClampMax="1.0"))
+	double EnemyWeight = 0.75;
 #pragma endregion
 };
