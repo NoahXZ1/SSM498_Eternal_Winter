@@ -3,18 +3,20 @@
 #include "Player/Camera/CameraMainTarget.h"
 
 #include "VectorTypes.h"
-#include "VectorUtil.h"
 #include "Extensions/ActorExt.h"
+#include "Extensions/NumberExt.h"
 #include "Extensions/ShortcutsExt.h"
 #include "Extensions/TransformExt.h"
 #include "Player/PlayerCharacter.h"
 
-ACameraMainTarget::ACameraMainTarget(): EnemyFollower(nullptr),
-                                        InputFollower(nullptr)
+ACameraMainTarget::ACameraMainTarget()
 {
 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.TickGroup = TG_PostPhysics;
+
+	EnemyFollower = nullptr;
+	InputFollower = nullptr;
 }
 
 void ACameraMainTarget::BeginPlay()
@@ -23,8 +25,9 @@ void ACameraMainTarget::BeginPlay()
 
 	UE_LOG(
 		LogInit,
-		Display,
-		TEXT("[CameraMainTarget: %s] Initialized"),
+		Verbose,
+		TEXT("[%s: %s] Initialized"),
+		*GetClass()->GetName(),
 		*GetName());
 
 	EnemyFollower = ActorExt::SpawnActor<ACameraEnemyFollower>(
@@ -68,12 +71,14 @@ void ACameraMainTarget::Tick(const float DeltaTime)
 	const FQuat CalculatedRotation = FQuat::FastLerp(
 		CurrentRotation,
 		TargetRotation,
-		UE::Geometry::VectorUtil::Clamp<double>(ThetaRatio, 0, 1));
+		NumberExt::Clamp01(ThetaRatio));
 
 	UE_LOG(
 		LogCameraTargeting,
-		Log,
-		TEXT("Ratio: (%f / %f) = %f"),
+		VeryVerbose,
+		TEXT("[%s: %s] Ratio: (%f / %f) = %f"),
+		*GetClass()->GetName(),
+		*GetName(),
 		DeltaTheta,
 		MaxDeltaTheta,
 		ThetaRatio);
@@ -92,10 +97,14 @@ void ACameraMainTarget::Tick(const float DeltaTime)
 
 	UE_LOG(
 		LogCameraTargeting,
-		Verbose,
+		VeryVerbose,
 		TEXT(
-			"[CameraMainTarget: %s] Child Targets Activated:\n\t(self  @ %s)\n\t(enemy @ %s)\n\t(input @ %s)"
+			"[%s: %s] Child Targets Activated:\n"
+			"\t(self  @ %s)\n"
+			"\t(enemy @ %s)\n"
+			"\t(input @ %s)"
 		),
+		*GetClass()->GetName(),
 		*GetName(),
 		*TransformExt::CoordStr(GetActorLocation()),
 		*TransformExt::CoordStr(EnemyFollower->GetActorLocation()),

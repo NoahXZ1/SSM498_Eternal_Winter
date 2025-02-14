@@ -19,8 +19,9 @@ void ACameraEnemyFollower::BeginPlay()
 
 	UE_LOG(
 		LogInit,
-		Display,
-		TEXT("[CameraEnemyFollower: %s] Initialized"),
+		Verbose,
+		TEXT("[%s: %s] Initialized"),
+		*GetClass()->GetName(),
 		*GetName());
 }
 
@@ -81,10 +82,12 @@ void ACameraEnemyFollower::Tick(const float DeltaTime)
 
 			UE_LOG(
 				LogCameraTargeting,
-				Log,
-				TEXT("[Targeting: '%s', (%s)] %s * %s = %f"),
+				VeryVerbose,
+				TEXT("[%s: %s] [Targeting: '%s', (%s)] %s * %s = %f"),
+				*GetClass()->GetName(),
+				*GetName(),
 				*ActorItr->GetName(),
-				bInRange ? TEXT("In Range") : TEXT("Out Range"),
+				TF_CUST(bInRange, "In Range", "Out Range"),
 				*TransformExt::CoordStr(ActorLocationRel),
 				*TransformExt::CoordStr(CamForward),
 				Theta);

@@ -42,8 +42,10 @@ void ACameraInputFollower::Tick(const float DeltaTime)
 	// Draw the point in space.
 	UE_LOG(
 		LogCameraTargeting,
-		Log,
-		TEXT("Input: %s"),
+		VeryVerbose,
+		TEXT("[%s: %s] Input: %s"),
+		*GetClass()->GetName(),
+		*GetName(),
 		*TransformExt::CoordStr(LookInput));
 
 	ShortcutsExt::DrawDebugLocation(

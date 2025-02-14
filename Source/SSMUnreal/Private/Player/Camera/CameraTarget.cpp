@@ -23,20 +23,20 @@ void ACameraTarget::BeginPlay()
 		UE_LOG(
 			LogCameraTargeting,
 			Log,
-			TEXT(
-				"%s: CameraManager set (successful cast to APlayerCameraManager)."
-			),
-			*GetName());
+			TEXT("[%s: %s] CameraManager set; successful cast to %s."),
+			*GetClass()->GetName(),
+			*GetName(),
+			*GetTypeName<APlayerCameraManager>());
 	}
 	else
 	{
 		UE_LOG(
 			LogCameraTargeting,
 			Error,
-			TEXT(
-				"%s: CameraManager NOT set (failed cast to APlayerCameraManager)."
-			),
-			*GetName());
+			TEXT("[%s: %s] CameraManager NOT set; failed cast to %s."),
+			*GetClass()->GetName(),
+			*GetName(),
+			*GetTypeName<APlayerCameraManager>());
 		return;
 	}
 
@@ -45,8 +45,10 @@ void ACameraTarget::BeginPlay()
 		UE_LOG(
 			LogCameraTargeting,
 			Error,
-			TEXT("%s: CameraManager not connected to a player controller."),
-			*GetName());
+			TEXT("[%s: %s] CameraManager not connected to a %s."),
+			*GetClass()->GetName(),
+			*GetName(),
+			*GetTypeName<APawn>());
 		return;
 	}
 
@@ -57,7 +59,8 @@ void ACameraTarget::BeginPlay()
 		UE_LOG(
 			LogCameraTargeting,
 			Log,
-			TEXT("%s: Player found and set successfully."),
+			TEXT("[%s: %s] Player found and set successfully."),
+			*GetClass()->GetName(),
 			*GetName());
 	}
 	else
@@ -66,8 +69,10 @@ void ACameraTarget::BeginPlay()
 			LogCameraTargeting,
 			Error,
 			TEXT(
-				"%s: Pawn controlled by CameraManager is not a APlayerCharacter."
+				"[%s: %s] Pawn controlled by CameraManager is not a %s."
 			),
-			*GetName());
+			*GetClass()->GetName(),
+			*GetName(),
+			*GetTypeName<APlayerCharacter>());
 	}
 }
