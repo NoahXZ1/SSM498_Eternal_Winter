@@ -37,9 +37,11 @@ APlayerCharacter::APlayerCharacter()
 	AutoPossessPlayer = EAutoReceiveInput::Player0;
 }
 
-APlayerCharacter* APlayerCharacter::GetPrimaryPlayerCharacter(const UWorld* World)
+APlayerCharacter* APlayerCharacter::GetPrimaryPlayerCharacter(
+	const UWorld* World)
 {
-	if (const APlayerController* Control = GEngine->GetFirstLocalPlayerController(World); Control != nullptr)
+	if (const APlayerController* Control = GEngine->
+		GetFirstLocalPlayerController(World); Control != nullptr)
 		return Cast<APlayerCharacter>(Control->GetPawn());
 
 	return nullptr;
@@ -75,10 +77,17 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 {
 	MoveInput = Instance.GetValue().Get<FVector>();
 
-	const FRotator LookRotator = FRotator(0, SpringArm->GetComponentRotation().Yaw, 0);
+	const FRotator LookRotator = FRotator(
+		0,
+		SpringArm->GetComponentRotation().Yaw,
+		0);
 	GetCharacterMovement()->AddInputVector(LookRotator.RotateVector(MoveInput));
 
-	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved move input: %s"), *MoveInput.ToString());
+	UE_LOG(
+		LogInput,
+		VeryVerbose,
+		TEXT("Recieved move input: %s"),
+		*MoveInput.ToString());
 }
 
 void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
@@ -90,7 +99,11 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 	else
 		StopJumping();
 
-	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved jump input: %s"), TF_TEXT(JumpInput));
+	UE_LOG(
+		LogInput,
+		VeryVerbose,
+		TEXT("Recieved jump input: %s"),
+		TF_TEXT(JumpInput));
 
 	if (JumpInput && CanJump())
 	{
@@ -104,7 +117,11 @@ void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 {
 	LookInput = Instance.GetValue().Get<FVector>();
 	LookInput = LookInput * TransformExt::ToVector3(CameraSensitivity);
-	UE_LOG(LogInput, VeryVerbose, TEXT("Recieved look input: %s"), *LookInput.ToString());
+	UE_LOG(
+		LogInput,
+		VeryVerbose,
+		TEXT("Recieved look input: %s"),
+		*LookInput.ToString());
 }
 
 void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
@@ -113,13 +130,19 @@ void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 	{
 		const bool DashInput = Instance.GetValue().Get<bool>();
 
-		UE_LOG(LogInput, VeryVerbose, TEXT("Recieved dash input: %s"), (DashInput ? TEXT("True") : TEXT("False")));
+		UE_LOG(
+			LogInput,
+			VeryVerbose,
+			TEXT("Recieved dash input: %s"),
+			TF_TEXT(DashInput));
 
 		if (DashInput && CanDash())
 		{
 			// Do dash.
 			const FVector DashDirection =
-				MoveInput.IsNearlyZero() ? GetActorForwardVector() : GetTransform().TransformVector(MoveInput);
+				MoveInput.IsNearlyZero()
+					? GetActorForwardVector()
+					: GetTransform().TransformVector(MoveInput);
 
 			LaunchCharacter(DashDirection * DashImpulse, true, true);
 			DashTime = DashCooldown;
@@ -130,6 +153,45 @@ void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 
 void APlayerCharacter::PlayerSlide(const FInputActionInstance& Instance)
 {
+	UE_CLOG(
+		!GetCharacterMovement()->CanEverCrouch(),
+		LogInput,
+		Error,
+		TEXT("Trying to crouch while crouching is disabled."));
+
+	if (Instance.GetValue().Get<bool>())
+	{
+		double CurrentSpeed;
+		FVector CurrentMoveDirection;
+		GetCharacterMovement()->Velocity.ToDirectionAndLength(
+			CurrentMoveDirection,
+			CurrentSpeed);
+
+		UE_LOG(
+			LogInput,
+			Display,
+			TEXT("Recieved slide input: "));
+
+		if (CurrentSpeed >= MinSlideSpeed)
+		{
+			// Do a slide.
+			LaunchCharacter(CurrentMoveDirection * SlideImpulse, false, false);
+		}
+		else
+		{
+			if (bIsCrouched) UnCrouch();
+			else Crouch();
+
+			UE_LOG(
+				LogInput,
+				Display,
+				TEXT("Crouch status updated: "
+					"crouch status = %s, "
+					"can crouch = %s"),
+				TF_TEXT(bIsCrouched),
+				TF_TEXT(CanCrouch()));
+		}
+	}
 }
 
 void APlayerCharacter::PlayerAttackPrimary(const FInputActionInstance& Instance)
@@ -150,31 +212,64 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	}
 
 	// Handle looking.
-	const FRotator LookRotator = (LookAtPoint - GetActorLocation()).ToOrientationRotator();
-	
+	const FRotator LookRotator = (LookAtPoint - GetActorLocation()).
+		ToOrientationRotator();
+
 	FRotator Rotation = SpringArm->GetComponentRotation();
 	Rotation.Yaw = LookRotator.Yaw;
-	Rotation.Pitch = FMath::ClampAngle(LookRotator.Pitch, MinCameraPitch, MaxCameraPitch);
-	
+	Rotation.Pitch = FMath::ClampAngle(
+		LookRotator.Pitch,
+		MinCameraPitch,
+		MaxCameraPitch);
+
 	SpringArm->SetWorldRotation(Rotation);
 }
 
-void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+void APlayerCharacter::SetupPlayerInputComponent(
+	UInputComponent* PlayerInputComponent)
 {
-	const APlayerController* PlayerController = Cast<APlayerController>(GetController());
+	const APlayerController* PlayerController = Cast<APlayerController>(
+		GetController());
 
-	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<
+		UEnhancedInputLocalPlayerSubsystem>(
 		PlayerController->GetLocalPlayer());
 
 	Subsystem->ClearAllMappings();
 	Subsystem->AddMappingContext(InputMapping, 0);
 
-	UEnhancedInputComponent* Input = Cast<UEnhancedInputComponent>(PlayerInputComponent);
-	Input->BindAction(IA_Move, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerMove);
-	Input->BindAction(IA_Jump, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerJump);
-	Input->BindAction(IA_Look, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerLook);
-	Input->BindAction(IA_Dash, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerDash);
-	Input->BindAction(IA_AttackPrimary, ETriggerEvent::Triggered, this, &APlayerCharacter::PlayerAttackPrimary);
+	UEnhancedInputComponent* Input = Cast<UEnhancedInputComponent>(
+		PlayerInputComponent);
+	Input->BindAction(
+		IA_Move,
+		ETriggerEvent::Triggered,
+		this,
+		&APlayerCharacter::PlayerMove);
+	Input->BindAction(
+		IA_Jump,
+		ETriggerEvent::Triggered,
+		this,
+		&APlayerCharacter::PlayerJump);
+	Input->BindAction(
+		IA_Look,
+		ETriggerEvent::Triggered,
+		this,
+		&APlayerCharacter::PlayerLook);
+	Input->BindAction(
+		IA_Dash,
+		ETriggerEvent::Triggered,
+		this,
+		&APlayerCharacter::PlayerDash);
+	Input->BindAction(
+		IA_Slide,
+		ETriggerEvent::Triggered,
+		this,
+		&APlayerCharacter::PlayerSlide);
+	Input->BindAction(
+		IA_AttackPrimary,
+		ETriggerEvent::Triggered,
+		this,
+		&APlayerCharacter::PlayerAttackPrimary);
 
 	// Once skill tree is implemented, overwrite the following line to bind control to the menu.
 	// Input->BindAction(IA_Menu_SkillTree, ETriggerEvent::Triggered, SkillTree, &SkillTree::MenuOpenSkillTree);

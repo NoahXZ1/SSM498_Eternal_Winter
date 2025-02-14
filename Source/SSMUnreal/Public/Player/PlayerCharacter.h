@@ -33,7 +33,8 @@ public:
 	 *
 	 * @param PlayerInputComponent The player input data.
 	 */
-	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+	virtual void SetupPlayerInputComponent(
+		UInputComponent* PlayerInputComponent) override;
 #pragma endregion
 
 	/**
@@ -167,19 +168,31 @@ protected:
 
 protected:
 	/**
-	 * @brief Maximum sprint speed.
+	 * @brief The minimum speed at which the slide input performs a slide,
+	 * rather than a crouch.
 	 */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character Movement: Walking", meta=(Units="cm/s"))
-	float MaxSprintSpeed = 900;
+	UPROPERTY(
+		EditAnywhere,
+		BlueprintReadWrite,
+		Category = "Character Movement: Slide",
+		meta=(Units="cm/s"))
+	float MinSlideSpeed = 100;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character Movement: Walking", meta=(Units="cm/s"))
-	float MaxSlideSpeed = 1800;
+	/**
+	 * @brief The impulse given the player when starting to slide.
+	 */
+	UPROPERTY(
+		EditAnywhere,
+		BlueprintReadWrite,
+		Category="Character Movement: Slide",
+		meta=(Units="cm/s"))
+	float SlideImpulse = 5000;
 
 	/**
 	 * @brief Impulse given to the dash movement.
 	 */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
-	float DashImpulse = 25;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	float DashImpulse = 5000;
 
 	/**
 	 * @brief How long to wait between dashes? If negative, no limit.
