@@ -8,7 +8,7 @@
 #include "CameraEnemyFollower.generated.h"
 
 /**
- * Follow groups of enemies visible from the player's viewpoint.
+ * @brief Follow groups of enemies visible from the player's viewpoint.
  */
 UCLASS()
 class SSMUNREAL_API ACameraEnemyFollower : public ACameraTarget
@@ -18,14 +18,21 @@ class SSMUNREAL_API ACameraEnemyFollower : public ACameraTarget
 #pragma region Methods
 
 public:
-	// Sets default values for this actor's properties
+	/**
+	 * @brief Sets default values for this actor's properties.
+	 */
 	ACameraEnemyFollower();
 
-	// Called every frame
+	/**
+	 * @brief Called every frame
+	 * @param DeltaTime Time between updates.
+	 */
 	virtual void Tick(float DeltaTime) override;
 
 protected:
-	// Called when the game starts or when spawned
+	/**
+	 * @brief Called when the game starts or when spawned.
+	 */
 	virtual void BeginPlay() override;
 #pragma endregion
 

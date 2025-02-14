@@ -6,7 +6,6 @@
 #include "Extensions/TransformExt.h"
 #include "Player/PlayerCharacter.h"
 
-// Sets default values
 ACameraInputFollower::ACameraInputFollower()
 {
 	// Set this actor to call Tick() every frame.  You can turn this off to
@@ -15,7 +14,6 @@ ACameraInputFollower::ACameraInputFollower()
 	PrimaryActorTick.TickGroup = TG_PostPhysics;
 }
 
-// Called when the game starts or when spawned
 void ACameraInputFollower::BeginPlay()
 {
 	Super::BeginPlay();

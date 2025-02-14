@@ -7,6 +7,9 @@
 #include "GameFramework/Actor.h"
 #include "CameraOrbitalTarget.generated.h"
 
+/**
+ * @brief A camera target that orbits around some point.
+ */
 UCLASS(Abstract)
 class SSMUNREAL_API ACameraOrbitalTarget : public ACameraTarget
 {
@@ -19,13 +22,21 @@ protected:
 	/**
 	 * @brief The distance from the target to the orbital point.
 	 */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera", meta=(Units="m"))
+	UPROPERTY(
+		EditAnywhere,
+		BlueprintReadWrite,
+		Category = "Camera",
+		meta=(Units="m"))
 	double OrbitRadius = 2500.0;
 
 	/**
 	 * @brief The center of the orbit.
 	 */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera", meta=(Units="m"))
+	UPROPERTY(
+		EditAnywhere,
+		BlueprintReadWrite,
+		Category = "Camera",
+		meta=(Units="m"))
 	FVector OrbitCenter = FVector::Zero();
 
 protected:

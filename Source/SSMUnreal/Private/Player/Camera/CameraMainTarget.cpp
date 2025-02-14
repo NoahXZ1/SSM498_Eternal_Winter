@@ -1,6 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "Player/Camera/CameraMainTarget.h"
 
 #include "VectorTypes.h"
@@ -10,7 +9,6 @@
 #include "Extensions/TransformExt.h"
 #include "Player/PlayerCharacter.h"
 
-// Sets default values
 ACameraMainTarget::ACameraMainTarget(): EnemyFollower(nullptr),
                                         InputFollower(nullptr)
 {
@@ -19,7 +17,6 @@ ACameraMainTarget::ACameraMainTarget(): EnemyFollower(nullptr),
 	PrimaryActorTick.TickGroup = TG_PostPhysics;
 }
 
-// Called when the game starts or when spawned
 void ACameraMainTarget::BeginPlay()
 {
 	Super::BeginPlay();

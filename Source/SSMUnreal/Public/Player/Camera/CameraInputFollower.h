@@ -8,7 +8,7 @@
 #include "CameraInputFollower.generated.h"
 
 /**
- * Follows the camera input.
+ * @brief Follows the camera input.
  */
 UCLASS()
 class SSMUNREAL_API ACameraInputFollower : public ACameraOrbitalTarget

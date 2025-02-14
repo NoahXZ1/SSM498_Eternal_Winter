@@ -9,7 +9,8 @@ class APlayerCharacter;
 DECLARE_LOG_CATEGORY_CLASS(LogCameraTargeting, Log, All);
 
 /**
- * A camera target interface for the DynamicComposingCameraManager (and perhaps other camera managers as well).
+ * @brief A camera target interface for the DynamicComposingCameraManager
+ * (and perhaps other camera managers as well).
  */
 UCLASS(Abstract)
 class SSMUNREAL_API ACameraTarget : public AActor

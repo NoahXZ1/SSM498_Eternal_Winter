@@ -17,7 +17,12 @@ void ADynamicComposingCameraManager::BeginPlay()
 {
 	Super::BeginPlay();
 
-	UE_LOG(LogInit, Display, TEXT("Dynamic composing camera manager begin play"));
-	
-	TargetMain = ActorExt::SpawnActor<ACameraMainTarget>(this, "CameraMainTarget");
+	UE_LOG(
+		LogInit,
+		Display,
+		TEXT("Dynamic composing camera manager begin play"));
+
+	TargetMain = ActorExt::SpawnActor<ACameraMainTarget>(
+		this,
+		"CameraMainTarget");
 }

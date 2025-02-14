@@ -21,11 +21,15 @@ class SSMUNREAL_API ACameraMainTarget : public ACameraOrbitalTarget
 #pragma region Methods
 
 public:
-	// Sets default values for this actor's properties
+	/**
+	 * @brief Sets default values for this actor's properties.
+	 */
 	ACameraMainTarget();
 
 protected:
-	// Called when the game starts or when spawned
+	/**
+	 * @brief Called when the game starts or when spawned.
+	 */
 	virtual void BeginPlay() override;
 
 	/**
