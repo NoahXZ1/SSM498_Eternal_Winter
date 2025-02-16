@@ -10,13 +10,14 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Player/PlayerAnimStates.h"
 #include "SkillTree/SkillType.h"
+#include "GenericTeamAgentInterface.h"
 #include "PlayerCharacter.generated.h"
 
 /**
  * @brief Main player character.
  */
 UCLASS()
-class SSMUNREAL_API APlayerCharacter : public ACharacter
+class SSMUNREAL_API APlayerCharacter : public ACharacter, public IGenericTeamAgentInterface
 {
 	GENERATED_BODY()
 
@@ -133,6 +134,16 @@ public:
 	 * @return The primary player, if found. Otherwise, nullptr.
 	 */
 	static APlayerCharacter* GetPrimaryPlayerCharacter(const UWorld* World);
+
+	void SetGenericTeamId(const FGenericTeamId& InTeamID) override
+	{
+		TeamID = InTeamID;
+	}
+
+	FGenericTeamId GetGenericTeamId() const override
+	{
+		return TeamID;
+	}
 #pragma endregion
 #pragma endregion Methods
 
@@ -140,6 +151,12 @@ public:
 #pragma region Members
 
 protected:
+	/**
+	 * @TeamID
+	 */
+	UPROPERTY(Category = "Team", BlueprintReadWrite, EditAnywhere)
+	uint8 TeamID;
+
 	/**
 	 * @brief Movement input.
 	 */

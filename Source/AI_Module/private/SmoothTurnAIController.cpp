@@ -31,10 +31,10 @@ void ASmoothTurnAIController::UpdateControlRotation(float DeltaTime, bool bUpdat
 
 void ASmoothTurnAIController::SetGenericTeamId(const FGenericTeamId& InTeamID)
 {
-    //AITeamID = (EGameTeam)InTeamID.GetId();
+    TeamID = (EGameTeam)InTeamID.GetId();
 }
 
 FGenericTeamId ASmoothTurnAIController::GetGenericTeamId() const
 {
-    return NULL;
+    return uint8(TeamID);
 }
