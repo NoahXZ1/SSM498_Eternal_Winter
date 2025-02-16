@@ -201,7 +201,6 @@ void APlayerCharacter::PlayerAttackPrimary(const FInputActionInstance& Instance)
 // Called every frame
 void APlayerCharacter::Tick(const float DeltaTime)
 {
-	UE_LOG(LogTemp, Display, TEXT("Tick"));
 	Super::Tick(DeltaTime);
 	CheckJumpInput(DeltaTime);
 
