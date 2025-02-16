@@ -8,6 +8,7 @@
 #include "Components/InputComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Player/PlayerAnimStates.h"
 #include "SkillTree/SkillType.h"
 #include "PlayerCharacter.generated.h"
 
@@ -162,7 +163,19 @@ protected:
 	 */
 	UPROPERTY(VisibleInstanceOnly, Category = "Camera Movement")
 	FVector LookAtPoint;
-#pragma endregion
+
+	/**
+	 * @brief The current animation state for movement.
+	 */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Anim Flags")
+	EMoveState MoveState;
+
+	/**
+	 * @brief The current animation state for attacking.
+	 */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Anim Flags")
+	EAttackState AttackState;
+ #pragma endregion
 
 #pragma region Settings
 

@@ -85,7 +85,7 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 
 	UE_LOG(
 		LogInput,
-		VeryVerbose,
+		Display,
 		TEXT("Recieved move input: %s"),
 		*MoveInput.ToString());
 }
@@ -201,6 +201,7 @@ void APlayerCharacter::PlayerAttackPrimary(const FInputActionInstance& Instance)
 // Called every frame
 void APlayerCharacter::Tick(const float DeltaTime)
 {
+	UE_LOG(LogTemp, Display, TEXT("Tick"));
 	Super::Tick(DeltaTime);
 	CheckJumpInput(DeltaTime);
 
@@ -208,7 +209,6 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	{
 		// Handle dashing cooldown.
 		DashTime -= DeltaTime;
-		UE_LOG(LogTemp, VeryVerbose, TEXT("Dash Timer: %f"), DashTime);
 	}
 
 	// Handle looking.
