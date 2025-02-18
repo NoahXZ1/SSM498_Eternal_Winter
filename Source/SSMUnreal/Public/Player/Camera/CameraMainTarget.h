@@ -74,6 +74,10 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Sub-Targets")
 	ACameraInputFollower* InputFollower;
 
+	/**
+	 * @brief The rate of rotation, in radians per second, of the camera main
+	 * target. This is the maximum rate of rotation. 
+	 */
 	UPROPERTY(
 		VisibleAnywhere,
 		BlueprintReadOnly,
@@ -102,6 +106,6 @@ protected:
 		BlueprintReadWrite,
 		Category = "Sub-Targets",
 		meta=(ClampMin="0.0", ClampMax="1.0"))
-	double EnemyWeight = 0.75;
+	double EnemyWeight = 0.25;
 #pragma endregion
 };
