@@ -88,6 +88,12 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 		Display,
 		TEXT("Recieved move input: %s"),
 		*MoveInput.ToString());
+
+	// Update movement flags.
+	if (!MoveInput.IsNearlyZero())
+	{
+		MoveState = EMoveState::Walk;
+	}
 }
 
 void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
@@ -222,6 +228,9 @@ void APlayerCharacter::Tick(const float DeltaTime)
 		MaxCameraPitch);
 
 	SpringArm->SetWorldRotation(Rotation);
+
+	// Reset movement flags.
+	MoveState = EMoveState::Idle;
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(
