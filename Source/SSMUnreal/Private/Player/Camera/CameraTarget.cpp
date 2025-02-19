@@ -52,27 +52,6 @@ void ACameraTarget::BeginPlay()
 		return;
 	}
 
-	if (APlayerCharacter* Player = Cast<APlayerCharacter>(
-		CameraManager->PCOwner->GetPawn()))
-	{
-		PlayerCharacter = Player;
-		UE_LOG(
-			LogCameraTargeting,
-			Log,
-			TEXT("[%s: %s] Player found and set successfully."),
-			*GetClass()->GetName(),
-			*GetName());
-	}
-	else
-	{
-		UE_LOG(
-			LogCameraTargeting,
-			Error,
-			TEXT(
-				"[%s: %s] Pawn controlled by CameraManager is not a %s."
-			),
-			*GetClass()->GetName(),
-			*GetName(),
-			*GetTypeName<APlayerCharacter>());
-	}
+	PlayerCharacter = APlayerCharacter::CastFromPawn(
+		CameraManager->PCOwner->GetPawn());
 }

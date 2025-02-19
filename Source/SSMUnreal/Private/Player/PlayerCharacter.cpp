@@ -47,6 +47,31 @@ APlayerCharacter* APlayerCharacter::GetPrimaryPlayerCharacter(
 	return nullptr;
 }
 
+APlayerCharacter* APlayerCharacter::CastFromPawn(APawn* InPawn)
+{
+	if (APlayerCharacter* Player = Cast<APlayerCharacter>(InPawn))
+	{
+		UE_LOG(
+			LogPlayerManagement,
+			Log,
+			TEXT("[%s: %s] Player found and set successfully."),
+			*InPawn->GetClass()->GetName(),
+			*InPawn->GetName());
+		return Player;
+	}
+
+	UE_LOG(
+		LogPlayerManagement,
+		Error,
+		TEXT(
+			"[%s: %s] Pawn controlled by CameraManager is not a %s."
+		),
+		*InPawn->GetClass()->GetName(),
+		*InPawn->GetName(),
+		*GetTypeName<APlayerCharacter>());
+	return nullptr;
+}
+
 void APlayerCharacter::AcceptSkill(const ESkillType Skill)
 {
 	switch (Skill)
@@ -88,6 +113,12 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 		Display,
 		TEXT("Recieved move input: %s"),
 		*MoveInput.ToString());
+
+	// Update movement flags.
+	if (!MoveInput.IsNearlyZero())
+	{
+		MoveState = EMoveState::Walk;
+	}
 }
 
 void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
@@ -210,18 +241,8 @@ void APlayerCharacter::Tick(const float DeltaTime)
 		DashTime -= DeltaTime;
 	}
 
-	// Handle looking.
-	const FRotator LookRotator = (LookAtPoint - GetActorLocation()).
-		ToOrientationRotator();
-
-	FRotator Rotation = SpringArm->GetComponentRotation();
-	Rotation.Yaw = LookRotator.Yaw;
-	Rotation.Pitch = FMath::ClampAngle(
-		LookRotator.Pitch,
-		MinCameraPitch,
-		MaxCameraPitch);
-
-	SpringArm->SetWorldRotation(Rotation);
+	// Reset movement flags.
+	MoveState = EMoveState::Idle;
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(

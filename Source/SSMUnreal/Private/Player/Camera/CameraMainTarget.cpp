@@ -53,24 +53,24 @@ void ACameraMainTarget::Tick(const float DeltaTime)
 	// Gets the target location to put this camera target.
 	const FVector TargetLocation =
 		FQuat::FindBetweenVectors(EnemyLoc, InputLoc).GetAngle() >
-		MaxTargetSeparation
+		EnemyFollower->IsFollowerActive()
 			? InputLoc
 			: UE::Geometry::Lerp(InputLoc, EnemyLoc, EnemyWeight);
 
 	// Calculate the rotations required to place the target at TargetLocation,
 	// and interpolate.
-	const FQuat TargetRotation = TargetLocation.ToOrientationQuat();
-	const FQuat CurrentRotation = GetActorQuat();
-	const double DeltaTheta = abs(
-		CurrentRotation.AngularDistance(TargetRotation));
+	const FQuat TargetQuat = TargetLocation.ToOrientationQuat();
+	const FQuat CurrentQuat = GetActorQuat();
+	const double TargetDeltaTheta = abs(
+		CurrentQuat.AngularDistance(TargetQuat));
 	const double MaxDeltaTheta = RotationRate * DeltaTime;
-	const double ThetaRatio = DeltaTime / MaxDeltaTheta;
+	const double ThetaRatio = MaxDeltaTheta / TargetDeltaTheta;
 
 	// Lerp between the Current and Target rotations. Alpha is calculated as the
 	// ratio between the actual rotation and the maximum rotation.
 	const FQuat CalculatedRotation = FQuat::FastLerp(
-		CurrentRotation,
-		TargetRotation,
+		CurrentQuat,
+		TargetQuat,
 		NumberExt::Clamp01(ThetaRatio));
 
 	UE_LOG(
@@ -79,7 +79,7 @@ void ACameraMainTarget::Tick(const float DeltaTime)
 		TEXT("[%s: %s] Ratio: (%f / %f) = %f"),
 		*GetClass()->GetName(),
 		*GetName(),
-		DeltaTheta,
+		TargetDeltaTheta,
 		MaxDeltaTheta,
 		ThetaRatio);
 

@@ -34,7 +34,10 @@ void ACameraInputFollower::Tick(const float DeltaTime)
 	const FVector LookInput = PlayerCharacter->GetLookInput();
 	FRotator Rotation = GetActorRotation();
 	Rotation.Yaw += LookInput.X;
-	Rotation.Pitch -= LookInput.Y;
+	Rotation.Pitch = FMath::Clamp(
+		Rotation.Pitch - LookInput.Y,
+		CameraManager->ViewPitchMin,
+		CameraManager->ViewPitchMax);
 
 	// Slide it along the new forward angle.
 	SetTheta(Rotation);
