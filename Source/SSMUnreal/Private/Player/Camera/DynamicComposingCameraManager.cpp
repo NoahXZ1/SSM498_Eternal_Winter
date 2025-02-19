@@ -7,10 +7,11 @@
 
 ADynamicComposingCameraManager::ADynamicComposingCameraManager()
 {
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.TickGroup = TG_PostPhysics;
 
 	TargetMain = nullptr;
+	PlayerCharacter = nullptr;
 }
 
 void ADynamicComposingCameraManager::BeginPlay()
@@ -25,4 +26,42 @@ void ADynamicComposingCameraManager::BeginPlay()
 	TargetMain = ActorExt::SpawnActor<ACameraMainTarget>(
 		this,
 		"CameraMainTarget");
+	AddTickPrerequisiteActor(TargetMain);
+
+	if (!PCOwner || !PCOwner->GetPawn())
+	{
+		UE_LOG(
+			LogCameraTargeting,
+			Error,
+			TEXT("[%s: %s] CameraManager not connected to a %s."),
+			*GetClass()->GetName(),
+			*GetName(),
+			*GetTypeName<APawn>());
+		return;
+	}
+
+	PlayerCharacter = APlayerCharacter::CastFromPawn(PCOwner->GetPawn());
+}
+
+void ADynamicComposingCameraManager::Tick(const float DeltaSeconds)
+{
+	// Super::Tick(DeltaSeconds);
+
+	if (PlayerCharacter)
+	{
+		// Handle looking.
+		const FVector LookAtPoint = PlayerCharacter->GetLookAtPoint();
+		const FVector PlayerLocation = PlayerCharacter->GetActorLocation();
+		const FRotator LookRotator = (LookAtPoint - PlayerLocation).
+			ToOrientationRotator();
+
+		FRotator Rotation = PlayerCharacter->GetCameraGimbleRotation();
+		Rotation.Yaw = LookRotator.Yaw;
+		Rotation.Pitch = FMath::ClampAngle(
+			LookRotator.Pitch,
+			ViewPitchMin,
+			ViewPitchMax);
+
+		PlayerCharacter->SetCameraGimbleRotation(Rotation);
+	}
 }

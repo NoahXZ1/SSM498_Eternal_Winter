@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Player/PlayerCharacter.h"
 #include "DynamicComposingCameraManager.generated.h"
 
 class ACameraMainTarget;
@@ -30,6 +31,10 @@ public:
 	 * @brief Called when the game starts or when spawned.
 	 */
 	virtual void BeginPlay() override;
+
+protected:
+	virtual void Tick(float DeltaSeconds) override;
+
 #pragma endregion
 
 #pragma region Variables
@@ -41,6 +46,12 @@ protected:
 	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera Target")
 	ACameraMainTarget* TargetMain;
+
+	/**
+	 * @brief The player character. Needed to retrieve inputs.
+	 */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Player Character")
+	APlayerCharacter* PlayerCharacter;
 #pragma endregion
 #pragma endregion
 };

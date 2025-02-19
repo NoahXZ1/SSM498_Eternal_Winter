@@ -100,8 +100,21 @@ void ACameraEnemyFollower::Tick(const float DeltaTime)
 		}
 	}
 
+	UE_LOG(
+		LogTemp,
+		Log,
+		TEXT("[%s: %s] Positions: %d"),
+		*GetClass()->GetName(),
+		*GetName(),
+		PositionCount);
+
 	if (PositionCount > 0)
 	{
 		SetActorLocation(TotalPosition / PositionCount);
+		bFollowerActive = true;
+	}
+	else
+	{
+		bFollowerActive = false;
 	}
 }

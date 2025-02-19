@@ -15,7 +15,45 @@ class SSMUNREAL_API ACameraEnemyFollower : public ACameraTarget
 {
 	GENERATED_BODY()
 
+#pragma region Variables
+
+protected:
+	/**
+	 * The distance from the player in which targets can be detected.
+	 */
+	UPROPERTY(
+		EditAnywhere,
+		BlueprintReadWrite,
+		Category = "Auto Target",
+		meta=(Units="cm"))
+	float AutotargetDistance = 25000;
+
+	/**
+	 * The arc in front of the player in which targets are detected.
+	 * @remark Default value of PI/36 is 5 degrees.
+	 */
+	UPROPERTY(
+		EditAnywhere,
+		BlueprintReadWrite,
+		Category = "Auto Target",
+		meta=(Units="rad"))
+	float AutotargetHalfArc = PI / 36;
+
+	/**
+	 * @brief Whether the follower is currently active.
+	 */
+	bool bFollowerActive = false;
+#pragma endregion
+
 #pragma region Methods
+#pragma region Getters / Setters
+
+public:
+	[[nodiscard]] bool IsFollowerActive() const
+	{
+		return bFollowerActive;
+	}
+#pragma endregion
 
 public:
 	/**
@@ -34,21 +72,5 @@ protected:
 	 * @brief Called when the game starts or when spawned.
 	 */
 	virtual void BeginPlay() override;
-#pragma endregion
-
-#pragma region Variables
-
-protected:
-	/**
-	 * The distance from the player in which targets can be detected.
-	 */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Auto Target", meta=(Units="cm"))
-	float AutotargetDistance = 25000;
-
-	/**
-	 * The arc in front of the player in which targets are detected.
-	 */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Auto Target", meta=(Units="rad"))
-	float AutotargetHalfArc = 0.523598775598; // < pi / 6 = 30 degrees
 #pragma endregion
 };

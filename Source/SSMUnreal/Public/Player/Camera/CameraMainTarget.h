@@ -74,24 +74,16 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Sub-Targets")
 	ACameraInputFollower* InputFollower;
 
+	/**
+	 * @brief Maximum rate of camera rotation, in radians per second.
+	 * @remark Default value of PI / 2 is equal to 90 degrees per second.
+	 */
 	UPROPERTY(
 		VisibleAnywhere,
 		BlueprintReadOnly,
 		Category = "Sub-Targets",
 		meta=(Units="rad/s"))
-	double RotationRate = PI / 16; 
-
-	/**
-	 * @brief Maximum angular distance between the enemy and input followers. If
-	 * the distance is larger than this, only follow the input follower.
-	 * @remark Default value is about pi / 6 radians.
-	 */
-	UPROPERTY(
-		EditAnywhere,
-		BlueprintReadWrite,
-		Category = "Sub-Targets",
-		meta=(Units="rad"))
-	double MaxTargetSeparation = 0.5236;
+	double RotationRate = PI / 2;
 
 	/**
 	 * @brief How much "weight" should we give to the enemy follower? Higher

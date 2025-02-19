@@ -106,7 +106,7 @@ public:
 	 */
 	virtual void Tick(float DeltaTime) override;
 
-#pragma region Getters/Setters
+#pragma region Getters / Setters
 
 	[[nodiscard]] FVector GetMoveInput() const
 	{
@@ -123,9 +123,19 @@ public:
 		return LookAtPoint;
 	}
 
+	[[nodiscard]] FRotator GetCameraGimbleRotation() const
+	{
+		return SpringArm->GetComponentRotation();
+	}
+
 	void SetLookAtPoint(const FVector& Target)
 	{
 		this->LookAtPoint = Target;
+	}
+
+	void SetCameraGimbleRotation(const FRotator& WorldRotation) const
+	{
+		SpringArm->SetWorldRotation(WorldRotation);
 	}
 
 	/**
@@ -135,12 +145,20 @@ public:
 	 */
 	static APlayerCharacter* GetPrimaryPlayerCharacter(const UWorld* World);
 
-	void SetGenericTeamId(const FGenericTeamId& InTeamID) override
+	/**
+	 * @brief Tries to cast InPawn to APlayerCharacter.
+	 * @param InPawn Pawn to cast from.
+	 * @return A pointer to the player character if it can be cast from InPawn,
+	 * otherwise nullptr.
+	 */
+	static APlayerCharacter* CastFromPawn(APawn* InPawn);
+
+	virtual void SetGenericTeamId(const FGenericTeamId& InTeamID) override
 	{
 		TeamID = InTeamID;
 	}
 
-	FGenericTeamId GetGenericTeamId() const override
+	virtual FGenericTeamId GetGenericTeamId() const override
 	{
 		return TeamID;
 	}
@@ -229,18 +247,6 @@ protected:
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
 	float DashCooldown = 5;
-
-	/**
-	 * @brief Maximum pitch of the camera, in degrees.
-	 */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
-	float MaxCameraPitch = 60;
-
-	/**
-	 * @brief Minimum pitch of the camera, in degrees.
-	 */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
-	float MinCameraPitch = -60;
 
 	/**
 	 * @brief Camera sensitivity for the Yaw and Pitch (x, y).
