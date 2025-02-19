@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Blockout Boss Arena
-Status: To Do
+Status: In Progress
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-02-23T00:00:00
-Hours-Estimated: 
+Hours-Estimated: 10
 Priority: Medium
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
