@@ -94,6 +94,6 @@ protected:
 		BlueprintReadWrite,
 		Category = "Sub-Targets",
 		meta=(ClampMin="0.0", ClampMax="1.0"))
-	double EnemyWeight = 0.75;
+	double EnemyWeight = 0.5;
 #pragma endregion
 };

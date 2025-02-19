@@ -59,6 +59,7 @@ void ACameraEnemyFollower::Tick(const float DeltaTime)
 
 	FVector TotalPosition = FVector::ZeroVector;
 	int PositionCount = 0;
+	bool bShouldActivate = false;
 
 	for (TActorIterator<AActor> ActorItr(GetWorld()); ActorItr; ++ActorItr)
 	{
@@ -69,14 +70,15 @@ void ACameraEnemyFollower::Tick(const float DeltaTime)
 			const double Theta = FQuat::FindBetweenVectors(
 				CamForward,
 				ActorLocationRel).GetAngle();
-			const bool bInRange = abs(Theta) <= AutotargetHalfArc;
+			const bool bInCalcRange = abs(Theta) <= DetectionHalfArc;
+			const bool bInActiveRange = abs(Theta) <= ActiveHalfArc;
 
 			ShortcutsExt::DrawDebugRay(
 				GetWorld(),
 				PlayerCharacter->GetActorLocation(),
 				ActorLocationRel.GetSafeNormal() * 250,
 				50,
-				bInRange ? FColor::Green : FColor::Red,
+				bInCalcRange ? FColor::Green : FColor::Red,
 				DeltaTime
 			);
 
@@ -87,26 +89,25 @@ void ACameraEnemyFollower::Tick(const float DeltaTime)
 				*GetClass()->GetName(),
 				*GetName(),
 				*ActorItr->GetName(),
-				TF_CUST(bInRange, "In Range", "Out Range"),
+				TF_CUST(bInCalcRange, "In Range", "Out Range"),
 				*TransformExt::CoordStr(ActorLocationRel),
 				*TransformExt::CoordStr(CamForward),
 				Theta);
 
-			if (bInRange)
+			if (bInCalcRange)
 			{
 				TotalPosition += ActorItr->GetActorLocation();
 				PositionCount++;
 			}
+
+			bShouldActivate |= bInActiveRange;
 		}
 	}
 
 	if (PositionCount > 0)
 	{
 		SetActorLocation(TotalPosition / PositionCount);
-		bFollowerActive = true;
 	}
-	else
-	{
-		bFollowerActive = false;
-	}
+	
+	bFollowerActive = bShouldActivate;
 }

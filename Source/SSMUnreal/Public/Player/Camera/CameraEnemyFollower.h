@@ -30,15 +30,27 @@ protected:
 
 	/**
 	 * The arc in front of the player in which targets are detected.
-	 * @remark Default value of PI/12 is 15 degrees.
+	 * @remark Default value of PI/6 is 30 degrees.
 	 */
 	UPROPERTY(
 		EditAnywhere,
 		BlueprintReadWrite,
 		Category = "Auto Target",
 		meta=(Units="rad"))
-	float AutotargetHalfArc = PI / 12;
+	float DetectionHalfArc = PI / 6;
 
+	/**
+	 * The arc in front of the player in which targets are actively snapped
+	 * onto.
+	 * @remark Default value of PI/36 is 5 degrees.
+	 */
+	UPROPERTY(
+		EditAnywhere,
+		BlueprintReadWrite,
+		Category = "Auto Target",
+		meta=(Units="rad"))
+	float ActiveHalfArc = PI / 36;
+	
 	/**
 	 * @brief Whether the follower is currently active.
 	 */
