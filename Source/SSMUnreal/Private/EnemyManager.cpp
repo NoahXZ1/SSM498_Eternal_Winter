@@ -13,8 +13,6 @@ UEnemyManager::UEnemyManager()
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = true;
 
-	AggroQueryRequest = FEnvQueryRequest(AggroQuery, this);
-
 	// ...
 }
 
@@ -33,6 +31,8 @@ void UEnemyManager::BeginPlay()
 		instance = this;
 	else
 		this->DestroyComponent();
+
+	AggroQueryRequest = FEnvQueryRequest(AggroQuery, this->GetOwner());
 	// ...
 	
 }
@@ -47,6 +47,7 @@ void UEnemyManager::TickComponent(float DeltaTime, ELevelTick TickType, FActorCo
 }
 void UEnemyManager::RunAggroEQSQuery()
 {
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, TEXT("Getting Enemy"));
 	AggroQueryRequest.Execute(EEnvQueryRunMode::SingleResult, this, &UEnemyManager::OnAggroQueryFinished);
 }
 
@@ -56,6 +57,10 @@ void UEnemyManager::OnAggroQueryFinished(TSharedPtr<FEnvQueryResult> Result)
 	{
 		AActor* bestEnemy = Result->GetItemAsActor(0);
 		IIEnemyManagerAPI::Execute_SetAggro(bestEnemy);
+		GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, TEXT("Selected Enemy"));
+	}
+	else {
+		GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, TEXT("PROBLEM"));
 	}
 }
 
@@ -80,5 +85,6 @@ void UEnemyManager::RemoveEnemy(int pwr)
 	if (waiting)
 	{
 		RunAggroEQSQuery();
+		waiting--;
 	}
 }

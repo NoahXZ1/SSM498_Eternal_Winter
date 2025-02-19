@@ -9,6 +9,5 @@ void ASSMBase::StartPlay()
 {
     //Setup our teams detection
     FGenericTeamId::SetAttitudeSolver(&USSMTeamSettings::GetAttitude);
-    GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, TEXT("TESTING"));
     Super::StartPlay();
 }

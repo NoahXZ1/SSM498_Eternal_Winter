@@ -34,6 +34,7 @@ void UEQSStunTest::RunTest(FEnvQueryInstance& QueryInstance) const
 		}
 
 		It.SetScore(TestPurpose, FilterType, stunned, bWantsStunned);
+		GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, TEXT("RunningQuery"));
 	}
 }
 
