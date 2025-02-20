@@ -51,9 +51,7 @@ void ACameraMainTarget::Tick(const float DeltaTime)
 	SetCenter(Center);
 
 	// Gets the target location to put this camera target.
-	const FVector TargetLocation =
-		FQuat::FindBetweenVectors(EnemyLoc, InputLoc).GetAngle() >
-		EnemyFollower->IsFollowerActive()
+	const FVector TargetLocation = EnemyFollower->IsFollowerActive()
 			? InputLoc
 			: UE::Geometry::Lerp(InputLoc, EnemyLoc, EnemyWeight);
 
