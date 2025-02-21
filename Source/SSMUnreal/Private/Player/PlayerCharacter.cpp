@@ -314,12 +314,12 @@ void APlayerCharacter::SetupPlayerInputComponent(
 		&APlayerCharacter::PlayerSlide);
 	Input->BindAction(
 		IA_AttackPrimary,
-		ETriggerEvent::Triggered | ETriggerEvent::Completed,
+		ETriggerEvent::Triggered,
 		this,
 		&APlayerCharacter::PlayerAttackPrimary);
 	Input->BindAction(
 		IA_AttackSecondary,
-		ETriggerEvent::Triggered | ETriggerEvent::Completed,
+		ETriggerEvent::Triggered,
 		this,
 		&APlayerCharacter::PlayerAttackPrimary);
 
