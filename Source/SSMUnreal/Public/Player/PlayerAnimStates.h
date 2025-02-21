@@ -16,6 +16,5 @@ UENUM(BlueprintType)
 enum class EAttackState: uint8
 {
 	NoWeapon,
-	DrawSword,
-	SheathSword
+	SwordAttack,
 };

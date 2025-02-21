@@ -200,6 +200,18 @@ protected:
 	FVector LookAtPoint;
 
 	/**
+	 * @brief Normalized velocity without the Z component.
+	 */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera Movement")
+	FVector2D HorizontalVelocityNormalized;
+
+	/**
+	 * @brief Current speed (length of velocity) minus the Z component.
+	 */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera Movement")
+	double HorizontalSpeed;
+
+	/**
 	 * @brief The current animation state for movement.
 	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Anim Flags")

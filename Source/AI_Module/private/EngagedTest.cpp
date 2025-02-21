@@ -1,8 +1,9 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "EngagedTest.h"
-#include "AIQueryInterface.h"
+#include "AI_Module/public/EngagedTest.h"
+
+#include "AI_Module/public/AIQueryInterface.h"
 #include "EnvironmentQuery/Items/EnvQueryItemType_ActorBase.h"
 
 UEngagedTest::UEngagedTest()

@@ -227,6 +227,7 @@ void APlayerCharacter::PlayerSlide(const FInputActionInstance& Instance)
 
 void APlayerCharacter::PlayerAttackPrimary(const FInputActionInstance& Instance)
 {
+	AttackState = EAttackState::SwordAttack;
 }
 
 // Called every frame
@@ -243,6 +244,12 @@ void APlayerCharacter::Tick(const float DeltaTime)
 
 	// Reset movement flags.
 	MoveState = EMoveState::Idle;
+	AttackState = EAttackState::NoWeapon;
+
+	// Update anim variables.
+	TransformExt::ToVector2(GetVelocity()).ToDirectionAndLength(
+		HorizontalVelocityNormalized,
+		HorizontalSpeed);
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(
