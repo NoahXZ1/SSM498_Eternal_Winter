@@ -110,7 +110,7 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 
 	UE_LOG(
 		LogInput,
-		Display,
+		VeryVerbose,
 		TEXT("Recieved move input: %s"),
 		*MoveInput.ToString());
 
@@ -227,7 +227,27 @@ void APlayerCharacter::PlayerSlide(const FInputActionInstance& Instance)
 
 void APlayerCharacter::PlayerAttackPrimary(const FInputActionInstance& Instance)
 {
-	AttackState = EAttackState::SwordAttack;
+	if (Instance.GetValue().Get<bool>())
+	{
+		AttackState |= EAttackState::Primary;
+	}
+	else
+	{
+		AttackState &= ~EAttackState::Primary;
+	}
+}
+
+void APlayerCharacter::PlayerAttackSecondary(
+	const FInputActionInstance& Instance)
+{
+	if (Instance.GetValue().Get<bool>())
+	{
+		AttackState |= EAttackState::Secondary;
+	}
+	else
+	{
+		AttackState &= ~EAttackState::Secondary;
+	}
 }
 
 // Called every frame
@@ -242,9 +262,9 @@ void APlayerCharacter::Tick(const float DeltaTime)
 		DashTime -= DeltaTime;
 	}
 
-	// Reset movement flags.
-	MoveState = EMoveState::Idle;
-	AttackState = EAttackState::NoWeapon;
+	// // Reset movement flags.
+	// MoveState = EMoveState::Idle;
+	// AttackState = EAttackState::NoWeapon;
 
 	// Update anim variables.
 	TransformExt::ToVector2(GetVelocity()).ToDirectionAndLength(
@@ -294,7 +314,12 @@ void APlayerCharacter::SetupPlayerInputComponent(
 		&APlayerCharacter::PlayerSlide);
 	Input->BindAction(
 		IA_AttackPrimary,
-		ETriggerEvent::Triggered,
+		ETriggerEvent::Triggered | ETriggerEvent::Completed,
+		this,
+		&APlayerCharacter::PlayerAttackPrimary);
+	Input->BindAction(
+		IA_AttackSecondary,
+		ETriggerEvent::Triggered | ETriggerEvent::Completed,
 		this,
 		&APlayerCharacter::PlayerAttackPrimary);
 

@@ -96,6 +96,12 @@ protected:
 	 * @param Instance The movement instance.
 	 */
 	void PlayerAttackPrimary(const FInputActionInstance& Instance);
+
+	/**
+	 * @brief Handle player secondary attack.
+	 * @param Instance The movement instance.
+	 */
+	void PlayerAttackSecondary(const FInputActionInstance& Instance);
 #pragma endregion
 
 public:
@@ -329,6 +335,12 @@ protected:
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* IA_AttackPrimary;
+
+	/**
+	 * @brief The input action for secondary attacks.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputAction* IA_AttackSecondary;
 
 	/**
 	 * @brief The input action to bring up the skill tree menu.

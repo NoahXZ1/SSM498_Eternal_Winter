@@ -28,11 +28,10 @@ void ACameraInputFollower::BeginPlay()
 void ACameraInputFollower::Tick(const float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	SetCenter(PlayerCharacter->GetActorLocation());
 
 	// Handle looking.
 	const FVector LookInput = PlayerCharacter->GetLookInput();
-	FRotator Rotation = GetActorRotation();
+	FRotator Rotation = GetOrbitRotation();
 	Rotation.Yaw += LookInput.X;
 	Rotation.Pitch = FMath::Clamp(
 		Rotation.Pitch - LookInput.Y,
@@ -40,7 +39,7 @@ void ACameraInputFollower::Tick(const float DeltaTime)
 		CameraManager->ViewPitchMax);
 
 	// Slide it along the new forward angle.
-	SetTheta(Rotation);
+	SetOrbitParameters(PlayerCharacter->GetActorLocation(), Rotation);
 
 	// Draw the point in space.
 	UE_LOG(
@@ -51,10 +50,5 @@ void ACameraInputFollower::Tick(const float DeltaTime)
 		*GetName(),
 		*TransformExt::CoordStr(LookInput));
 
-	ShortcutsExt::DrawDebugLocation(
-		this,
-		FColorList::Copper,
-		DeltaTime,
-		10,
-		4);
+	DrawOrbit(DeltaTime, FColorList::Copper);
 }
