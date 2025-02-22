@@ -4,27 +4,28 @@
 
 #include "CoreMinimal.h"
 #include "EnhancedInputSubsystems.h"
+#include "GenericTeamAgentInterface.h"
 #include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Player/PlayerAnimStates.h"
 #include "SkillTree/SkillType.h"
-#include "GenericTeamAgentInterface.h"
 #include "PlayerCharacter.generated.h"
 
 /**
  * @brief Main player character.
  */
 UCLASS()
-class SSMUNREAL_API APlayerCharacter : public ACharacter, public IGenericTeamAgentInterface
+class SSMUNREAL_API APlayerCharacter : public ACharacter,
+                                       public IGenericTeamAgentInterface
 {
 	GENERATED_BODY()
 
 #pragma region Methods
+#pragma region Instantiation
 
 public:
-#pragma region Instantiation
 	/**
 	 * @brief Sets default values for this character's properties.
 	 */
@@ -37,20 +38,21 @@ public:
 	 */
 	virtual void SetupPlayerInputComponent(
 		UInputComponent* PlayerInputComponent) override;
-#pragma endregion
-
-	/**
-	 * @brief Accepts some skill from the skill tree. You can get the PlayerCharacter with the GetPrimaryPlayerCharacter
-	 * command.
-	 * @param Skill The SkillType being obtained by the player.
-	 */
-	void AcceptSkill(const ESkillType Skill);
 
 protected:
 	/**
 	 * @brief Called when the game starts or when spawned.
 	 */
 	virtual void BeginPlay() override;
+#pragma endregion
+
+public:
+	/**
+	 * @brief Accepts some skill from the skill tree. You can get the
+	 * PlayerCharacter with the GetPrimaryPlayerCharacter command.
+	 * @param Skill The SkillType being obtained by the player.
+	 */
+	void AcceptSkill(const ESkillType Skill);
 
 #pragma region Input Handlers
 	/**
@@ -103,6 +105,8 @@ protected:
 	 */
 	void PlayerAttackSecondary(const FInputActionInstance& Instance);
 #pragma endregion
+	
+#pragma region Update
 
 public:
 	/**
@@ -111,6 +115,7 @@ public:
 	 * @param DeltaTime Time between updates.
 	 */
 	virtual void Tick(float DeltaTime) override;
+#pragma endregion
 
 #pragma region Getters / Setters
 
@@ -158,6 +163,9 @@ public:
 	 * otherwise nullptr.
 	 */
 	static APlayerCharacter* CastFromPawn(APawn* InPawn);
+
+	UFUNCTION(BlueprintCallable)
+	bool ShouldPlayAttackAnim() const;
 
 	virtual void SetGenericTeamId(const FGenericTeamId& InTeamID) override
 	{
@@ -228,7 +236,7 @@ protected:
 	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Anim Flags")
 	EAttackState AttackState;
- #pragma endregion
+#pragma endregion
 
 #pragma region Settings
 

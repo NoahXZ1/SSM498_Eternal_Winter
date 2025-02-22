@@ -72,6 +72,11 @@ APlayerCharacter* APlayerCharacter::CastFromPawn(APawn* InPawn)
 	return nullptr;
 }
 
+bool APlayerCharacter::ShouldPlayAttackAnim() const
+{
+	return AttackState != EAttackState::NoWeapon;
+}
+
 void APlayerCharacter::AcceptSkill(const ESkillType Skill)
 {
 	switch (Skill)
