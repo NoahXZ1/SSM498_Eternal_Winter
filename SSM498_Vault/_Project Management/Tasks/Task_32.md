@@ -2,11 +2,11 @@
 tags:
   - ProjectManagement/Task
 Task Name: Player Weapon Concept Art
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-02-08T11:55:00
-Hours-Estimated: 
+Hours-Estimated: 0.5
 Priority: 
 Deliverable-Location: ""
 Blocks:
