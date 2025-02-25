@@ -4,13 +4,13 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "ActorSpawner.generated.h"
+#include "RCActorSpawner.generated.h"
 
 /**
  * @brief A spawner for actors.
  */
 UCLASS()
-class SSMUNREAL_API AActorSpawner : public AActor
+class SSMUNREAL_API ARCActorSpawner : public AActor
 {
 	GENERATED_BODY()
 
@@ -30,7 +30,7 @@ public:
 
 public:
 	// Sets default values for this actor's properties
-	AActorSpawner();
+	ARCActorSpawner();
 
 protected:
 	// Called when the game starts or when spawned
