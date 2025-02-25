@@ -1,19 +1,19 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "Utils/ActorSpawner.h"
+#include "Utils/RCActorSpawner.h"
 
 #include "Extensions/TransformExt.h"
 
 
 // Sets default values
-AActorSpawner::AActorSpawner()
+ARCActorSpawner::ARCActorSpawner()
 {
 	PrimaryActorTick.bCanEverTick = false;
 }
 
 // Called when the game starts or when spawned
-void AActorSpawner::BeginPlay()
+void ARCActorSpawner::BeginPlay()
 {
 	Super::BeginPlay();
 
