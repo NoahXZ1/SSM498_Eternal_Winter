@@ -5,7 +5,6 @@
 #include "VectorTypes.h"
 #include "Extensions/ActorExt.h"
 #include "Extensions/NumberExt.h"
-#include "Extensions/ShortcutsExt.h"
 #include "Extensions/TransformExt.h"
 #include "Player/PlayerCharacter.h"
 
@@ -48,12 +47,9 @@ void ACameraMainTarget::Tick(const float DeltaTime)
 	const FVector Center = PlayerCharacter->GetActorLocation();
 	const FVector EnemyLoc = EnemyFollower->GetActorLocation() - Center;
 	const FVector InputLoc = InputFollower->GetActorLocation() - Center;
-	SetCenter(Center);
 
 	// Gets the target location to put this camera target.
-	const FVector TargetLocation =
-		FQuat::FindBetweenVectors(EnemyLoc, InputLoc).GetAngle() >
-		EnemyFollower->IsFollowerActive()
+	const FVector TargetLocation = EnemyFollower->IsFollowerActive()
 			? InputLoc
 			: UE::Geometry::Lerp(InputLoc, EnemyLoc, EnemyWeight);
 
@@ -83,17 +79,12 @@ void ACameraMainTarget::Tick(const float DeltaTime)
 		MaxDeltaTheta,
 		ThetaRatio);
 
-	SetTheta(CalculatedRotation.GetNormalized());
+	SetOrbitParameters(Center, CalculatedRotation.Rotator());
 	PlayerCharacter->SetLookAtPoint(GetActorLocation());
 
 	// Draw all targets in space and log positions.
 	// Draw the point in space.
-	ShortcutsExt::DrawDebugLocation(
-		this,
-		FColorList::BrightGold,
-		DeltaTime,
-		25,
-		1);
+	DrawOrbit(DeltaTime, FColorList::BrightGold, 1, 25);
 
 	UE_LOG(
 		LogCameraTargeting,

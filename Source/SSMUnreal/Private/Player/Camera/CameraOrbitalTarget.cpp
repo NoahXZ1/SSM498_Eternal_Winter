@@ -2,36 +2,53 @@
 
 #include "Player/Camera/CameraOrbitalTarget.h"
 
-FVector ACameraOrbitalTarget::SetTheta(const FQuat& Rotation)
+#include "Extensions/ShortcutsExt.h"
+
+void ACameraOrbitalTarget::Tick(const float DeltaSeconds)
 {
-	const FVector NewLocation = Rotation.GetForwardVector() * OrbitRadius + OrbitCenter;
+	Super::Tick(DeltaSeconds);
+
+	OrbitRotation = GetActorRotation();
+}
+
+FVector ACameraOrbitalTarget::SetOrbitParameters(
+	const FVector& Center,
+	const double& Radius,
+	const FRotator& Rotation)
+{
+	this->OrbitCenter = Center;
+	this->OrbitRadius = Radius;
+
+	const FVector Forwards = Rotation.Quaternion().GetForwardVector();
+	const FVector NewLocation = Forwards * Radius + Center;
 	SetActorLocationAndRotation(NewLocation, Rotation);
+
 	return NewLocation;
 }
 
-FVector ACameraOrbitalTarget::SetTheta(const FRotator& Rotation)
+void ACameraOrbitalTarget::DrawOrbit(
+	const double& DeltaTime,
+	const FColor& Color,
+	const double& Depth,
+	const double& Size) const
 {
-	return SetTheta(Rotation.Quaternion());
-}
-
-FVector ACameraOrbitalTarget::SetTheta(const FVector& Forwards)
-{
-	const FVector NewLocation = Forwards * OrbitRadius + OrbitCenter;
-	SetActorLocationAndRotation(NewLocation, Forwards.Rotation());
-	return NewLocation;
-}
-
-FVector ACameraOrbitalTarget::SetOrbit(const FVector& Center,
-                                       const FVector& Target)
-{
-	SetCenter(Center);
-	return SetOrbit(Target);
-}
-
-FVector ACameraOrbitalTarget::SetOrbit(const FVector& Target)
-{
-	const FVector NewLocation = (Target - OrbitCenter).GetSafeNormal() *
-		OrbitRadius + OrbitCenter;
-	SetActorLocation(NewLocation);
-	return NewLocation;
+	const FVector Euler = OrbitRotation.Euler();
+	DrawCircle(
+		GetWorld(),
+		OrbitCenter,
+		Euler.XAxisVector,
+		Euler.YAxisVector,
+		Color.WithAlpha(trunc(Color.A / 2.0)),
+		OrbitRadius,
+		64,
+		false,
+		DeltaTime,
+		Depth,
+		Size);
+	ShortcutsExt::DrawDebugLocation(
+		this,
+		Color,
+		DeltaTime,
+		Size * 2,
+		Depth + 1);
 }

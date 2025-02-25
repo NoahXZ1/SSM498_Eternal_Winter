@@ -4,27 +4,28 @@
 
 #include "CoreMinimal.h"
 #include "EnhancedInputSubsystems.h"
+#include "GenericTeamAgentInterface.h"
 #include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Player/PlayerAnimStates.h"
 #include "SkillTree/SkillType.h"
-#include "GenericTeamAgentInterface.h"
 #include "PlayerCharacter.generated.h"
 
 /**
  * @brief Main player character.
  */
 UCLASS()
-class SSMUNREAL_API APlayerCharacter : public ACharacter, public IGenericTeamAgentInterface
+class SSMUNREAL_API APlayerCharacter : public ACharacter,
+                                       public IGenericTeamAgentInterface
 {
 	GENERATED_BODY()
 
 #pragma region Methods
+#pragma region Instantiation
 
 public:
-#pragma region Instantiation
 	/**
 	 * @brief Sets default values for this character's properties.
 	 */
@@ -37,20 +38,21 @@ public:
 	 */
 	virtual void SetupPlayerInputComponent(
 		UInputComponent* PlayerInputComponent) override;
-#pragma endregion
-
-	/**
-	 * @brief Accepts some skill from the skill tree. You can get the PlayerCharacter with the GetPrimaryPlayerCharacter
-	 * command.
-	 * @param Skill The SkillType being obtained by the player.
-	 */
-	void AcceptSkill(const ESkillType Skill);
 
 protected:
 	/**
 	 * @brief Called when the game starts or when spawned.
 	 */
 	virtual void BeginPlay() override;
+#pragma endregion
+
+public:
+	/**
+	 * @brief Accepts some skill from the skill tree. You can get the
+	 * PlayerCharacter with the GetPrimaryPlayerCharacter command.
+	 * @param Skill The SkillType being obtained by the player.
+	 */
+	void AcceptSkill(const ESkillType Skill);
 
 #pragma region Input Handlers
 	/**
@@ -96,7 +98,15 @@ protected:
 	 * @param Instance The movement instance.
 	 */
 	void PlayerAttackPrimary(const FInputActionInstance& Instance);
+
+	/**
+	 * @brief Handle player secondary attack.
+	 * @param Instance The movement instance.
+	 */
+	void PlayerAttackSecondary(const FInputActionInstance& Instance);
 #pragma endregion
+	
+#pragma region Update
 
 public:
 	/**
@@ -105,6 +115,7 @@ public:
 	 * @param DeltaTime Time between updates.
 	 */
 	virtual void Tick(float DeltaTime) override;
+#pragma endregion
 
 #pragma region Getters / Setters
 
@@ -153,6 +164,9 @@ public:
 	 */
 	static APlayerCharacter* CastFromPawn(APawn* InPawn);
 
+	UFUNCTION(BlueprintCallable)
+	bool ShouldPlayAttackAnim() const;
+
 	virtual void SetGenericTeamId(const FGenericTeamId& InTeamID) override
 	{
 		TeamID = InTeamID;
@@ -200,6 +214,18 @@ protected:
 	FVector LookAtPoint;
 
 	/**
+	 * @brief Normalized velocity without the Z component.
+	 */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera Movement")
+	FVector2D HorizontalVelocityNormalized;
+
+	/**
+	 * @brief Current speed (length of velocity) minus the Z component.
+	 */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera Movement")
+	double HorizontalSpeed;
+
+	/**
 	 * @brief The current animation state for movement.
 	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Anim Flags")
@@ -210,7 +236,7 @@ protected:
 	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Anim Flags")
 	EAttackState AttackState;
- #pragma endregion
+#pragma endregion
 
 #pragma region Settings
 
@@ -317,6 +343,12 @@ protected:
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* IA_AttackPrimary;
+
+	/**
+	 * @brief The input action for secondary attacks.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputAction* IA_AttackSecondary;
 
 	/**
 	 * @brief The input action to bring up the skill tree menu.
