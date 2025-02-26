@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Playtesting LV1 Blockout
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-02-19T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

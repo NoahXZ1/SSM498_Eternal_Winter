@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: List of Level/Narrative Art Assets Needed
-Status: To Do
+Status: In Progress
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-02-16T00:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
