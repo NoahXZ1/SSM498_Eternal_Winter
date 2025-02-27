@@ -6,7 +6,7 @@
 #include "Components/ActorComponent.h"
 #include "HealthSystem.generated.h"
 
-DECLARE_EVENT(UHealthSystem, FOnDeath)
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeath);
 
 /// <summary>
 /// A class for handling health.
@@ -27,6 +27,7 @@ public:
 	uint8 curHealth;
 
 	// Death Event
+	UPROPERTY(BlueprintAssignable, Category = "Events")
 	FOnDeath OnDeath;
 
 
