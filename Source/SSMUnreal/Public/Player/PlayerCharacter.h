@@ -192,13 +192,13 @@ protected:
 	/**
 	 * @brief Movement input.
 	 */
-	UPROPERTY(VisibleInstanceOnly, Category = "Input")
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Input")
 	FVector MoveInput;
 
 	/**
 	 * @brief Camera pan input.
 	 */
-	UPROPERTY(VisibleInstanceOnly, Category = "Input")
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Input")
 	FVector LookInput;
 
 	/**
