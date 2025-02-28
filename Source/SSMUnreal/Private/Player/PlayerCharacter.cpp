@@ -107,23 +107,23 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 {
 	MoveInput = Instance.GetValue().Get<FVector>();
 
-	const FRotator LookRotator = FRotator(
-		0,
-		SpringArm->GetComponentRotation().Yaw,
-		0);
-	GetCharacterMovement()->AddInputVector(LookRotator.RotateVector(MoveInput));
-
-	UE_LOG(
-		LogInput,
-		VeryVerbose,
-		TEXT("Recieved move input: %s"),
-		*MoveInput.ToString());
-
-	// Update movement flags.
-	if (!MoveInput.IsNearlyZero())
-	{
-		MoveState = EMoveState::Walk;
-	}
+	// const FRotator LookRotator = FRotator(
+	// 	0,
+	// 	SpringArm->GetComponentRotation().Yaw,
+	// 	0);
+	// GetCharacterMovement()->AddInputVector(LookRotator.RotateVector(MoveInput));
+	//
+	// UE_LOG(
+	// 	LogInput,
+	// 	VeryVerbose,
+	// 	TEXT("Recieved move input: %s"),
+	// 	*MoveInput.ToString());
+	//
+	// // Update movement flags.
+	// if (!MoveInput.IsNearlyZero())
+	// {
+	// 	MoveState = EMoveState::Walk;
+	// }
 }
 
 void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
@@ -152,7 +152,7 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 {
 	LookInput = Instance.GetValue().Get<FVector>();
-	LookInput = LookInput * TransformExt::ToVector3(CameraSensitivity);
+	LookInput *= TransformExt::ToVector3(CameraSensitivity);
 	UE_LOG(
 		LogInput,
 		VeryVerbose,
@@ -275,6 +275,14 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	TransformExt::ToVector2(GetVelocity()).ToDirectionAndLength(
 		HorizontalVelocityNormalized,
 		HorizontalSpeed);
+
+	UE_LOG(
+		LogTemp,
+		Log,
+		TEXT("[%s] %s  %s"),
+		*GetRequiredRotationDelta().ToCompactString(),
+		*GetCameraGimbleRotation().ToCompactString(),
+		*GetActorRotation().ToCompactString());
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(

@@ -134,6 +134,7 @@ public:
 		return LookAtPoint;
 	}
 
+	UFUNCTION(BlueprintCallable)
 	[[nodiscard]] FRotator GetCameraGimbleRotation() const
 	{
 		return SpringArm->GetComponentRotation();
@@ -146,7 +147,7 @@ public:
 
 	void SetCameraGimbleRotation(const FRotator& WorldRotation) const
 	{
-		SpringArm->SetWorldRotation(WorldRotation);
+		SpringArm->SetWorldRotation(FRotator(0, WorldRotation.Yaw, 0));
 	}
 
 	/**
@@ -166,6 +167,12 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	bool ShouldPlayAttackAnim() const;
+
+	UFUNCTION(BlueprintCallable)
+	[[nodiscard]] FRotator GetRequiredRotationDelta() const
+	{
+		return GetCameraGimbleRotation() - GetActorRotation();
+	}
 
 	virtual void SetGenericTeamId(const FGenericTeamId& InTeamID) override
 	{
