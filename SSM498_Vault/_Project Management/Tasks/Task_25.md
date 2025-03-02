@@ -5,10 +5,10 @@ Task Name: Player Model
 Status: To Do
 Assignee:
   - "[[@Yixi Knapp]]"
-Due-Date: 2025-02-08T00:00:00
+Due-Date: 2025-03-01T23:00:00
 Hours-Estimated: 
-Priority: High
-Deliverable-Location: ""
+Priority: Very High
+Deliverable-Location: Player folder in the unreal project
 Blocks:
 ---
 ## Status:

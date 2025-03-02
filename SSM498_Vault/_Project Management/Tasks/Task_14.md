@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Basic Skill Tree Functionality
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Xunzhuo (Noah) Zhang]]"
 Due-Date: 2025-01-27T00:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

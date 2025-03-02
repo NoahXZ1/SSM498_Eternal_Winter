@@ -7,7 +7,7 @@ portfolio:
 discord-username: 
 Pronouns: She/They
 ---
-%% Ordered list of professional priorities (1 is highest priority) during the duration of this project. %%
+v%% Ordered list of professional priorities (1 is highest priority) during the duration of this project. %%
 1. Get more experience tracking sprints and managing scope
 ## Time Invested
 ```dataviewjs

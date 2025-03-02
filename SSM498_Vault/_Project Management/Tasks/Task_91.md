@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Rune Decals
+Task Name: Skill Tree Rune Art
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-02-23T03:17:00
+Due-Date: 2025-03-07T00:00:00
 Hours-Estimated: 
-Priority: 
-Deliverable-Location: ""
+Priority: Very High
+Deliverable-Location: Art Folder in the Google Drive, Art Assets/Narrative
 Blocks:
 ---
 ## Status:
@@ -26,11 +26,12 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Rune Decals
+Skill Tree Rune Decals
+create the final art that will be shown in the level for the rune powerup areas
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
-
+upload them to the Art Folder in the Google Drive and the Art Assets/Narrative folder in the unreal project
 ## Work Log
 ```dataviewjs
 // Function to get the resolved page path from a link

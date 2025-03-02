@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: narrative thumbnails
+Task Name: Narrative Thumbnails
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-02-16T02:34:00
+Due-Date: 2025-03-01T23:00:00
 Hours-Estimated: 
-Priority: 
-Deliverable-Location: ""
+Priority: Very High
+Deliverable-Location: Art Folder in the Google Drive
 Blocks:
 ---
 ## Status:
@@ -26,9 +26,13 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
+Narrative Thumbnails
+- small concept art image for each piece of wall art
+- plan pacing and narrative beats
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
+upload them to the Art Folder in the Google Drive
 
 ## Work Log
 ```dataviewjs

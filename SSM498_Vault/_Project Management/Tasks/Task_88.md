@@ -5,10 +5,10 @@ Task Name: RTS Snow
 Status: To Do
 Assignee:
   - "[[@Yixi Knapp]]"
-Due-Date: 2025-02-23T03:14:00
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: Medium
-Deliverable-Location: ""
+Priority: High
+Deliverable-Location: Art Assets folder in the unreal project
 Blocks:
 ---
 ## Status:
@@ -27,6 +27,7 @@ if (pages.length > 0) {
 ## Description
 %% What does this task entail? Think of deliverables! %%
 RTS Snow
+
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

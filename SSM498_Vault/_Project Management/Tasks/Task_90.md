@@ -1,13 +1,13 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: UI Art
+Task Name: "UI Art: Skill Tree"
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-02-23T03:16:00
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: Medium
+Priority: High
 Deliverable-Location: ""
 Blocks:
 ---
@@ -26,8 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-UI Art
-meet w [[@Tianjian (Travis) He]] for UI design
+UI Art: Skill Tree
+meet w [[@Maher Fawaz]] for UI design
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

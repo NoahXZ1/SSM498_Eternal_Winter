@@ -9,7 +9,7 @@ Due-Date: 2025-02-20
 Hours-Estimated: 12
 Priority: 
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -25,7 +25,8 @@ if (pages.length > 0) {
 ### Asset Location (when applicable):
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
-Configure player animations (and research).
+Player animations
+- Configure player animations (and research).
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
