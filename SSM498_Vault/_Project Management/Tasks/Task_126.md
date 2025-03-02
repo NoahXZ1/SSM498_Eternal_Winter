@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: "UI Design: Gameplay"
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Maher Fawaz]]"
 Due-Date: 2025-03-01T23:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: 
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
