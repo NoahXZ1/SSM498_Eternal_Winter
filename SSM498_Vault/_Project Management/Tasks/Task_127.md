@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: "UI Design: Skill Tree"
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Maher Fawaz]]"
 Due-Date: 2025-03-08T00:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
