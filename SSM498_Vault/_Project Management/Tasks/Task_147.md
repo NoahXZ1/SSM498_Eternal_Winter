@@ -1,12 +1,12 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Boss Blockout Scene Edits
+Task Name: remove boss blockout from main blockout scene
 Status: To Do
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-03-10T23:00:00
-Hours-Estimated: 1
+Hours-Estimated: 0.5
 Priority: High
 Deliverable-Location: Unreal Project
 Blocks:
@@ -26,10 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Boss Blockout Scene
-adjust scale to account for boss giant's size
-- more verticality
-- 
+remove boss blockout from main blockout scene
 
 
 ### Recommended Approach

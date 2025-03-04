@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: UI Wireframe
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Tianjian (Travis) He]]"
 Due-Date: 2025-02-09T03:30:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
