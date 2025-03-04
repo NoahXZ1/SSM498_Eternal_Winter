@@ -1,13 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: 
+Task Name: Boss Blockout Scene Edits
 Status: To Do
-Assignee: 
-Due-Date: YYYY-MM-DD
-Hours-Estimated: 
-Priority: 
-Deliverable-Location: ""
+Assignee:
+  - "[[@Qixuan (Mark) Huang]]"
+Due-Date: 2025-03-10T23:00:00
+Hours-Estimated: 1
+Priority: High
+Deliverable-Location: Unreal Project
 Blocks:
 ---
 ## Status:
@@ -25,6 +26,11 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
+Boss Blockout Scene
+adjust scale to account for boss giant's size
+- more verticality
+- 
+
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
