@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: "UI Art: Pause Menu"
+Task Name: "UI Art: Scroll"
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-22T00:00:00
 Hours-Estimated: 
-Priority: Medium
-Deliverable-Location: ""
+Priority: Very High
+Deliverable-Location: Art Folder in the Google Drive
 Blocks:
 ---
 ## Status:
@@ -28,7 +28,9 @@ if (pages.length > 0) {
 %% What does this task entail? Think of deliverables! %%
 UI Art: Pause Menu
 meet w [[@Maher Fawaz]] for UI design
+[UI figma](<https://www.figma.com/design/msNFJOZTTZ1FO1F6M52zM6/EW_UI-Prototype?node-id=61-8&t=7upFM91ArHHwPPSv-0>)
 
+- scroll background
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 

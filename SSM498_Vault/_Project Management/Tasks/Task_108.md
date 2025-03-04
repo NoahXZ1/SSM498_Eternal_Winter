@@ -5,9 +5,9 @@ Task Name: Narrative Final Art
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-03-07T00:00:00
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: Very High
+Priority: High
 Deliverable-Location: Art Assets/Narrative
 Blocks:
 ---
