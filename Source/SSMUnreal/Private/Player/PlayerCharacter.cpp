@@ -72,11 +72,6 @@ APlayerCharacter* APlayerCharacter::CastFromPawn(APawn* InPawn)
 	return nullptr;
 }
 
-bool APlayerCharacter::ShouldPlayAttackAnim() const
-{
-	return AttackState != EAttackState::NoWeapon;
-}
-
 void APlayerCharacter::AcceptSkill(const ESkillType Skill)
 {
 	switch (Skill)
@@ -279,8 +274,7 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	UE_LOG(
 		LogTemp,
 		Log,
-		TEXT("[%s] %s  %s"),
-		*GetRequiredRotationDelta().ToCompactString(),
+		TEXT("%s : %s"),
 		*GetCameraGimbleRotation().ToCompactString(),
 		*GetActorRotation().ToCompactString());
 }
