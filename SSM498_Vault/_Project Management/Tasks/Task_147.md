@@ -1,13 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: 
+Task Name: remove boss blockout from main blockout scene
 Status: To Do
-Assignee: 
-Due-Date: YYYY-MM-DD
-Hours-Estimated: 
-Priority: 
-Deliverable-Location: ""
+Assignee:
+  - "[[@Qixuan (Mark) Huang]]"
+Due-Date: 2025-03-10T23:00:00
+Hours-Estimated: 0.5
+Priority: High
+Deliverable-Location: Unreal Project
 Blocks:
 ---
 ## Status:
@@ -25,6 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
+remove boss blockout from main blockout scene
+
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
