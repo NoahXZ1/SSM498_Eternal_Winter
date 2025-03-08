@@ -21,10 +21,10 @@ public:
 	UHealthSystem();
 	// max health
 	UPROPERTY(EditAnywhere)
-	uint8 maxHealth;
+	float maxHealth;
 	// current health
 	UPROPERTY(EditAnywhere)
-	uint8 curHealth;
+	float curHealth;
 
 	// Death Event
 	UPROPERTY(BlueprintAssignable, Category = "Events")
@@ -41,7 +41,16 @@ public:
 
 	// Taking Damage
 	UFUNCTION(BlueprintCallable)
-	void TakeDamage(uint8 dmg);
+	void TakeDamage(float dmg);
 
 	void TriggerDeath();
+
+	UFUNCTION(BlueprintPure)
+	float GetCurrentHealth() { return curHealth; };
+
+	UFUNCTION(BlueprintPure)
+	float GetMaxHealth() { return maxHealth; };
+
+	UFUNCTION(BlueprintPure)
+	float GetHealthRatio() { return curHealth/maxHealth; };
 };
