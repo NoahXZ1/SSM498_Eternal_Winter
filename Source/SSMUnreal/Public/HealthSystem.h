@@ -53,4 +53,11 @@ public:
 
 	UFUNCTION(BlueprintPure)
 	float GetHealthRatio() { return curHealth/maxHealth; };
+
+	UFUNCTION(BlueprintPure)
+	float SetCurrentHealth(float cHealth) { curHealth = cHealth;  return curHealth; };
+
+	UFUNCTION(BlueprintCallable)
+	float SetMaxHealth(float mHealth, bool heal) { maxHealth = mHealth;  curHealth = heal ? mHealth : curHealth;  return maxHealth; };
+
 };
