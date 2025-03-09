@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Boss Design
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Tianjian (Travis) He]]"
 Due-Date: 2025-02-08T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Research Sound Effects
-Status: To Do
+Status: In Progress
 Assignee:
   - "[[@Tianjian (Travis) He]]"
 Due-Date: 2025-03-01T23:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
