@@ -27,10 +27,11 @@ if (pages.length > 0) {
 ## Description
 %% What does this task entail? Think of deliverables! %%
 UI Functionality
-- Main menu
-- Pause menu
+- Skill Tree
 - Gameplay
 - [Scroll](https://docs.google.com/document/d/1D9CJdYgTOynmgnQCc0DIZvz_UeARPTo-aeRB620ZkVM/edit?tab=t.0#heading=h.f29ngpgvq1el)
+- Main Menu
+- Pause Menu
 
 [UI Documentation](https://www.figma.com/design/msNFJOZTTZ1FO1F6M52zM6/EW_UI-Prototype?node-id=0-1&t=zgUHjLyG9Std0pWu-1)
 
