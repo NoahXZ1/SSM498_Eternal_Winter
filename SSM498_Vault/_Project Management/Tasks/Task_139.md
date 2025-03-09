@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Combat Theme
+Task Name: Combat Theme Draft
 Status: To Do
 Assignee:
   - "[[@Claire Oselador]]"
@@ -26,7 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Combat Theme
+Combat Theme Draft
+- variation/addition to the main environmental theme
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

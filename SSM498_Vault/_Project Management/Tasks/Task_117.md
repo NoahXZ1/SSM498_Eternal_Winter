@@ -27,6 +27,8 @@ if (pages.length > 0) {
 ## Description
 %% What does this task entail? Think of deliverables! %%
 Player Attack Functionality
+- melee attacks
+- magic attacks
 - [player design documentation](https://docs.google.com/document/d/1zNCyNWIaIOvO9y4taKVX2IFJhuh7pEQU5wqa4P5YbEA/edit?tab=t.5g7cjqji6yzm#heading=h.t0wz2elddwn3)
 
 

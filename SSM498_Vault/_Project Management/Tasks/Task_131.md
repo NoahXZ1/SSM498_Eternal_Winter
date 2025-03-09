@@ -30,6 +30,8 @@ Add Texture, Materials, and Art to Level Blockout
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
+- talk with [[@Sydney Gossage]] to go over narrative art placement
+- talk with [[@Maher Fawaz]] to go over rune placement
 
 ## Work Log
 ```dataviewjs

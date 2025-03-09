@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: plan sprint 3 meetings
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Cat Start]]"
 Due-Date: 2025-03-01T00:00:00
 Hours-Estimated: 1
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

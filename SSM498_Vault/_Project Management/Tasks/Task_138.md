@@ -1,13 +1,13 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Environment Theme
+Task Name: Environment Theme Draft
 Status: To Do
 Assignee:
   - "[[@Claire Oselador]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: Very High
+Priority: High
 Deliverable-Location: ""
 Blocks:
 ---
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Environment Theme
+Environment Theme Draft
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

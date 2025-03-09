@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: team msg
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Cat Start]]"
 Due-Date: 2025-03-01T00:00:00
 Hours-Estimated: 1
 Priority: 
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

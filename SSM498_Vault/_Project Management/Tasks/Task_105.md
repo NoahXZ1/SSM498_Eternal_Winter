@@ -5,7 +5,7 @@ Task Name: "UI Art: Menu"
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-03-22T00:00:00
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: Art Folder in the Google Drive
