@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: Audio Implementation Set-Up
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Claire Oselador]]"
   - "[[@Tianjian (Travis) He]]"
@@ -10,7 +10,7 @@ Due-Date: 2025-01-30T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

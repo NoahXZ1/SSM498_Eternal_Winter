@@ -7,8 +7,8 @@ Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: High
-Deliverable-Location: ""
+Priority: Very High
+Deliverable-Location: Art Folder in the Google Drive
 Blocks:
 ---
 ## Status:
@@ -27,7 +27,14 @@ if (pages.length > 0) {
 ## Description
 %% What does this task entail? Think of deliverables! %%
 UI Art: Gameplay
-meet w [[@Maher Fawaz]] for UI design
+contact [[@Maher Fawaz]] for UI design questions
+[UI figma](<https://www.figma.com/design/msNFJOZTTZ1FO1F6M52zM6/EW_UI-Prototype?node-id=61-8&t=7upFM91ArHHwPPSv-0>)
+
+- health bar for boss
+- player health bar
+- player mana bar
+
+
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

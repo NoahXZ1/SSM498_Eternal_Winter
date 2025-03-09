@@ -5,9 +5,9 @@ Task Name: Implement Final Narrative Art
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-03-14T00:00:00
+Due-Date: 2025-03-22T00:00:00
 Hours-Estimated: 
-Priority: High
+Priority: Medium
 Deliverable-Location: ""
 Blocks:
 ---

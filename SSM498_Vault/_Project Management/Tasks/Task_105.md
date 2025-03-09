@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: "UI Art: Main Menu"
+Task Name: "UI Art: Menu"
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-22T00:00:00
 Hours-Estimated: 
 Priority: Medium
-Deliverable-Location: ""
+Deliverable-Location: Art Folder in the Google Drive
 Blocks:
 ---
 ## Status:
@@ -26,8 +26,17 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-UI Art: Main Menu
-meet w [[@Maher Fawaz]] for UI design
+UI Art: Menu
+pause and main menus
+contact [[@Maher Fawaz]] for UI design questions
+[UI figma](<https://www.figma.com/design/msNFJOZTTZ1FO1F6M52zM6/EW_UI-Prototype?node-id=61-8&t=7upFM91ArHHwPPSv-0>)
+
+- button: unselected
+- button: selected
+- title art
+- slider bar
+
+
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 
