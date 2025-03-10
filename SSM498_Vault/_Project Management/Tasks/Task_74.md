@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: ---
+Task Name: Iterate on Boss Functionality
 Status: To Do
 Assignee:
   - "[[@Cat Start]]"
@@ -26,7 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-X
+Iterate on Boss Functionality
+- edit boss functionality based on reviewing with travis
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

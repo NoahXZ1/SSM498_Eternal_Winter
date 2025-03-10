@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: ---
+Task Name: Boss Animation Functionality
 Status: To Do
 Assignee:
   - "[[@Cat Start]]"
-Due-Date: 2025-03-13T10:00:00
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: 
-Deliverable-Location: ""
+Priority: High
+Deliverable-Location: 
 Blocks:
 ---
 ## Status:
@@ -26,7 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-X
+Boss Animation Functionality
+- complete boss functionalities that required animations
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
