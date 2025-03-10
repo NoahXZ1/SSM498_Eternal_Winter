@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Send Design Notes
-Status: To Do
+Task Name: Iterate on UI
+Status: Done
 Assignee:
-  - "[[@Cat Start]]"
-Due-Date: 2025-03-11T10:00:00
+  - "[[@Maher Fawaz]]"
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: 
-Deliverable-Location: ""
-Blocks:
+Priority: Medium
+Deliverable-Location: UI Wireframe Figma
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -26,7 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Sprint 3: Send Design Notes
+Iterate on UI
+- add a place to track skill points
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 

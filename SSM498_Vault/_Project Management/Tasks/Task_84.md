@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Send Full Team Notes
+Task Name: ---
 Status: To Do
 Assignee:
   - "[[@Cat Start]]"
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Sprint 4: Send Full Team Notes
+X
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Player Model
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
-Due-Date: 2025-03-01T23:00:00
+Due-Date: 2025-03-01T00:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: Player folder in the unreal project
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
