@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Boss Model
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-03-08T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: boss folder in the unreal project
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

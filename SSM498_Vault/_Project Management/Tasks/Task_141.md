@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: update sms meeting email links
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Cat Start]]"
 Due-Date: 2025-03-08T00:00:00
 Hours-Estimated: 0.5
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-update sms meeting email linksv
+update sms meeting email links
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

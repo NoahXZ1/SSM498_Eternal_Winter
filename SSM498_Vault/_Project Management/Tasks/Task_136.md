@@ -5,7 +5,7 @@ Task Name: Finalize SFX
 Status: To Do
 Assignee:
   - "[[@Tianjian (Travis) He]]"
-Due-Date: 2025-03-22T00:30:00
+Due-Date: 2025-03-22T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""

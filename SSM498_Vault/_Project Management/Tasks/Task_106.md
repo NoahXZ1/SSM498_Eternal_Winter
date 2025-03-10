@@ -5,7 +5,7 @@ Task Name: "UI Art: Scroll"
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-03-22T00:00:00
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: Art Folder in the Google Drive
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-UI Art: Pause Menu
+UI Art: Scroll
 meet w [[@Maher Fawaz]] for UI design
 [UI figma](<https://www.figma.com/design/msNFJOZTTZ1FO1F6M52zM6/EW_UI-Prototype?node-id=61-8&t=7upFM91ArHHwPPSv-0>)
 
