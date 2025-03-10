@@ -4,7 +4,7 @@ tags:
 Task Name: Boss Animation Functionality
 Status: To Do
 Assignee:
-  - "[[@Cat Start]]"
+  - "[[@Cameron Otten]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
 Priority: High

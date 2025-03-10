@@ -4,7 +4,7 @@ tags:
 Task Name: Iterate on Boss Functionality
 Status: To Do
 Assignee:
-  - "[[@Cat Start]]"
+  - "[[@Cameron Otten]]"
 Due-Date: 2025-04-01T10:00:00
 Hours-Estimated: 
 Priority: 
