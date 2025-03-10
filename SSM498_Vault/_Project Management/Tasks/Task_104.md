@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: "UI Art: Gameplay"
-Status: To Do
+Status: In Revision
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: Art Folder in the Google Drive
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

@@ -27,7 +27,7 @@ if (pages.length > 0) {
 ## Description
 %% What does this task entail? Think of deliverables! %%
 FIx Colliders in Blockout scene
-
+- boss blockout floor collision issue
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 

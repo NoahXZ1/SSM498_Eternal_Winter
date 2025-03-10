@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Sprint Update Video
+Task Name: Sprint 3 Slides and Video
 Status: To Do
 Assignee:
   - "[[@Yixi Knapp]]"
-Due-Date: 2025-03-16T00:00:00
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
 Priority: High
-Deliverable-Location: ""
+Deliverable-Location: Google Drive Production/Sprint Three Deliverables/Videos
 Blocks:
 ---
 ## Status:
@@ -26,7 +26,9 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Sprint Update Video
+Sprint 3 Slides and Video
+- update your slides with your progress
+- record a video presenting your work
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
