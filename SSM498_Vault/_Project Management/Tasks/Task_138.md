@@ -7,7 +7,7 @@ Assignee:
   - "[[@Claire Oselador]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: High
+Priority: Very High
 Deliverable-Location: ""
 Blocks:
 ---
@@ -27,7 +27,7 @@ if (pages.length > 0) {
 ## Description
 %% What does this task entail? Think of deliverables! %%
 Environment Theme Draft
-
+- includes combat layers and stingers
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 contact [[@Tianjian (Travis) He]] for questions regarding audio implementation

@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: ---
-Status: To Do
+Status: In Progress
 Assignee:
   - "[[@Cat Start]]"
 Due-Date: 2025-03-27T10:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: 
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

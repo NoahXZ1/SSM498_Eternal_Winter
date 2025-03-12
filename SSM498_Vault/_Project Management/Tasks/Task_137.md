@@ -7,7 +7,7 @@ Assignee:
   - "[[@Claire Oselador]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: Very High
+Priority: High
 Deliverable-Location: ""
 Blocks:
 ---

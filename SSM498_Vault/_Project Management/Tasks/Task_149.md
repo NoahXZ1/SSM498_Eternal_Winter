@@ -2,13 +2,13 @@
 tags:
   - ProjectManagement/Task
 Task Name: Prep for Susan Bonner Presentation
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Cat Start]]"
 Due-Date: 2025-03-10T00:00:00
 Hours-Estimated: 0.5
 Priority: High
-Deliverable-Location: ""
+Deliverable-Location: Google Drive
 Blocks:
 ---
 ## Status:

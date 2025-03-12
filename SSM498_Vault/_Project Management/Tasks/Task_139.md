@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Combat Theme Draft
+Task Name: X
 Status: To Do
 Assignee:
-  - "[[@Claire Oselador]]"
+  - "[[@Cat Start]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: Very High
-Deliverable-Location: ""
+Priority: 
+Deliverable-Location: 
 Blocks:
 ---
 ## Status:
