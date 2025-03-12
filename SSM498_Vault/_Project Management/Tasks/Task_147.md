@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: remove boss blockout from main blockout scene
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-03-10T23:00:00
 Hours-Estimated: 0.5
 Priority: High
 Deliverable-Location: Unreal Project
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

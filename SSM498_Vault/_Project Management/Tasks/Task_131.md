@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Add Texture, Materials, and Art to Level Blockout
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-03-22T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

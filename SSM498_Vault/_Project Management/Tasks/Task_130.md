@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: FIx Colliders in Blockout scene
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
