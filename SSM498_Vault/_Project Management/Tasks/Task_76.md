@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: ---
+Task Name: Remove Root Motion from Boss Animations
 Status: To Do
 Assignee:
-  - "[[@Cat Start]]"
+  - "[[@Tianjian (Travis) He]]"
 Due-Date: 2025-04-03T10:00:00
 Hours-Estimated: 
-Priority: 
-Deliverable-Location: ""
+Priority: High
+Deliverable-Location: Boss folder in the unreal project
 Blocks:
 ---
 ## Status:
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-X
+Remove Root Motion from Boss Animations
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 

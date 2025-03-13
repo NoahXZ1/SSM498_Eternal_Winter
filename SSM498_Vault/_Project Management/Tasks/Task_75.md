@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: ---
+Task Name: Retarget Boss Skeleton for Animations
 Status: To Do
 Assignee:
-  - "[[@Cat Start]]"
-Due-Date: 2025-04-02T10:00:00
+  - "[[@Tianjian (Travis) He]]"
+Due-Date: 2025-03-14T16:00:00
 Hours-Estimated: 
-Priority: 
-Deliverable-Location: ""
+Priority: High
+Deliverable-Location: Boss folder in the unreal project
 Blocks:
 ---
 ## Status:
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-X
+Retarget Boss Skeleton for Animations
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
