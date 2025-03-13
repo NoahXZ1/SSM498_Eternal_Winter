@@ -2,11 +2,11 @@
 tags:
   - ProjectManagement/Task
 Task Name: "UI Art: Skill Tree"
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-15T00:00:00
-Hours-Estimated: 
+Hours-Estimated: 1
 Priority: Very High
 Deliverable-Location: Art Folder in the Google Drive
 Blocks:

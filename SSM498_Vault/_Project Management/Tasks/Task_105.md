@@ -2,11 +2,11 @@
 tags:
   - ProjectManagement/Task
 Task Name: "UI Art: Menu"
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-15T00:00:00
-Hours-Estimated: 
+Hours-Estimated: 1.5
 Priority: Medium
 Deliverable-Location: Art Folder in the Google Drive
 Blocks:
@@ -24,6 +24,7 @@ if (pages.length > 0) {
 `INPUT[inlineSelect(option(To Do), option(In Progress), option(In Revision), option(Awaiting Review), option(Awaiting Implementation), option(Done), option(Cut), showcase):Status]`
 ### Asset Location (when applicable):
 `INPUT[text(showcase):Deliverable-Location]`
+
 ## Description
 %% What does this task entail? Think of deliverables! %%
 UI Art: Menu
@@ -213,3 +214,4 @@ button.addEventListener('click', async () => {
 });
 ```
 ## Notes
+Created the buttons and title - button selected vs unselected and sliders are on hold until we learn more about creating UI in unreal

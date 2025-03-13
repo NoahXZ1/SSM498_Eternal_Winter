@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: "UI Art: Gameplay"
-Status: In Revision
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-15T00:00:00

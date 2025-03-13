@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Find Weapon Models
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-01T23:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
