@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: ---
-Status: In Progress
+Task Name: Prep Valeta Slides
+Status: To Do
 Assignee:
   - "[[@Cat Start]]"
-Due-Date: 2025-03-27T10:00:00
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: 
-Deliverable-Location: 
-Blocks: 
+Priority: Medium
+Deliverable-Location: Google Drive
+Blocks:
 ---
 ## Status:
 ```dataviewjs
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-X
+Prep Valeta Slides
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

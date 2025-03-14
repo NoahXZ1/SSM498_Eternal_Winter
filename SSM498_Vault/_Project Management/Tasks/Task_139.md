@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: X
-Status: To Do
+Task Name: Shockwave Ring model
+Status: Done
 Assignee:
   - "[[@Cat Start]]"
 Due-Date: 2025-03-15T00:00:00
-Hours-Estimated: 
-Priority: 
+Hours-Estimated: 0.5
+Priority: Medium
 Deliverable-Location: 
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -26,12 +26,10 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Combat Theme Draft
-- variation/addition to the main environmental theme
+Shockwave Ring model
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
-contact [[@Tianjian (Travis) He]] for questions regarding audio implementation
 
 ## Work Log
 ```dataviewjs

@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Prep Sprint 3 Presentation Slides
+Task Name: X
 Status: To Do
 Assignee:
   - "[[@Cat Start]]"
-Due-Date: 2025-03-15T00:00:00
+Due-Date: 2025-03-27T00:00:00
 Hours-Estimated: 
 Priority: High
-Deliverable-Location: Sprint 3 Slides
+Deliverable-Location: 
 Blocks:
 ---
 ## Status:
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Prep Sprint 3 Presentation Slides
+X
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

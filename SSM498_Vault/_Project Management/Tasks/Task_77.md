@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: ---
-Status: To Do
+Task Name: weekly check in msg
+Status: Done
 Assignee:
   - "[[@Cat Start]]"
-Due-Date: 2025-04-22T10:00:00
-Hours-Estimated: 
-Priority: 
-Deliverable-Location: ""
-Blocks:
+Due-Date: 2025-03-09T00:00:00
+Hours-Estimated: 0.5
+Priority: High
+Deliverable-Location: Discord
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-X
+weekly check in msg
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

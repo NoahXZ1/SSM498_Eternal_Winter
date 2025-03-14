@@ -1,13 +1,13 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: ---
+Task Name: Plan Sprint 4 Tasks
 Status: To Do
 Assignee:
   - "[[@Cat Start]]"
-Due-Date: 2025-04-24T10:00:00
-Hours-Estimated: 
-Priority: 
+Due-Date: 2025-03-15T00:00:00
+Hours-Estimated: 2
+Priority: High
 Deliverable-Location: ""
 Blocks:
 ---
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-X
+Plan Sprint 4 Tasks
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
