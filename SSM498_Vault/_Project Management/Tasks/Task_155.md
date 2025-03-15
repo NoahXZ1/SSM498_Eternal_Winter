@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Iterate on Boss Design
-Status: To Do
+Status: In Progress
 Assignee:
   - "[[@Tianjian (Travis) He]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Retarget Boss Skeleton for Animations
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Tianjian (Travis) He]]"
 Due-Date: 2025-03-14T16:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: Boss folder in the unreal project
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
