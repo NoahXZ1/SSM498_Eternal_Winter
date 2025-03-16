@@ -270,13 +270,6 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	TransformExt::ToVector2(GetVelocity()).ToDirectionAndLength(
 		HorizontalVelocityNormalized,
 		HorizontalSpeed);
-
-	UE_LOG(
-		LogTemp,
-		Log,
-		TEXT("%s : %s"),
-		*GetCameraGimbleRotation().ToCompactString(),
-		*GetActorRotation().ToCompactString());
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(
