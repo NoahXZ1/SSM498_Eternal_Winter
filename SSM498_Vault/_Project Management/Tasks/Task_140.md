@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Boss Music
+Task Name: Boss Music Final
 Status: To Do
 Assignee:
   - "[[@Claire Oselador]]"

@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: RTS Snow
+Task Name: RTS
 Status: To Do
 Assignee:
   - "[[@Yixi Knapp]]"
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-RTS Snow
+RTS
 
 
 ### Recommended Approach

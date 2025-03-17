@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Find Wisp Model
+Task Name: Look for Wisp Model
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Find Wisp Model
+Look for Wisp Model
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

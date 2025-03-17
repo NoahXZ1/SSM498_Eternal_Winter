@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Finalize SFX
+Task Name: X
 Status: To Do
 Assignee:
   - "[[@Tianjian (Travis) He]]"
@@ -26,10 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Finalize SFX
-- make sure everything has been implemented correctly
-- update sfx if needed
-- 
+X
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

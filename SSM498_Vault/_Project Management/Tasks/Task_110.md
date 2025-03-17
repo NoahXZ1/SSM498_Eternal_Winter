@@ -1,11 +1,11 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Rendering Solution
+Task Name: Distance Rendering
 Status: To Do
 Assignee:
   - "[[@Yixi Knapp]]"
-Due-Date: 2025-03-22T00:00:00
+Due-Date: 2025-03-05T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
@@ -26,8 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Rendering Solution
-research and plan a way to solve any issues with rendering intense graphics
+Distance Rendering
+find a way to optimize rendering intense environment graphics
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

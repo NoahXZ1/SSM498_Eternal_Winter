@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Implement Updated Music
+Task Name: Unreal Implement Updated Music
 Status: To Do
 Assignee:
   - "[[@Tianjian (Travis) He]]"
@@ -26,8 +26,9 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Implement Updated Music
-- update the music player with update music from [[@Claire Oselador]]
+Unreal Implement Updated Music
+- set up a system to play music in unreal
+- use updated music from [[@Claire Oselador]]
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

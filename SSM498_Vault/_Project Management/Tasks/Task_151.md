@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: UI Implementation
+Task Name: UI Art Implementation
 Status: In Progress
 Assignee:
   - "[[@Maher Fawaz]]"
-Due-Date: 2025-03-15T00:00:00
+Due-Date: 2025-03-22T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: Unreal Project
-Blocks: 
+Blocks:
 ---
 ## Status:
 ```dataviewjs

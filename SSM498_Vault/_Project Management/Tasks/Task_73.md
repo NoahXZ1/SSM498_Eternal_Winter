@@ -5,7 +5,7 @@ Task Name: Boss Animation Functionality
 Status: To Do
 Assignee:
   - "[[@Cameron Otten]]"
-Due-Date: 2025-03-15T00:00:00
+Due-Date: 2025-03-29T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: 
