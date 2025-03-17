@@ -28,9 +28,12 @@ if (pages.length > 0) {
 %% What does this task entail? Think of deliverables! %%
 Implement Skill Tree Rune Art
 - Create and place decals in the level
+- Create glowing material or VFX
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
+Reach out to [[@Qixuan (Mark) Huang]] for level design questions
+Reach out to [[@Yixi Knapp]] or [[@Cat Start]] if you need help with materials or VFX
 
 ## Work Log
 ```dataviewjs
