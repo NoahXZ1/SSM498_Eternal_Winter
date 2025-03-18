@@ -1,14 +1,14 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: UI Art
-Status: To Do
+Task Name: "UI Art: Skill Tree"
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-02-23T03:16:00
-Hours-Estimated: 
-Priority: Medium
-Deliverable-Location: ""
+Due-Date: 2025-03-15T00:00:00
+Hours-Estimated: 1
+Priority: Very High
+Deliverable-Location: Art Folder in the Google Drive
 Blocks:
 ---
 ## Status:
@@ -26,8 +26,12 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-UI Art
-meet w [[@Tianjian (Travis) He]] for UI design
+UI Art: Skill Tree
+contact [[@Maher Fawaz]] for UI design questions
+[UI figma](<https://www.figma.com/design/msNFJOZTTZ1FO1F6M52zM6/EW_UI-Prototype?node-id=61-8&t=7upFM91ArHHwPPSv-0>)
+
+- fire icon
+- dark icon
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

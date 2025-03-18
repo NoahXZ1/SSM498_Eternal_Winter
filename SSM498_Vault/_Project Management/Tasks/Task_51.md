@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: SMS Art Meeting Notes
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-03-11T00:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: SMS Meeting Notes Doc
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

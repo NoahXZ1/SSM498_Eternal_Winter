@@ -25,10 +25,11 @@ if (pages.length > 0) {
 ### Asset Location (when applicable):
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
-Camera soft-lock to groups of enemies.
-Allow player to override soft-lock on with input.
-Support both controller (?) and mouse.
-Option in settings to completely disable.
+Player Camera Manager
+- Camera soft-lock to groups of enemies.
+- Allow player to override soft-lock on with input.
+- Support both controller (?) and mouse.
+- Option in settings to completely disable.
 
 ### Recommended Approach
 Track three objects.

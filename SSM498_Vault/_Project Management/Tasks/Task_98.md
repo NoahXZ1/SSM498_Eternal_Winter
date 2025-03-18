@@ -25,7 +25,8 @@ if (pages.length > 0) {
 ### Asset Location (when applicable):
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
-Adjust camera controller to specifications:
+Camera Adjustments
+- Adjust camera controller to specifications:
 - Implement smoother snapping to target.
 - Increase vertical sensitivity.
 - Demo scene, multiple moving enemies.

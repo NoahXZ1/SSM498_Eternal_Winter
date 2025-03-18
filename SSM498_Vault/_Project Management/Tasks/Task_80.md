@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: SMS Full Meeting Notes
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Cameron Otten]]"
   - "[[@Cat Start]]"
@@ -18,7 +18,7 @@ Due-Date: 2025-02-26T00:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

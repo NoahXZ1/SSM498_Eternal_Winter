@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Send Art Notes
-Status: To Do
+Task Name: weekly obsidian update
+Status: Done
 Assignee:
   - "[[@Cat Start]]"
-Due-Date: 2025-04-23T10:00:00
-Hours-Estimated: 
-Priority: 
+Due-Date: 2025-03-09T00:00:00
+Hours-Estimated: 1
+Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Sprint 5: Send Art Notes
+weekly obsidian update
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 

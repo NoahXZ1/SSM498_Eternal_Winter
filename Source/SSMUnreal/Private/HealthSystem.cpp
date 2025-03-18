@@ -32,7 +32,7 @@ void UHealthSystem::TickComponent(float DeltaTime, ELevelTick TickType, FActorCo
 	// ...
 }
 
-void UHealthSystem::TakeDamage(uint8 dmg)
+void UHealthSystem::TakeDamage(float dmg)
 {
 	if (dmg > curHealth)
 	{

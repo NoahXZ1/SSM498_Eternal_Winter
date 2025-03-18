@@ -2,10 +2,10 @@
 tags:
   - ProjectManagement/People
 rgb: 255,216,0
-role: 
+role: System Designer, Sound Designer
 portfolio: 
-discord-username: 
-Pronouns:
+discord-username: ShepheredT
+Pronouns: He/Him/His
 ---
 %% Ordered list of professional priorities (1 is highest priority) during the duration of this project. %%
 1. EXAMPLE GOAL: EARN 12 STRIKES AND GET KICKED OFF THE TEAM

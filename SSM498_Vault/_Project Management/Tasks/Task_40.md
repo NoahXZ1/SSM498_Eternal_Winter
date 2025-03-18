@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: SMS Design Meeting Notes
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
 Due-Date: 2025-03-10T00:00:00
 Hours-Estimated: 
 Priority: Low
 Deliverable-Location: SMS Meeting Notes Doc
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

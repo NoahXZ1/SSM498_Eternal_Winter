@@ -1,10 +1,10 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Send Design Notes
+Task Name: Iterate on Boss Functionality
 Status: To Do
 Assignee:
-  - "[[@Cat Start]]"
+  - "[[@Cameron Otten]]"
 Due-Date: 2025-04-01T10:00:00
 Hours-Estimated: 
 Priority: 
@@ -26,7 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Sprint 4: Send Design Notes
+Iterate on Boss Functionality
+- edit boss functionality based on reviewing with travis
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

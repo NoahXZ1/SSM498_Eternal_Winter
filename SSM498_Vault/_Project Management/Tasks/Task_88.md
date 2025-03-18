@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: RTS Snow
-Status: To Do
+Task Name: RTS
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
-Due-Date: 2025-02-23T03:14:00
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: Medium
-Deliverable-Location: ""
-Blocks:
+Priority: High
+Deliverable-Location: Art Assets folder in the unreal project
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -26,7 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-RTS Snow
+RTS
+
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

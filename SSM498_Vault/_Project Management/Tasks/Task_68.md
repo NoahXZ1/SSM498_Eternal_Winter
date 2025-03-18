@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Send Design Notes
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Cat Start]]"
 Due-Date: 2025-02-11T10:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

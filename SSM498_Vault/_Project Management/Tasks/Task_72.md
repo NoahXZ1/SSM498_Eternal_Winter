@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Send Art Notes
-Status: To Do
+Task Name: Playtest
+Status: Done
 Assignee:
-  - "[[@Cat Start]]"
-Due-Date: 2025-03-12T10:00:00
+  - "[[@Maher Fawaz]]"
+Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: 
+Priority: Medium
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -26,10 +26,14 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Sprint 3: Send Art Notes
+Playtest
+- player
+- level
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
+- notify [[@Cat Start]] and [[@Ryan Chang]] with any issues you find with the player
+- notify [[@Cat Start]] and [[@Qixuan (Mark) Huang]] with any issues you find with the level
 
 ## Work Log
 ```dataviewjs

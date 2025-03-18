@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Sound Effects
-Status: To Do
+Task Name: Research Sound Effects
+Status: In Progress
 Assignee:
   - "[[@Tianjian (Travis) He]]"
-Due-Date: 2025-02-16T03:32:00
+Due-Date: 2025-03-01T23:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
@@ -26,7 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Sound Effects
+Research Sound Effects
+- find all the sfx we'll be using and update the [documentation](https://docs.google.com/spreadsheets/d/1yeKpKZxcTKKUtiTjEJWL3QvTUBN-zp428EGMepN0Tps/edit?gid=1789516166#gid=1789516166)
 
 
 ### Recommended Approach
