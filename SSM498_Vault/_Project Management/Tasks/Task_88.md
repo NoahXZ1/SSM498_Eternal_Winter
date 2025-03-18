@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: RTS
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: Art Assets folder in the unreal project
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
