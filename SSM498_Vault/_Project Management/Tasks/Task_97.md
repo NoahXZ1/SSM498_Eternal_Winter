@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Narrative Thumbnails
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-01T23:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: Art Folder in the Google Drive
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
