@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Look for Wisp Model
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 1
 Priority: Medium
 Deliverable-Location: Unreal Project/Wisp folder
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
