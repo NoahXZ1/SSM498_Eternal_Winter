@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="EventFolder" id="{b7bbe31c-76fc-4d7e-bb58-5af8f41a5f73}">
+		<property name="name">
+			<value>Wisp</value>
+		</property>
+		<relationship name="folder">
+			<destination>{080913a2-5059-425a-b468-b4fe53bcf788}</destination>
+		</relationship>
+	</object>
+</objects>
