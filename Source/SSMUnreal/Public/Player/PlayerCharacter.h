@@ -178,7 +178,7 @@ public:
 	UFUNCTION(BlueprintSetter)
 	void SetCameraGimbleRotation(const FRotator& WorldRotation) const
 	{
-		SpringArm->SetWorldRotation(FRotator(0, WorldRotation.Yaw, 0));
+		SpringArm->SetWorldRotation(FRotator(WorldRotation.Pitch, WorldRotation.Yaw, 0));
 	}
 
 	/**

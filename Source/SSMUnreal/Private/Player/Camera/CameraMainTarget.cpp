@@ -2,15 +2,13 @@
 
 #include "Player/Camera/CameraMainTarget.h"
 
-#include "VectorTypes.h"
 #include "Extensions/ActorExt.h"
-#include "Extensions/NumberExt.h"
-#include "Extensions/TransformExt.h"
 #include "Player/PlayerCharacter.h"
 
 ACameraMainTarget::ACameraMainTarget()
 {
-	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	// Set this actor to call Tick() every frame.  You can turn this off to
+	// improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.TickGroup = TG_PostPhysics;
 
