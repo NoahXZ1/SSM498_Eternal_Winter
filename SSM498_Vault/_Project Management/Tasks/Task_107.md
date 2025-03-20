@@ -8,7 +8,7 @@ Assignee:
 Due-Date: 2025-03-22T00:00:00
 Hours-Estimated: 
 Priority: Medium
-Deliverable-Location: ""
+Deliverable-Location: In decal folder under materials
 Blocks: 
 ---
 ## Status:
