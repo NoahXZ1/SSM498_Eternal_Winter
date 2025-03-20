@@ -2,11 +2,11 @@
 tags:
   - ProjectManagement/Task
 Task Name: Wisp Attack Functionality
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Xunzhuo (Noah) Zhang]]"
 Due-Date: 2025-03-01T00:00:00
-Hours-Estimated: 
+Hours-Estimated: 8
 Priority: High
 Deliverable-Location: ""
 Blocks:

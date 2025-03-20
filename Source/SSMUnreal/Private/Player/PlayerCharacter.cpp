@@ -129,11 +129,11 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 		Jump();
 	else
 		StopJumping();
-
+	
 	UE_LOG(
 		LogInput,
 		VeryVerbose,
-		TEXT("Recieved jump input: %s"),
+		TEXT("Received jump input: %s"),
 		TF_TEXT(JumpInput));
 
 	if (JumpInput && CanJump())
@@ -151,7 +151,7 @@ void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 	UE_LOG(
 		LogInput,
 		VeryVerbose,
-		TEXT("Recieved look input: %s"),
+		TEXT("Received look input: %s"),
 		*LookInput.ToString());
 }
 
@@ -164,7 +164,7 @@ void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 		UE_LOG(
 			LogInput,
 			VeryVerbose,
-			TEXT("Recieved dash input: %s"),
+			TEXT("Received dash input: %s"),
 			TF_TEXT(DashInput));
 
 		if (DashInput && CanDash())
@@ -201,7 +201,7 @@ void APlayerCharacter::PlayerSlide(const FInputActionInstance& Instance)
 		UE_LOG(
 			LogInput,
 			Display,
-			TEXT("Recieved slide input: "));
+			TEXT("Received slide input: "));
 
 		if (CurrentSpeed >= MinSlideSpeed)
 		{
