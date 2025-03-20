@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Implement Skill Tree Rune Art
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-22T00:00:00
 Hours-Estimated: 
 Priority: Medium
-Deliverable-Location: ""
-Blocks:
+Deliverable-Location: In decal folder under materials
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

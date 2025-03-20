@@ -72,11 +72,6 @@ APlayerCharacter* APlayerCharacter::CastFromPawn(APawn* InPawn)
 	return nullptr;
 }
 
-bool APlayerCharacter::ShouldPlayAttackAnim() const
-{
-	return AttackState != EAttackState::NoWeapon;
-}
-
 void APlayerCharacter::AcceptSkill(const ESkillType Skill)
 {
 	switch (Skill)
@@ -107,16 +102,16 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 {
 	MoveInput = Instance.GetValue().Get<FVector>();
 
-	// const FRotator LookRotator = FRotator(
-	// 	0,
-	// 	SpringArm->GetComponentRotation().Yaw,
-	// 	0);
-	// GetCharacterMovement()->AddInputVector(LookRotator.RotateVector(MoveInput));
+	const FRotator LookRotator = FRotator(
+		0,
+		GetCameraGimbleRotation().Yaw,
+		0);
+	GetCharacterMovement()->AddInputVector(LookRotator.RotateVector(MoveInput));
 	//
 	// UE_LOG(
 	// 	LogInput,
 	// 	VeryVerbose,
-	// 	TEXT("Recieved move input: %s"),
+	// 	TEXT("Received move input: %s"),
 	// 	*MoveInput.ToString());
 	//
 	// // Update movement flags.
@@ -275,14 +270,6 @@ void APlayerCharacter::Tick(const float DeltaTime)
 	TransformExt::ToVector2(GetVelocity()).ToDirectionAndLength(
 		HorizontalVelocityNormalized,
 		HorizontalSpeed);
-
-	UE_LOG(
-		LogTemp,
-		Log,
-		TEXT("[%s] %s  %s"),
-		*GetRequiredRotationDelta().ToCompactString(),
-		*GetCameraGimbleRotation().ToCompactString(),
-		*GetActorRotation().ToCompactString());
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(

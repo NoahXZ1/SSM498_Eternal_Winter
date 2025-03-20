@@ -119,32 +119,63 @@ public:
 
 #pragma region Getters / Setters
 
+	/**
+	 * @brief Gets the current movement input.
+	 * @return The movement input.
+	 */
+	UFUNCTION(BlueprintGetter)
 	[[nodiscard]] FVector GetMoveInput() const
 	{
 		return MoveInput;
 	}
 
+	/**
+	 * @brief Gets the current look input.
+	 * @return The look input.
+	 */
+	UFUNCTION(BlueprintGetter)
 	[[nodiscard]] FVector GetLookInput() const
 	{
 		return LookInput;
 	}
 
+	/**
+	 * @brief Gets the camera focus point, where the camera pointed at.
+	 * @return The camera focus point.
+	 */
+	UFUNCTION(BlueprintGetter)
 	[[nodiscard]] FVector GetLookAtPoint() const
 	{
 		return LookAtPoint;
 	}
 
-	UFUNCTION(BlueprintCallable)
+	/**
+	 * @brief Gets the camera gimble rotation, which is the component rotation
+	 * of the SpringArm.
+	 * @return The camera gimble rotator.
+	 */
+	UFUNCTION(BlueprintGetter)
 	[[nodiscard]] FRotator GetCameraGimbleRotation() const
 	{
 		return SpringArm->GetComponentRotation();
 	}
 
+	/**
+	 * @brief Sets the camera focus point, where the camera pointed at.
+	 * @param Target The new look at target.
+	 */
+	UFUNCTION(BlueprintSetter)
 	void SetLookAtPoint(const FVector& Target)
 	{
 		this->LookAtPoint = Target;
 	}
 
+	/**
+	 * @brief Sets the camera gimble rotation, which is the component rotation
+	 * of the SpringArm.
+	 * @param WorldRotation The new rotation for the SpringArm.
+	 */
+	UFUNCTION(BlueprintSetter)
 	void SetCameraGimbleRotation(const FRotator& WorldRotation) const
 	{
 		SpringArm->SetWorldRotation(FRotator(0, WorldRotation.Yaw, 0));
@@ -164,15 +195,6 @@ public:
 	 * otherwise nullptr.
 	 */
 	static APlayerCharacter* CastFromPawn(APawn* InPawn);
-
-	UFUNCTION(BlueprintCallable)
-	bool ShouldPlayAttackAnim() const;
-
-	UFUNCTION(BlueprintCallable)
-	[[nodiscard]] FRotator GetRequiredRotationDelta() const
-	{
-		return GetCameraGimbleRotation() - GetActorRotation();
-	}
 
 	virtual void SetGenericTeamId(const FGenericTeamId& InTeamID) override
 	{
