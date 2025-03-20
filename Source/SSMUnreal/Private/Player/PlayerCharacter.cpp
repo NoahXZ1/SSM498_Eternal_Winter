@@ -129,7 +129,7 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 		Jump();
 	else
 		StopJumping();
-
+	
 	UE_LOG(
 		LogInput,
 		VeryVerbose,
