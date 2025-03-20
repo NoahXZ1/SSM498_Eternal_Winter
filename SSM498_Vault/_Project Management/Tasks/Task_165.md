@@ -2,11 +2,11 @@
 tags:
   - ProjectManagement/Task
 Task Name: Sprint 3 Slides and Video
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Xunzhuo (Noah) Zhang]]"
 Due-Date: 2025-03-15T00:00:00
-Hours-Estimated: 
+Hours-Estimated: 2
 Priority: High
 Deliverable-Location: Google Drive Production/Sprint Three Deliverables/Videos
 Blocks:
@@ -206,3 +206,7 @@ button.addEventListener('click', async () => {
 });
 ```
 ## Notes
+
+I don't know why the work log has this kind of errors. 
+
+from 2025/3/17 19:30 pm - 23:00 pm. 
