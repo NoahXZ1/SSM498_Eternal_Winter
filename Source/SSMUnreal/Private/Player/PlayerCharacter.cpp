@@ -321,7 +321,7 @@ void APlayerCharacter::SetupPlayerInputComponent(
 		IA_AttackSecondary,
 		ETriggerEvent::Triggered,
 		this,
-		&APlayerCharacter::PlayerAttackPrimary);
+		&APlayerCharacter::PlayerAttackSecondary);
 
 	// Once skill tree is implemented, overwrite the following line to bind control to the menu.
 	// Input->BindAction(IA_Menu_SkillTree, ETriggerEvent::Triggered, SkillTree, &SkillTree::MenuOpenSkillTree);
