@@ -263,7 +263,7 @@ protected:
 	/**
 	 * @brief The current animation state for attacking.
 	 */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Anim Flags")
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Anim Flags")
 	EAttackState AttackState;
 #pragma endregion
 
