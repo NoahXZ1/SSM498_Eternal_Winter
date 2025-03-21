@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Narrative Final Art
-Status: To Do
+Status: In Progress
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-29T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: Art Assets/Narrative
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
