@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/People
-rgb: 0, 0, 255
+rgb: 0,0,255
 role: 
 portfolio: 
 discord-username: 

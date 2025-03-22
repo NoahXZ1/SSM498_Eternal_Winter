@@ -1,10 +1,11 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: skill tre
+Task Name: X
 Status: To Do
-Assignee: 
-Due-Date: YYYY-MM-DD
+Assignee:
+  - "[[@Cat Start]]"
+Due-Date: 2025-03-22T05:31:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
@@ -25,6 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
+X
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
