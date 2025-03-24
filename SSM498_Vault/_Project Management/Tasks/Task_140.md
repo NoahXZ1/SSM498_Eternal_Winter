@@ -5,7 +5,7 @@ Task Name: Boss Music Final
 Status: To Do
 Assignee:
   - "[[@Claire Oselador]]"
-Due-Date: 2025-03-29T00:00:00
+Due-Date: 2025-04-05T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Boss Music
+Boss Music Final
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 contact [[@Tianjian (Travis) He]] for questions regarding audio implementation

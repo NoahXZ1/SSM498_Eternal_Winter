@@ -1,11 +1,11 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Implement Final Narrative Art
+Task Name: World Building Decals
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-04-05T00:00:00
+Due-Date: 2025-03-29T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
@@ -26,8 +26,10 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Implement Final Narrative Art
-- Create and place decals in the level
+World Building Decals
+- You have creative freedom with this, whatever you think would add to the worldbuilding and lore of the world
+- ideas: engravings, patterns and designs, symbols, runes, tribal, etc on the rocks or walls
+- if you want more guidance or clarification lmk ~ [[@Cat Start]]
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

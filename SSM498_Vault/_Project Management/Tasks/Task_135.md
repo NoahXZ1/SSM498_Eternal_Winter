@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Unreal Implement Updated Music
+Task Name: FMOD Implement Updated Music
 Status: To Do
 Assignee:
   - "[[@Tianjian (Travis) He]]"
@@ -26,8 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Unreal Implement Updated Music
-- set up a system to play music in unreal
+FMOD Implement Updated Music
+- set up a system to play music in unreal through FMOD
 - use updated music from [[@Claire Oselador]]
 
 ### Recommended Approach

@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Player Chest Bonuses
+Task Name: Player Chest Bonus Functionality
 Status: In Progress
 Assignee:
   - "[[@Xunzhuo (Noah) Zhang]]"
-Due-Date: 2025-03-22T00:00:00
+Due-Date: 2025-03-29T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
-Blocks: 
+Blocks:
 ---
 ## Status:
 ```dataviewjs

@@ -26,6 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
+Presentation Video
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

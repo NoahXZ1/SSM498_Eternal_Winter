@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Implement Temporary Music
+Task Name: FMOD Implement Temporary Music
 Status: In Progress
 Assignee:
   - "[[@Tianjian (Travis) He]]"
@@ -9,7 +9,7 @@ Due-Date: 2025-03-01T23:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: 
-Blocks: 
+Blocks:
 ---
 ## Status:
 ```dataviewjs
@@ -26,8 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Implement Temporary Music
-- implement a way to play music in the scene
+FMOD Implement Temporary Music
+- implement a way to play music in the scene through FMOD
 - use temporary music until the final music is ready
 
 ### Recommended Approach

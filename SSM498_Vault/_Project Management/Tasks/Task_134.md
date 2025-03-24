@@ -1,15 +1,15 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Implement Enemy SFX
+Task Name: FMOD Implement Enemy SFX
 Status: In Progress
 Assignee:
   - "[[@Tianjian (Travis) He]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
-Priority: High
+Priority: Very High
 Deliverable-Location: ""
-Blocks: 
+Blocks:
 ---
 ## Status:
 ```dataviewjs
@@ -26,7 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-Implement Enemy SFX
+FMOD Implement Enemy SFX
 - draugrs and boss
 - [documentation](https://docs.google.com/spreadsheets/d/1yeKpKZxcTKKUtiTjEJWL3QvTUBN-zp428EGMepN0Tps/edit?gid=1789516166#gid=1789516166)
 
