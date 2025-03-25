@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Sprint 3 Slides and Video
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Maher Fawaz]]"
 Due-Date: 2025-03-15T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: Google Drive Production/Sprint Three Deliverables/Videos
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

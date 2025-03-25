@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Iterate on UI
-Status: To Do
+Status: In Progress
 Assignee:
   - "[[@Maher Fawaz]]"
 Due-Date: 2025-03-29T12:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
