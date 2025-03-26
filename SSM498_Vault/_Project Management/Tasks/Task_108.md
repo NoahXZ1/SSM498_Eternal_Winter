@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: Narrative Final Art
-Status: In Progress
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-29T00:00:00
