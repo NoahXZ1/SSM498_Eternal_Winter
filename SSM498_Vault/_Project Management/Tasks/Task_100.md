@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: Player animations
-Status: In Revision
+Status: Cut
 Assignee:
   - "[[@Ryan Chang]]"
 Due-Date: 2025-02-20
