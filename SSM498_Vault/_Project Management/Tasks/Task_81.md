@@ -18,7 +18,7 @@ Due-Date: 2025-03-26T00:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: SMS Meeting Notes Doc
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
