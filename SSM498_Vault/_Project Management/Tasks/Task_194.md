@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: rigging and weight painting boss
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-03-29T18:34:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
