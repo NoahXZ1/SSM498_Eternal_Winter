@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Presentation Video
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-01-30T10:20:00
 Hours-Estimated: 2
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
