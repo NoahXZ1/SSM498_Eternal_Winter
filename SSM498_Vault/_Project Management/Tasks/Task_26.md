@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Dragur Model and Texture
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-02-08T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: Enemy folder in the unreal project
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
