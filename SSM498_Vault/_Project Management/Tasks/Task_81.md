@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: SMS Full Meeting Notes
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Cameron Otten]]"
   - "[[@Cat Start]]"
