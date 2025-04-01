@@ -28,7 +28,9 @@ enum class EAttackState: uint8
 {
 	NoWeapon = 0,
 	Primary = 1 << 0,
-	Secondary = 1 << 1,
+	Slam = 1 << 1,
+	Spin = 1 << 2,
+	Magic = 1 << 3,
 };
 
 ENUM_CLASS_FLAGS(EAttackState)

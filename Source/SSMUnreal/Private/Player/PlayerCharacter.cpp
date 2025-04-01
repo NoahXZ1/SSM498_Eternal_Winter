@@ -242,13 +242,40 @@ void APlayerCharacter::PlayerAttackSecondary(
 {
 	if (Instance.GetValue().Get<bool>())
 	{
-		AttackState |= EAttackState::Secondary;
+		AttackState |= EAttackState::Slam;
 	}
 	else
 	{
-		AttackState &= ~EAttackState::Secondary;
+		AttackState &= ~EAttackState::Slam;
 	}
 }
+
+void APlayerCharacter::PlayerAttackSpin(
+	const FInputActionInstance& Instance)
+{
+	if (Instance.GetValue().Get<bool>())
+	{
+		AttackState |= EAttackState::Spin;
+	}
+	else
+	{
+		AttackState &= ~EAttackState::Spin;
+	}
+}
+
+void APlayerCharacter::PlayerApplyMagic(
+	const FInputActionInstance& Instance)
+{
+	if (Instance.GetValue().Get<bool>())
+	{
+		AttackState |= EAttackState::Magic;
+	}
+	else
+	{
+		AttackState &= ~EAttackState::Magic;
+	}
+}
+
 
 // Called every frame
 void APlayerCharacter::Tick(const float DeltaTime)
@@ -322,6 +349,16 @@ void APlayerCharacter::SetupPlayerInputComponent(
 		ETriggerEvent::Triggered,
 		this,
 		&APlayerCharacter::PlayerAttackSecondary);
+	Input->BindAction(
+		IA_AttackSpin,
+		ETriggerEvent::Triggered,
+		this,
+		&APlayerCharacter::PlayerAttackSpin);
+	Input->BindAction(
+		IA_Magic,
+		ETriggerEvent::Triggered,
+		this,
+		&APlayerCharacter::PlayerApplyMagic);
 
 	// Once skill tree is implemented, overwrite the following line to bind control to the menu.
 	// Input->BindAction(IA_Menu_SkillTree, ETriggerEvent::Triggered, SkillTree, &SkillTree::MenuOpenSkillTree);
