@@ -18,10 +18,17 @@ class SSMUNREAL_API UDynamicRootMotion : public UAnimInstance
 		// This will be called every frame to modify root motion rotation
 		virtual void NativeUpdateAnimation(float DeltaSeconds) override;
 
-		// Adjust Root motion rotation BP exposed
+		// Adjust root motion rotation
 		UFUNCTION(BlueprintCallable, Category = "Root Motion")
 		void RotateRoot(FRotator RotationInput);
 
-		// Helper function to apply root motion adjustments
+		// Adjust root motion translation
+		UFUNCTION(BlueprintCallable, Category = "Root Motion")
+		void TranslateRoot(FVector MovementInput);
+
+		// Helper function to apply root motion rotation
 		void ApplyRootMotionRotation(const FRotator& RotationInput);
+
+		// Helper function to apply root motion tranlslation
+		void ApplyRootMotionTranslate(const FVector& MovementInput);
 };
