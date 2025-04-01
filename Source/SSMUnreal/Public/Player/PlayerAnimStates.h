@@ -24,7 +24,7 @@ enum class EMoveState: uint8
 UENUM(
 	BlueprintType,
 	meta = (Bitflags, UseEnumValuesAsMaskValuesInEditor = "true"))
-enum class EAttackState: uint8
+	enum class EAttackState : uint8
 {
 	NoWeapon = 0,
 	Primary = 1 << 0,
