@@ -7,7 +7,7 @@ Assignee:
   - "[[@Xunzhuo (Noah) Zhang]]"
 Due-Date: 2025-04-05T00:00:00
 Hours-Estimated: 
-Priority: Medium
+Priority: Low
 Deliverable-Location: ""
 Blocks:
 ---
@@ -27,9 +27,14 @@ if (pages.length > 0) {
 ## Description
 %% What does this task entail? Think of deliverables! %%
 Wisp Guiding Functionality
+priority: 5
+
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
+msg [[@Sydney Gossage]] and [[@Qixuan (Mark) Huang]] for more any questions on where the wisp should provide guidance to the player
+
+narrative doc (explains where all the narrative art is, which is where the wisp will need to guide the player to): https://docs.google.com/document/d/1dQ59fUBSfSXNoBI1-Urt4BbZtQoaNkNiMTEszZ5uY5o/edit?tab=t.0
 
 ## Work Log
 ```dataviewjs

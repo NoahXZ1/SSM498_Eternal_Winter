@@ -1,10 +1,11 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: More work on player animations.
+Task Name: Weapon Models
 Status: To Do
-Assignee: 
-Due-Date: 
+Assignee:
+  - "[[@Yixi Knapp]]"
+Due-Date: 2025-04-05T00:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
@@ -25,6 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
+Player and Enemy Weapon Models
+- find and implement weapon models for the player and enemies
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
