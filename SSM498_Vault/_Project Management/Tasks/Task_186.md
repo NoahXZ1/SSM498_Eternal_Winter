@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: "UI Art: Iteration"
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Sydney Gossage]]"
 Due-Date: 2025-03-29T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
