@@ -1,7 +1,7 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: VFX and Particle Effects
+Task Name: Game Logo
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
@@ -26,9 +26,7 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-VFX and Particle Effects
-- research to see what we can do w 2D art and VFX or Particle Effects
-- we'll discuss this more in class to solidify what's needed and how to do it
+Game Logo
 
 
 ### Recommended Approach

@@ -1,11 +1,11 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: X
+Task Name: VFX
 Status: To Do
 Assignee:
-  - "[[@Cat Start]]"
-Due-Date: 2025-03-22T00:00:00
+  - "[[@Yixi Knapp]]"
+Due-Date: 2025-04-05T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
@@ -26,11 +26,18 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-X
+VFXs
+- fireball
+- fire pillar
+- player sword
+- player afflicted w frostbite
+- enemies on fire
+- boss attack vfx (in document)
+- beacon for the level
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
-
+message [[@Maher Fawaz]] or [[@Tianjian (Travis) He]] for more info
 ## Work Log
 ```dataviewjs
 // Function to get the resolved page path from a link

@@ -1,13 +1,13 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: X
+Task Name: Checkpoints
 Status: To Do
 Assignee:
-  - "[[@Cat Start]]"
-Due-Date: 2025-03-29T00:00:00
+  - "[[@Xunzhuo (Noah) Zhang]]"
+Due-Date: 2025-04-05T00:00:00
 Hours-Estimated: 
-Priority: 
+Priority: Very High
 Deliverable-Location: 
 Blocks:
 ---
@@ -26,8 +26,8 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 %% What does this task entail? Think of deliverables! %%
-X
-
+Checkpoints
+- priority: 2
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 
