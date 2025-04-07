@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
-	<object class="AudioFile" id="{73433f05-3a4c-4a6a-a60a-15ded3cf7874}">
+	<object class="AudioFile" id="{8c68bf94-ce24-4db0-bc71-ac98daeedf5e}">
 		<property name="assetPath">
-			<value>Music/Environment Theme.wav</value>
+			<value>Music/EnvironmentTheme.wav</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>
