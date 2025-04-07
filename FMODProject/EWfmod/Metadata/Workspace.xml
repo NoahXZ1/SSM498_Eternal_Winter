@@ -2,8 +2,9 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="Workspace" id="{c03640c4-9203-46d0-93f8-b7f9d3d9dcc3}">
 		<property name="builtBanksOutputDirectory">
-			<value>../../FMOD</value>
+			<value>../../Content/FMOD</value>
 		</property>
+		<property name="builtBanksEncryptionKey" />
 		<relationship name="masterEventFolder">
 			<destination>{35066ef9-5090-4eaa-a3bb-5be31ac55b8b}</destination>
 		</relationship>
