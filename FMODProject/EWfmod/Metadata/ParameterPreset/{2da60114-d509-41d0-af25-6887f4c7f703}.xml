@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{2da60114-d509-41d0-af25-6887f4c7f703}">
+		<property name="name">
+			<value>SpeedVol</value>
+		</property>
+		<relationship name="folder">
+			<destination>{57c3af34-8b5d-4bbf-9c6a-0f1ab2f11c0e}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{82ed3674-9923-49a4-a5d8-e540466aa8e0}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{82ed3674-9923-49a4-a5d8-e540466aa8e0}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
