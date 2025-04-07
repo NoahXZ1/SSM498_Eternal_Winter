@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{7689c856-0677-4312-a018-4982a65f910a}">
+		<property name="assetPath">
+			<value>SFX/Footsteps/Footsteps_Stone_01.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.51537500000000003</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{221bd733-b788-4a74-bd74-298c5bec6e36}</destination>
+		</relationship>
+	</object>
+</objects>
