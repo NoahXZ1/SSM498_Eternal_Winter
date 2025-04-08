@@ -5,6 +5,7 @@ Task Name: VFX
 Status: To Do
 Assignee:
   - "[[@Yixi Knapp]]"
+  - "[[@Sydney Gossage]]"
 Due-Date: 2025-04-05T00:00:00
 Hours-Estimated: 
 Priority: Medium
