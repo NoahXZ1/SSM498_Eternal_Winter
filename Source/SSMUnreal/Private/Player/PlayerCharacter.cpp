@@ -14,7 +14,7 @@ APlayerCharacter::APlayerCharacter()
 	// improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-	// Create components.
+	/*// Create components.
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Player Camera"));
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("Spring Arm"));
 
@@ -30,7 +30,7 @@ APlayerCharacter::APlayerCharacter()
 		FRotator(-60.0f, 0.0f, 0.0f));
 	SpringArm->TargetArmLength = 400.f;
 	SpringArm->bEnableCameraLag = true;
-	SpringArm->CameraLagSpeed = 3.0f;
+	SpringArm->CameraLagSpeed = 3.0f;*/
 
 	GetCharacterMovement()->bOrientRotationToMovement = true;
 
@@ -104,7 +104,7 @@ void APlayerCharacter::PlayerMove(const FInputActionInstance& Instance)
 
 	const FRotator LookRotator = FRotator(
 		0,
-		GetCameraGimbleRotation().Yaw,
+		0,
 		0);
 	GetCharacterMovement()->AddInputVector(LookRotator.RotateVector(MoveInput));
 	//
@@ -146,13 +146,13 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 
 void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 {
-	LookInput = Instance.GetValue().Get<FVector>();
+	/*LookInput = Instance.GetValue().Get<FVector>();
 	LookInput *= TransformExt::ToVector3(CameraSensitivity);
 	UE_LOG(
 		LogInput,
 		VeryVerbose,
 		TEXT("Received look input: %s"),
-		*LookInput.ToString());
+		*LookInput.ToString());*/
 }
 
 void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)

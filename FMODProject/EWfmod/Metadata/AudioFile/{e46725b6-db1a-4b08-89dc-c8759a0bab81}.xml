@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{e46725b6-db1a-4b08-89dc-c8759a0bab81}">
+		<property name="assetPath">
+			<value>SFX/Footsteps/Footsteps_Wood_02.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.44655328798185939</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{221bd733-b788-4a74-bd74-298c5bec6e36}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -49,7 +49,7 @@ void ADynamicComposingCameraManager::Tick(const float DeltaSeconds)
 		const FVector PlayerLocation = PlayerCharacter->GetActorLocation();
 		const FRotator LookRotator = (LookAtPoint - PlayerLocation).
 			ToOrientationRotator();
-
+	/*
 		FRotator Rotation = PlayerCharacter->GetCameraGimbleRotation();
 		Rotation.Yaw = LookRotator.Yaw;
 		Rotation.Pitch = FMath::ClampAngle(
@@ -57,6 +57,6 @@ void ADynamicComposingCameraManager::Tick(const float DeltaSeconds)
 			ViewPitchMin,
 			ViewPitchMax);
 
-		PlayerCharacter->SetCameraGimbleRotation(Rotation);
+		PlayerCharacter->SetCameraGimbleRotation(Rotation);*/
 	}
 }

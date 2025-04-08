@@ -166,11 +166,11 @@ public:
 	 * of the SpringArm.
 	 * @return The camera gimble rotator.
 	 */
-	UFUNCTION(BlueprintGetter)
+	/*UFUNCTION(BlueprintGetter)
 	[[nodiscard]] FRotator GetCameraGimbleRotation() const
 	{
 		return SpringArm->GetComponentRotation();
-	}
+	}*/
 
 	/**
 	 * @brief Sets the camera focus point, where the camera pointed at.
@@ -187,11 +187,11 @@ public:
 	 * of the SpringArm.
 	 * @param WorldRotation The new rotation for the SpringArm.
 	 */
-	UFUNCTION(BlueprintSetter)
+	/*UFUNCTION(BlueprintSetter)
 	void SetCameraGimbleRotation(const FRotator& WorldRotation) const
 	{
 		SpringArm->SetWorldRotation(FRotator(WorldRotation.Pitch, WorldRotation.Yaw, 0));
-	}
+	}*/
 
 	/**
 	 * @brief Attempts to obtain the primary PlayerCharacter in the game world.
@@ -334,14 +334,14 @@ protected:
 	/**
 	 * @brief The player camera.
 	 */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera")
-	UCameraComponent* Camera;
+	/*UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
+	UCameraComponent* Camera;*/
 
 	/**
 	 * @brief Spring arm controlling the camera.
 	 */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
-	USpringArmComponent* SpringArm;
+	/*UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
+	USpringArmComponent* SpringArm;*/
 
 	/**
 	 * @brief MappingContext for player input.

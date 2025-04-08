@@ -53,7 +53,6 @@ Makefile
 *.lai
 *.la
 *.a
-*.lib
 
 # Executables
 *.exe
@@ -78,6 +77,9 @@ SourceArt/**/*.tga
 # Binary Files
 Binaries/*
 Plugins/**/Binaries/*
+!Plugins/**/Binaries/Win64/
+Plugins/**/Binaries/Win64/*.dll
+!Plugins/**/Binaries/Win64/*.dll
 
 # Builds
 Build/*
