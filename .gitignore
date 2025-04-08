@@ -108,3 +108,6 @@ Plugins/**/Intermediate/*
 DerivedDataCache/*
 Plugins/RC_Helpers/Binaries/Mac/UnrealEditor-RC_Helpers.dylib
 Plugins/RC_Helpers/Binaries/Mac/UnrealEditor.modules
+Plugins/RC_Helpers/Binaries/Win64/UnrealEditor-RC_Helpers.exp
+Plugins/RC_Helpers/Binaries/Win64/UnrealEditor-RC_Helpers.pdb
+Plugins/RC_Helpers/Binaries/Win64/UnrealEditor-RC_Helpers.dll
