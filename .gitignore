@@ -43,7 +43,6 @@ Makefile
 
 # Compiled Dynamic libraries
 *.so
-*.dylib
 *.dll
 
 # Fortran module files
@@ -107,3 +106,5 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+Plugins/RC_Helpers/Binaries/Mac/UnrealEditor-RC_Helpers.dylib
+Plugins/RC_Helpers/Binaries/Mac/UnrealEditor.modules
