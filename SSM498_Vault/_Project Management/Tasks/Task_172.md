@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Wisp Model
-Status: In Progress
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-04-05T00:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: 
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: rigging and weight painting player
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-03-29T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: 
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs

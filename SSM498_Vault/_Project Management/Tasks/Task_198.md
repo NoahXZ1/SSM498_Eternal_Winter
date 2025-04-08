@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Research faster way to make root bone adjustment
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-04-02T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
