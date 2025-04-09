@@ -1,8 +1,9 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "GameFramework/Actor.h"
 #include "DynamicRootMotion.h"
+#include "GameFramework/Actor.h"
+
 
 void UDynamicRootMotion::NativeUpdateAnimation(float DeltaSeconds)
 {
