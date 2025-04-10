@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Edit Sprint Presentation Video S4
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-04-07T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
