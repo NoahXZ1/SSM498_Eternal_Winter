@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Weapon Models
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-04-05T00:00:00
 Hours-Estimated: 
 Priority: 
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
