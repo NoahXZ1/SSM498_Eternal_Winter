@@ -4,10 +4,10 @@ tags:
 Task Name: UI Scroll Text
 Status: To Do
 Assignee:
-  - "[[@Maher Fawaz]]"
-Due-Date: 2025-03-29T18:18:00
+  - "[[@Qixuan (Mark) Huang]]"
+Due-Date: 2025-04-19T00:00:00
 Hours-Estimated: 
-Priority: Low
+Priority: High
 Deliverable-Location: ""
 Blocks:
 ---
@@ -29,7 +29,7 @@ if (pages.length > 0) {
 UI Scroll Text
 - a paragraph of exposition for the player at the start of the game
 - [[@Xunzhuo (Noah) Zhang]] will be inputting the text itself.
-- please contact me [[@Cat Start]], [[@Sydney Gossage]], [[@Cameron Otten]], or [[@Qixuan (Mark) Huang]] if you have any questions
+- please contact me [[@Cat Start]], [[@Sydney Gossage]], or [[@Cameron Otten]] if you have any questions
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%

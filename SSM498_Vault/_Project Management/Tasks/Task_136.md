@@ -4,9 +4,8 @@ tags:
 Task Name: VFX
 Status: To Do
 Assignee:
-  - "[[@Yixi Knapp]]"
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-04-05T00:00:00
+Due-Date: 2025-04-26T00:00:00
 Hours-Estimated: 
 Priority: Medium
 Deliverable-Location: ""
@@ -28,17 +27,19 @@ if (pages.length > 0) {
 ## Description
 %% What does this task entail? Think of deliverables! %%
 VFXs
+- player sword
 - fireball
 - fire pillar
-- player sword
-- player afflicted w frostbite
 - enemies on fire
-- boss attack vfx (in document)
+- freeze AOE
+- ice shield
+- ice breath
 - beacon for the level
+- sword slash
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
-message [[@Maher Fawaz]] or [[@Tianjian (Travis) He]] for more info
+message [[@Maher Fawaz]] [[@Tianjian (Travis) He]] or [[@Cameron Otten]] for more info on VFX
 ## Work Log
 ```dataviewjs
 // Function to get the resolved page path from a link
