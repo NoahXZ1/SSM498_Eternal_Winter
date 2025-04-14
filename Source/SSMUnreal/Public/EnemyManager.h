@@ -38,7 +38,7 @@ public:
 	FVector location;
 
 	UPROPERTY(BlueprintAssignable, Category = "Events")
-	FOnCombatBegin onCombatBegin;
+	FOnCombatBegin OnCombatBegin;
 
 	UPROPERTY(BlueprintAssignable, Category = "Events")
 	FOnCombatEnd OnCombatEnd;
@@ -57,6 +57,10 @@ protected:
 
 private:
 	int waiting = 0;
+
+	bool inCombat;
+
+	FTimerHandle CombatEndTimerHandle;
 
 	UPROPERTY(EditAnywhere)
 	UEnvQuery* AggroQuery;
@@ -97,6 +101,13 @@ public:
 	UFUNCTION(BlueprintPure)
 	int GetAttackTokens() const { return attackTokens; }
 
+	// Trigger beginning of combat
+	void BeginCombat();
+
+	// Trigger end of combat event
+	void TryEndCombat();
+
+	void StartEndCombatPeriod();
 
 };
 

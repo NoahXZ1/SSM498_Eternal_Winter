@@ -66,6 +66,7 @@ void UEnemyManager::OnAggroQueryFinished(TSharedPtr<FEnvQueryResult> Result)
 
 bool UEnemyManager::AddEnemy(int pwr)
 {
+	inCombat = true;
 	FString text = FString::FromInt(curPower);
 	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
 	if (curPower + pwr <= maxPower)
@@ -77,6 +78,9 @@ bool UEnemyManager::AddEnemy(int pwr)
 	{
 		return false;
 	}
+
+	if (!inCombat)
+		BeginCombat();
 }
 
 
@@ -85,6 +89,11 @@ void UEnemyManager::RemoveEnemy(int pwr)
 	FString text = FString::FromInt(curPower);
 	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
 	curPower -= pwr;
+	if (curPower == 0)
+	{
+		inCombat = false;
+		StartEndCombatPeriod();
+	}
 }
 
 bool UEnemyManager::ReserveAttackToken(int pwr)
@@ -105,4 +114,24 @@ void UEnemyManager::ReturnAttackToken(int pwr)
 	FString text = FString::FromInt(attackTokens);
 	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
 	attackTokens += pwr;
+}
+
+void UEnemyManager::BeginCombat()
+{
+	OnCombatBegin.Broadcast();
+}
+
+void UEnemyManager::StartEndCombatPeriod()
+{
+	// Clear the existing timer to reset the delay
+	GetWorld()->GetTimerManager().ClearTimer(CombatEndTimerHandle);
+
+	// Set a new timer to execute after 0.5 seconds
+	GetWorld()->GetTimerManager().SetTimer(CombatEndTimerHandle, this, &UEnemyManager::ExecuteEndCombat, 0.5f, false);
+}
+
+void UEnemyManager::TryEndCombat()
+{
+	if (!inCombat)
+		OnCombatEnd.Broadcast();
 }
