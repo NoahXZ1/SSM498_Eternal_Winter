@@ -127,7 +127,7 @@ void UEnemyManager::StartEndCombatPeriod()
 	GetWorld()->GetTimerManager().ClearTimer(CombatEndTimerHandle);
 
 	// Set a new timer to execute after 0.5 seconds
-	GetWorld()->GetTimerManager().SetTimer(CombatEndTimerHandle, this, &UEnemyManager::ExecuteEndCombat, 0.5f, false);
+	GetWorld()->GetTimerManager().SetTimer(CombatEndTimerHandle, this, &UEnemyManager::TryEndCombat, 0.5f, false);
 }
 
 void UEnemyManager::TryEndCombat()
