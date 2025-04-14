@@ -13,7 +13,12 @@ UCLASS()
 class SSMUNREAL_API UDynamicRootMotion : public UAnimInstance
 {
 	GENERATED_BODY()
-
+	public:
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
+		float LocalXDirection;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
+		float LocalYDirection;
 	public:
 		// This will be called every frame to modify root motion rotation
 		virtual void NativeUpdateAnimation(float DeltaSeconds) override;

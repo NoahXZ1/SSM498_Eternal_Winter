@@ -66,14 +66,15 @@ void UEnemyManager::OnAggroQueryFinished(TSharedPtr<FEnvQueryResult> Result)
 
 bool UEnemyManager::AddEnemy(int pwr)
 {
-	if (curPower < maxPower)
+	FString text = FString::FromInt(curPower);
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
+	if (curPower + pwr <= maxPower)
 	{
 		curPower += pwr;
 		return true;
 	}
 	else
 	{
-		waiting++;
 		return false;
 	}
 }
@@ -81,10 +82,27 @@ bool UEnemyManager::AddEnemy(int pwr)
 
 void UEnemyManager::RemoveEnemy(int pwr)
 {
+	FString text = FString::FromInt(curPower);
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
 	curPower -= pwr;
-	if (waiting)
+}
+
+bool UEnemyManager::ReserveAttackToken(int pwr)
+{
+	FString text = FString::FromInt(attackTokens);
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
+	if (attackTokens >= pwr)
 	{
-		RunAggroEQSQuery();
-		waiting--;
-	}
+		attackTokens -= pwr;
+		return true;
+	};
+
+	return false;
+}
+
+void UEnemyManager::ReturnAttackToken(int pwr)
+{
+	FString text = FString::FromInt(attackTokens);
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
+	attackTokens += pwr;
 }

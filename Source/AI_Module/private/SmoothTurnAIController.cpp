@@ -2,7 +2,9 @@
 
 
 #include "AI_Module/public/SmoothTurnAIController.h"
-
+#include "NavigationSystem.h"
+#include "NavMesh/NavMeshPath.h"
+#include "GameFramework/Character.h"
 #include "Kismet/KismetMathLibrary.h"
 
 void ASmoothTurnAIController::UpdateControlRotation(float DeltaTime, bool bUpdatePawn)
@@ -37,4 +39,22 @@ void ASmoothTurnAIController::SetGenericTeamId(const FGenericTeamId& InTeamID)
 FGenericTeamId ASmoothTurnAIController::GetGenericTeamId() const
 {
     return uint8(TeamID);
+}
+
+void ASmoothTurnAIController::MoveToWithRootMotion(const FVector& Destination)
+{
+    /*
+    if (!ControlledCharacter) return;
+
+    UWorld world = UWorld();
+    // Find path manually
+    UNavigationSystemV1* NavSys = FNavigationSystem::GetCurrent(world);
+    if (!NavSys) return;
+
+    FNavPathSharedPtr Path = NavSys->FindPathToLocationSynchronously(GetWorld(), ControlledCharacter->GetActorLocation(), Destination);
+    if (Path.IsValid() && Path->GetPathPoints().Num() > 0)
+    {
+        //TargetPathPoints = Path->GetPathPoints();
+    }
+    */
 }

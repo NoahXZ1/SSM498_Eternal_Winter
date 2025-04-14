@@ -8,9 +8,12 @@
 #include "EnvironmentQuery/EnvQueryManager.h"
 #include "EnvironmentQuery/EnvQueryTypes.h"
 #include "EnvironmentQuery/EnvQueryInstanceBlueprintWrapper.h"
+#include "Delegates/Delegate.h"
 #include "EnemyManager.generated.h"
 
 class UEnemyManager;
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnCombatBegin);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnCombatEnd);
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class SSMUNREAL_API UEnemyManager : public UActorComponent
@@ -27,21 +30,32 @@ public:
 	// The instance of the AIManager
 	static UEnemyManager* instance;
 
-	// Max power allowed to attack the player;
+	// Max power allowed to be aggressive towards the player;
 	UPROPERTY(EditAnywhere)
 	int maxPower;
 
 	// The location to send the enemy to
 	FVector location;
 
+	UPROPERTY(BlueprintAssignable, Category = "Events")
+	FOnCombatBegin onCombatBegin;
+
+	UPROPERTY(BlueprintAssignable, Category = "Events")
+	FOnCombatEnd OnCombatEnd;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	int attackTokens;
+
+	// current power attacking the player
+	UPROPERTY(BlueprintReadOnly)
+	int32 curPower;
+
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
 private:
-	// current power attacking the player
-	int curPower;
-
 	int waiting = 0;
 
 	UPROPERTY(EditAnywhere)
@@ -68,6 +82,21 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	void RemoveEnemy(int pwr);
+
+	// Returns if the enemy can attack the player
+	UFUNCTION(BlueprintCallable)
+	bool ReserveAttackToken(int pwr);
+
+	// Returns if the enemy can attack the player
+	UFUNCTION(BlueprintCallable)
+	void ReturnAttackToken(int pwr);
+
+	UFUNCTION(BlueprintPure)
+	int32 GetCurPower() const { return curPower; }
+
+	UFUNCTION(BlueprintPure)
+	int GetAttackTokens() const { return attackTokens; }
+
 
 };
 
