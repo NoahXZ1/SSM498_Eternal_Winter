@@ -34,7 +34,7 @@ void UHealthSystem::TickComponent(float DeltaTime, ELevelTick TickType, FActorCo
 
 void UHealthSystem::TakeDamage(float dmg)
 {
-	if (dmg > curHealth)
+	if (dmg >= curHealth)
 	{
 		TriggerDeath();
 		curHealth = 0;
