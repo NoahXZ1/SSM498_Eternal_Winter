@@ -66,7 +66,12 @@ void UEnemyManager::OnAggroQueryFinished(TSharedPtr<FEnvQueryResult> Result)
 
 bool UEnemyManager::AddEnemy(int pwr)
 {
-	inCombat = true;
+
+	if (!inCombat)
+	{
+		BeginCombat();
+		inCombat = true;
+	}
 	FString text = FString::FromInt(curPower);
 	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
 	if (curPower + pwr <= maxPower)
@@ -78,9 +83,6 @@ bool UEnemyManager::AddEnemy(int pwr)
 	{
 		return false;
 	}
-
-	if (!inCombat)
-		BeginCombat();
 }
 
 
