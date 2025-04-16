@@ -5,7 +5,7 @@ Task Name: Game Poster
 Status: To Do
 Assignee:
   - "[[@Sydney Gossage]]"
-Due-Date: 2025-04-05T00:00:00
+Due-Date: 2025-04-30T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""

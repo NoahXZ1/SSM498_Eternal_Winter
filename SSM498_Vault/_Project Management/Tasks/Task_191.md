@@ -5,7 +5,7 @@ Task Name: UI Scroll Text
 Status: To Do
 Assignee:
   - "[[@Qixuan (Mark) Huang]]"
-Due-Date: 2025-04-19T00:00:00
+Due-Date: 2025-04-26T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: ""

@@ -27,15 +27,15 @@ if (pages.length > 0) {
 ## Description
 %% What does this task entail? Think of deliverables! %%
 VFXs
-- player sword
-- fireball
-- fire pillar
-- enemies on fire
-- freeze AOE
-- ice shield
-- ice breath
-- beacon for the level
-- sword slash
+- fireball (_due 4/18)_
+- fire pillar (_due 4/18)_
+- enemies on fire (_due 4/18)_
+- player sword on fire (_due 4/18)_
+- freeze AOE (_due 4/26)_
+- ice shield (_due 4/26)_
+- ice breath (_due 4/26)
+- beacon for the level (_due 4/26)_
+- sword slash (_due 4/26)_
 
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
