@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: remove background pic from skill tree UI
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Maher Fawaz]]"
 Due-Date: 2025-04-17T00:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: 
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
