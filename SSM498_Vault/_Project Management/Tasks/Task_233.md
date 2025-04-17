@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: update damage and mana variables
-Status: In Progress
+Status: Done
 Assignee:
   - "[[@Maher Fawaz]]"
 Due-Date: 2025-04-17T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: 
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
