@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: Iterate on UI
-Status: In Progress
+Status: Done
 Assignee:
   - "[[@Maher Fawaz]]"
 Due-Date: 2025-03-29T12:00:00

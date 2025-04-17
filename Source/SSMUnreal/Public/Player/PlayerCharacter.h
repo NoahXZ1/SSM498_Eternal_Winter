@@ -182,11 +182,11 @@ public:
 		this->LookAtPoint = Target;
 	}
 
-	/**
-	 * @brief Sets the camera gimble rotation, which is the component rotation
-	 * of the SpringArm.
-	 * @param WorldRotation The new rotation for the SpringArm.
-	 */
+	// /**
+	//  * @brief Sets the camera gimble rotation, which is the component rotation
+	//  * of the SpringArm.
+	//  * @param WorldRotation The new rotation for the SpringArm.
+	//  */
 	/*UFUNCTION(BlueprintSetter)
 	void SetCameraGimbleRotation(const FRotator& WorldRotation) const
 	{
@@ -198,6 +198,7 @@ public:
 	 * @param World The world in which to retrieve the player from.
 	 * @return The primary player, if found. Otherwise, nullptr.
 	 */
+	UFUNCTION(BlueprintCallable, Category="Player")
 	static APlayerCharacter* GetPrimaryPlayerCharacter(const UWorld* World);
 
 	/**

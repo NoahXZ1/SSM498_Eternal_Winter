@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Boss Animations
-Status: To Do
+Status: Done
 Assignee:
   - "[[@Yixi Knapp]]"
 Due-Date: 2025-04-18T00:00:00
 Hours-Estimated: 
 Priority: Very High
 Deliverable-Location: ""
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
