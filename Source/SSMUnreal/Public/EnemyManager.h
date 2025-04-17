@@ -82,10 +82,10 @@ public:
 
 	// Returns if the enemy can be aggro
 	UFUNCTION(BlueprintCallable)
-	bool AddEnemy(int pwr);
+	bool AddEnemy(int pwr, bool wasPassive = false);
 
 	UFUNCTION(BlueprintCallable)
-	void RemoveEnemy(int pwr);
+	void RemoveEnemy(int pwr, bool death = false);
 
 	// Returns if the enemy can attack the player
 	UFUNCTION(BlueprintCallable)
