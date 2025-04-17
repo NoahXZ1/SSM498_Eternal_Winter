@@ -64,34 +64,37 @@ void UEnemyManager::OnAggroQueryFinished(TSharedPtr<FEnvQueryResult> Result)
 	}
 }
 
-bool UEnemyManager::AddEnemy(int pwr)
+bool UEnemyManager::AddEnemy(int pwr, bool wasPassive)
 {
-
 	if (!inCombat)
 	{
-		BeginCombat();
 		inCombat = true;
+		BeginCombat();
 	}
 	FString text = FString::FromInt(curPower);
-	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
+	//GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
 	if (curPower + pwr <= maxPower)
 	{
+		if (wasPassive)
+			waiting--;
 		curPower += pwr;
 		return true;
 	}
 	else
 	{
+		if(!wasPassive)
+			waiting++;
 		return false;
 	}
 }
 
 
-void UEnemyManager::RemoveEnemy(int pwr)
+void UEnemyManager::RemoveEnemy(int pwr, bool death)
 {
 	FString text = FString::FromInt(curPower);
-	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
+	//GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
 	curPower -= pwr;
-	if (curPower == 0)
+	if (curPower == 0 && waiting == 0 && death)
 	{
 		inCombat = false;
 		StartEndCombatPeriod();
@@ -101,7 +104,7 @@ void UEnemyManager::RemoveEnemy(int pwr)
 bool UEnemyManager::ReserveAttackToken(int pwr)
 {
 	FString text = FString::FromInt(attackTokens);
-	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
+	//GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
 	if (attackTokens >= pwr)
 	{
 		attackTokens -= pwr;
@@ -114,7 +117,7 @@ bool UEnemyManager::ReserveAttackToken(int pwr)
 void UEnemyManager::ReturnAttackToken(int pwr)
 {
 	FString text = FString::FromInt(attackTokens);
-	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
+	//GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, text);
 	attackTokens += pwr;
 }
 
@@ -129,7 +132,7 @@ void UEnemyManager::StartEndCombatPeriod()
 	GetWorld()->GetTimerManager().ClearTimer(CombatEndTimerHandle);
 
 	// Set a new timer to execute after 0.5 seconds
-	GetWorld()->GetTimerManager().SetTimer(CombatEndTimerHandle, this, &UEnemyManager::TryEndCombat, 0.5f, false);
+	GetWorld()->GetTimerManager().SetTimer(CombatEndTimerHandle, this, &UEnemyManager::TryEndCombat, 2.0f, false);
 }
 
 void UEnemyManager::TryEndCombat()
