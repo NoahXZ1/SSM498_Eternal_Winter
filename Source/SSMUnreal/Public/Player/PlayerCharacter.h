@@ -202,6 +202,17 @@ public:
 	static APlayerCharacter* GetPrimaryPlayerCharacter(const UWorld* World);
 
 	/**
+	 * @brief Attempts to obtain the primary PlayerCharacter in the game world.
+	 * @param WorldObject The object that is used to obtain the world reference.
+	 * @return The primary player, if found. Otherwise, nullptr.
+	 */
+	UFUNCTION(BlueprintCallable, Category="Player")
+	static APlayerCharacter* GetPrimaryPlayerCharacterFromObject(const UObject* WorldObject)
+	{
+		return GetPrimaryPlayerCharacter(WorldObject->GetWorld());
+	}
+
+	/**
 	 * @brief Tries to cast InPawn to APlayerCharacter.
 	 * @param InPawn Pawn to cast from.
 	 * @return A pointer to the player character if it can be cast from InPawn,
