@@ -39,10 +39,10 @@ void ACameraMainTarget::BeginPlay()
 
 void ACameraMainTarget::Tick(const float DeltaTime)
 {
-	Super::Tick(DeltaTime);
-
-	SetActorLocation(InputFollower->GetActorLocation());
-	PlayerCharacter->SetLookAtPoint(GetActorLocation());
+	// Super::Tick(DeltaTime);
+	//
+	// SetActorLocation(InputFollower->GetActorLocation());
+	// PlayerCharacter->SetLookAtPoint(GetActorLocation());
 
 	// // Set up follower location variables, relative to the player.
 	// const FVector Center = PlayerCharacter->GetActorLocation();

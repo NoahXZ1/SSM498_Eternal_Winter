@@ -2,7 +2,7 @@
 tags:
   - ProjectManagement/Task
 Task Name: Implement VFXs
-Status: Done
+Status: In Progress
 Assignee:
   - "[[@Ryan Chang]]"
 Due-Date: 2025-04-17T00:00:00
@@ -27,11 +27,12 @@ if (pages.length > 0) {
 ## Description
 %% What does this task entail? Think of deliverables! %%
 Implement VFXs
-- fireball
-- enemy on fire
-- fire pillar
+- fireball (DONE)
+- enemy on fire (DONE, not tested, status effect not working, check with cameron)
+- fire pillar (DONE)
 - sword on fire
-- light beacon
+- sword slash
+- light beacon (DONE)
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 .t3d files are in the google drive under Art/VFX
