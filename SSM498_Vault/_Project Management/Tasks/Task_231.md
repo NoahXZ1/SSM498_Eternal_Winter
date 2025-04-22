@@ -30,8 +30,8 @@ Implement VFXs
 - fireball (DONE)
 - enemy on fire (DONE, not tested, status effect not working, check with cameron)
 - fire pillar (DONE)
-- sword on fire
-- sword slash
+- sword on fire (PARTIALLY DONE, NEED TO IMPLEMENT VORONOI)
+- sword slash (PARTIALLY DONE VORONOI)
 - light beacon (DONE)
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
