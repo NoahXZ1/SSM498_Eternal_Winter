@@ -27,6 +27,10 @@ if (pages.length > 0) {
 ## Description
 Review player animation blueprint (and animations and related thingies) to find and fix bugs.
 
+Bugs
+- fireball passes through walls
+- update slash animations
+
 ### Recommended Approach
 
 
