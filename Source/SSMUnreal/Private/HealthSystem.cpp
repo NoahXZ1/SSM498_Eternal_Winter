@@ -49,3 +49,15 @@ void UHealthSystem::TriggerDeath()
 	OnDeath.Broadcast();
 }
 
+float UHealthSystem::ResetHealth()
+{
+	curHealth = maxHealth;
+	return curHealth;
+}
+
+void UHealthSystem::ForceKill()
+{
+	TriggerDeath();
+	curHealth = 0;
+}
+

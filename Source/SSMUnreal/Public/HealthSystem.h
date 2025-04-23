@@ -77,9 +77,11 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable)
 	UPARAM(DisplayName="Health")
-	float ResetHealth()
-	{
-		curHealth = maxHealth;
-		return curHealth;
-	}
+	float ResetHealth();
+
+	/**
+	 * @brief Kills the actor regardless of current health.
+	 */
+	UFUNCTION(BlueprintCallable)
+	void ForceKill();
 };
