@@ -33,6 +33,8 @@ Implement VFXs
 - sword on fire (PARTIALLY DONE, NEED TO IMPLEMENT VORONOI)
 - sword slash (PARTIALLY DONE VORONOI)
 - light beacon (DONE)
+- campfire checkpoint (need VFX from sydney)
+- move beacon VFX
 ### Recommended Approach
 %% What is the general idea behind completing this task? Think of actionable items! %%
 .t3d files are in the google drive under Art/VFX

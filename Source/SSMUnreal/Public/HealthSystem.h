@@ -11,12 +11,12 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeath);
 /// <summary>
 /// A class for handling health.
 /// </summary>
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
 class SSMUNREAL_API UHealthSystem : public UActorComponent
 {
 	GENERATED_BODY()
 
-public:	
+public:
 	// Sets default values for this component's properties
 	UHealthSystem();
 	// max health
@@ -30,14 +30,16 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Events")
 	FOnDeath OnDeath;
 
-
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
-public:	
+public:
 	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	virtual void TickComponent(
+		float DeltaTime,
+		ELevelTick TickType,
+		FActorComponentTickFunction* ThisTickFunction) override;
 
 	// Taking Damage
 	UFUNCTION(BlueprintCallable)
@@ -52,12 +54,34 @@ public:
 	float GetMaxHealth() { return maxHealth; };
 
 	UFUNCTION(BlueprintPure)
-	float GetHealthRatio() { return curHealth/maxHealth; };
+	float GetHealthRatio() { return curHealth / maxHealth; };
 
 	UFUNCTION(BlueprintCallable)
-	float SetCurrentHealth(float cHealth) { curHealth = cHealth;  return curHealth; };
+	float SetCurrentHealth(float cHealth)
+	{
+		curHealth = cHealth;
+		return curHealth;
+	};
 
 	UFUNCTION(BlueprintCallable)
-	float SetMaxHealth(float mHealth, bool heal) { maxHealth = mHealth;  curHealth = heal ? mHealth : curHealth;  return maxHealth; };
+	float SetMaxHealth(float mHealth, bool heal)
+	{
+		maxHealth = mHealth;
+		curHealth = heal ? mHealth : curHealth;
+		return maxHealth;
+	};
 
+	/**
+	 * @brief Resets the current health to the maximum health.
+	 * @return The new current health.
+	 */
+	UFUNCTION(BlueprintCallable)
+	UPARAM(DisplayName="Health")
+	float ResetHealth();
+
+	/**
+	 * @brief Kills the actor regardless of current health.
+	 */
+	UFUNCTION(BlueprintCallable)
+	void ForceKill();
 };
