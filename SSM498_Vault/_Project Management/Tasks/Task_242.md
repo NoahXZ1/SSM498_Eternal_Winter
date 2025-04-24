@@ -29,6 +29,7 @@ Review player animation blueprint (and animations and related thingies) to find 
 
 Bugs
 - fireball passes through walls
+- fireball homing
 - update slash animations
 
 ### Recommended Approach

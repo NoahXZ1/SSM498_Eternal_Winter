@@ -1,15 +1,16 @@
 ---
 tags:
   - ProjectManagement/Task
-Task Name: Player animations: reconfigure root motion + research.
+Task Name: Player animations
+"": reconfigure root motion + research.
 Status: Done
 Assignee:
   - "[[@Ryan Chang]]"
-Due-Date: 2025-03-16
+Due-Date: 2025-03-16T00:00:00
 Hours-Estimated: 20
 Priority: 
 Deliverable-Location: ""
-Blocks: 
+Blocks:
 ---
 ## Status:
 ```dataviewjs
