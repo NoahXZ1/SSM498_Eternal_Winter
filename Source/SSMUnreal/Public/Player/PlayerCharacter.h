@@ -86,6 +86,8 @@ public:
 	/**
 	 * @return Whether the player can perform a dash at any given moment.
 	 */
+	UFUNCTION(BlueprintPure, Category="Input", meta=(BlueprintThreadSafe))
+	UPARAM(DisplayName="CanDash")
 	bool CanDash() const
 	{
 		return (DashTime <= 0 || DashCooldown < 0) && bDashAbilityEnabled;
@@ -279,7 +281,7 @@ protected:
 	/**
 	 * @brief The current animation state for movement.
 	 */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Anim Flags")
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Anim Flags")
 	EMoveState MoveState;
 
 	/**

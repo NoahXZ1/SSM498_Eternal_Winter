@@ -129,7 +129,7 @@ void APlayerCharacter::PlayerJump(const FInputActionInstance& Instance)
 		Jump();
 	else
 		StopJumping();
-	
+
 	UE_LOG(
 		LogInput,
 		VeryVerbose,
@@ -157,28 +157,25 @@ void APlayerCharacter::PlayerLook(const FInputActionInstance& Instance)
 
 void APlayerCharacter::PlayerDash(const FInputActionInstance& Instance)
 {
-	if (bDashAbilityEnabled)
+	const bool DashInput = Instance.GetValue().Get<bool>();
+	UE_LOG(
+		LogInput,
+		Log,
+		TEXT("Received dash input: %s"),
+		TF_TEXT(DashInput));
+
+	if (DashInput && CanDash())
 	{
-		const bool DashInput = Instance.GetValue().Get<bool>();
-
-		UE_LOG(
-			LogInput,
-			VeryVerbose,
-			TEXT("Received dash input: %s"),
-			TF_TEXT(DashInput));
-
-		if (DashInput && CanDash())
-		{
-			// Do dash.
-			const FVector DashDirection =
-				MoveInput.IsNearlyZero()
-					? GetActorForwardVector()
-					: GetTransform().TransformVector(MoveInput);
-
-			LaunchCharacter(DashDirection * DashImpulse, true, true);
-			DashTime = DashCooldown;
-			UE_LOG(LogInput, Verbose, TEXT("Dash successful"));
-		}
+		// Dash now handled by AnimGraph
+		// 	// Do dash.
+		// 	const FVector DashDirection =
+		// 		MoveInput.IsNearlyZero()
+		// 			? GetActorForwardVector()
+		// 			: GetTransform().TransformVector(MoveInput);
+		//
+		// 	LaunchCharacter(DashDirection * DashImpulse, true, true);
+		DashTime = DashCooldown;
+		MoveState = EMoveState::DashStart;
 	}
 }
 
