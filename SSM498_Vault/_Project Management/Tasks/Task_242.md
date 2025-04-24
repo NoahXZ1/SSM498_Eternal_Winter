@@ -26,10 +26,17 @@ if (pages.length > 0) {
 `INPUT[text(showcase):Deliverable-Location]`
 ## Description
 Review player animation blueprint (and animations and related thingies) to find and fix bugs.
+Also various small tasks.
 
 Bugs
 - fireball passes through walls
+- fireball homing
 - update slash animations
+
+Implemented
+- fireball seek target
+- move beacons
+- campfires for checkpoints
 
 ### Recommended Approach
 

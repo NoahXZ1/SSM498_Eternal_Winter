@@ -5,10 +5,8 @@
 #include "CoreMinimal.h"
 #include "EnhancedInputSubsystems.h"
 #include "GenericTeamAgentInterface.h"
-#include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
 #include "GameFramework/Character.h"
-#include "GameFramework/SpringArmComponent.h"
 #include "Player/PlayerAnimStates.h"
 #include "SkillTree/SkillType.h"
 #include "PlayerCharacter.generated.h"
@@ -88,6 +86,8 @@ public:
 	/**
 	 * @return Whether the player can perform a dash at any given moment.
 	 */
+	UFUNCTION(BlueprintPure, Category="Input", meta=(BlueprintThreadSafe))
+	UPARAM(DisplayName="CanDash")
 	bool CanDash() const
 	{
 		return (DashTime <= 0 || DashCooldown < 0) && bDashAbilityEnabled;
@@ -281,7 +281,7 @@ protected:
 	/**
 	 * @brief The current animation state for movement.
 	 */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Anim Flags")
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Anim Flags")
 	EMoveState MoveState;
 
 	/**

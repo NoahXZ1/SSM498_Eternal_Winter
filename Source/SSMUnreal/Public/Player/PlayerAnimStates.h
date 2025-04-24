@@ -11,10 +11,8 @@ UENUM(BlueprintType)
 enum class EMoveState: uint8
 {
 	Idle,
-	Walk,
-	Jump,
-	Dash,
-	Crawl
+	DashStart,
+	Dash
 };
 
 /**
