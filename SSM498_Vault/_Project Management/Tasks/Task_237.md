@@ -2,14 +2,14 @@
 tags:
   - ProjectManagement/Task
 Task Name: Camera dynamic triggers for environmental effects/scenes.
-Status: To Do
+Status: Cut
 Assignee:
   - "@Todd Gangloff"
 Due-Date: 2025-04-26T00:00:00
 Hours-Estimated: 
 Priority: High
 Deliverable-Location: 
-Blocks:
+Blocks: 
 ---
 ## Status:
 ```dataviewjs
