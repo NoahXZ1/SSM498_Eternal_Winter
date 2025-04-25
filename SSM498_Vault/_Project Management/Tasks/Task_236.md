@@ -6,10 +6,10 @@ Status: Done
 Assignee:
   - "@Todd Gangloff"
 Due-Date: 2025-04-26T00:00:00
-Hours-Estimated: 
+Hours-Estimated: 1
 Priority: High
 Deliverable-Location: 
-Blocks: 
+Blocks:
 ---
 ## Status:
 ```dataviewjs
