@@ -94,6 +94,23 @@ public:
 	}
 
 	/**
+	 * @return The percentage of the dash cooldown, usually ranging from 0 (when
+	 * dash is ready) to one (when dash was just used. This is set to -1 if the
+	 * dash ability is disabled, or it is set to 0 if the cooldown is
+	 * non-positive.
+	 */
+	UFUNCTION(BlueprintPure, Category="Input", meta=(BlueprintThreadSafe))
+	UPARAM(DisplayName="CooldownPercent")
+	float DashCooldownPercent() const
+	{
+		if (DashCooldown <= 0)
+			return 0;
+		if (!bDashAbilityEnabled)
+			return -1;
+		return DashTime / DashCooldown;
+	}
+
+	/**
 	 * @brief Handle player primary attack.
 	 * @param Instance The movement instance.
 	 */
