@@ -32,6 +32,7 @@ Bugs
 - fireball passes through walls
 - fireball homing
 - update slash animations
+- update jump animations
 
 Implemented
 - fireball seek target
