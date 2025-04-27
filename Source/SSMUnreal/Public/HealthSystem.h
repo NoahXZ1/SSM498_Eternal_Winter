@@ -48,13 +48,13 @@ public:
 	void TriggerDeath();
 
 	UFUNCTION(BlueprintPure)
-	float GetCurrentHealth() { return curHealth; };
+	float GetCurrentHealth() const { return curHealth; };
 
 	UFUNCTION(BlueprintPure)
-	float GetMaxHealth() { return maxHealth; };
+	float GetMaxHealth() const { return maxHealth; };
 
 	UFUNCTION(BlueprintPure)
-	float GetHealthRatio() { return curHealth / maxHealth; };
+	float GetHealthRatio() const { return curHealth / maxHealth; };
 
 	UFUNCTION(BlueprintCallable)
 	float SetCurrentHealth(float cHealth)
