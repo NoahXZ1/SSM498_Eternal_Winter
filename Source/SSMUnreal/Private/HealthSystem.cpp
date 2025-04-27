@@ -19,8 +19,12 @@ void UHealthSystem::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// ...
-	
+	if (curHealth == 0.0f)
+		UE_LOG(
+			LogInit,
+			Warning,
+			TEXT("'%s' health is set as zero"),
+			*GetOwner()->GetName())
 }
 
 
