@@ -20,11 +20,14 @@ public:
 	// Sets default values for this component's properties
 	UHealthSystem();
 	// max health
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Category="Health")
 	float maxHealth;
 	// current health
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Category="Health")
 	float curHealth;
+	// Invulnerability status
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Transient, Category="Health")
+	bool bIsInvulnerable = false;
 
 	// Death Event
 	UPROPERTY(BlueprintAssignable, Category = "Events")
@@ -80,7 +83,8 @@ public:
 	float ResetHealth();
 
 	/**
-	 * @brief Kills the actor regardless of current health.
+	 * @brief Kills the actor regardless of current health or invulnerability
+	 * status.
 	 */
 	UFUNCTION(BlueprintCallable)
 	void ForceKill();
