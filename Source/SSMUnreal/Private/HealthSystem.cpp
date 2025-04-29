@@ -36,16 +36,22 @@ void UHealthSystem::TakeDamage(float dmg)
 {
 	if (!bIsInvulnerable)
 	{
-		if (dmg >= curHealth)
+		if (dmg >= curHealth && curHealth >0)
 		{
-			TriggerDeath();
 			curHealth = 0;
+			TriggerDeath();
 		}
 		else
 		{
 			curHealth -= dmg;
 		}
 	}
+}
+
+void UHealthSystem::Heal(float hlth)
+{
+	curHealth = curHealth + hlth > maxHealth? maxHealth: curHealth;
+
 }
 
 void UHealthSystem::TriggerDeath()
