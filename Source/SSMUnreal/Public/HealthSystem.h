@@ -48,6 +48,10 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void TakeDamage(float dmg);
 
+	// Taking Damage
+	UFUNCTION(BlueprintCallable)
+	void Heal(float hlth);
+
 	void TriggerDeath();
 
 	UFUNCTION(BlueprintPure)
