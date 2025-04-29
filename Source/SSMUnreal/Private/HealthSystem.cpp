@@ -48,6 +48,12 @@ void UHealthSystem::TakeDamage(float dmg)
 	}
 }
 
+void UHealthSystem::Heal(float hlth)
+{
+	curHealth = curHealth + hlth > maxHealth? maxHealth: curHealth;
+
+}
+
 void UHealthSystem::TriggerDeath()
 {
 	// Trigger the event
