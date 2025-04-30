@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{44aad182-6d77-4768-8675-93d9e4ae934d}">
 		<property name="assetPath">
-			<value>SFX/grunts_test1.wav</value>
+			<value>SFX/grunts_player.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>
