@@ -27,4 +27,7 @@ public:
 
 	UFUNCTION(BlueprintNativeEvent)
 	bool GetEngaged();
+
+	UFUNCTION(BlueprintNativeEvent)
+	bool GetAlive();
 };
