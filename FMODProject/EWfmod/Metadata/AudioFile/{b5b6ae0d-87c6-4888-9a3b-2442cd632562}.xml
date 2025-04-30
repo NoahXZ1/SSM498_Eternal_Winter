@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{b5b6ae0d-87c6-4888-9a3b-2442cd632562}">
+		<property name="assetPath">
+			<value>SFX/weapon3.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>1.4570521541950114</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{221bd733-b788-4a74-bd74-298c5bec6e36}</destination>
+		</relationship>
+	</object>
+</objects>
