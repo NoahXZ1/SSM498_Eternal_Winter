@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{c333c186-5d95-4ccf-ac22-99291c2fa4bc}">
 		<property name="assetPath">
-			<value>191291__seidhepriest__giantstep-1.wav</value>
+			<value>SFX/191291__seidhepriest__giantstep-1.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>96</value>
