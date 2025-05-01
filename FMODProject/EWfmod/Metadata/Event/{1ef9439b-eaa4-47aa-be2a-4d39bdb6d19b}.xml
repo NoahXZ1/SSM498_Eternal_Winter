@@ -61,7 +61,7 @@
 	<object class="MarkerTrack" id="{b82841c7-843b-416e-a791-4b5b1d5fad84}" />
 	<object class="GroupTrack" id="{90654a7b-4d8d-4641-b149-d78e10fdc5fb}">
 		<relationship name="modules">
-			<destination>{13bbb59d-69e9-4c3e-b0c3-d2bc86a4780f}</destination>
+			<destination>{47cb68be-6248-4e95-ab04-634a5d656ddd}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{0bad041d-5d57-4456-9d4d-4474a99801dd}</destination>
@@ -77,8 +77,8 @@
 	</object>
 	<object class="Timeline" id="{c6ef429c-9060-4745-9928-c7bcd9668a5f}">
 		<relationship name="modules">
-			<destination>{13bbb59d-69e9-4c3e-b0c3-d2bc86a4780f}</destination>
 			<destination>{1d7d4adc-d0fc-4da9-9fa3-74d61e55677f}</destination>
+			<destination>{47cb68be-6248-4e95-ab04-634a5d656ddd}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{f680552f-0b1e-400a-9a37-9bd7173d7a3e}">
@@ -98,17 +98,17 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{b23f4b13-fd4f-40a2-9717-e3fb33cefa5f}" />
-	<object class="SingleSound" id="{13bbb59d-69e9-4c3e-b0c3-d2bc86a4780f}">
+	<object class="SingleSound" id="{47cb68be-6248-4e95-ab04-634a5d656ddd}">
 		<property name="length">
-			<value>2.5172108843537413</value>
+			<value>0.93933333333333335</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{7675f373-acdf-4f23-9a55-9673cd50b957}</destination>
+			<destination>{117ecdbf-4b9e-47d7-9b0d-de7fbc66b9e1}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{0bad041d-5d57-4456-9d4d-4474a99801dd}">
 		<property name="volume">
-			<value>-15</value>
+			<value>3</value>
 		</property>
 		<property name="name">
 			<value>Audio 1</value>
@@ -124,8 +124,14 @@
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{1d7d4adc-d0fc-4da9-9fa3-74d61e55677f}">
+		<property name="start">
+			<value>0.45000000000000001</value>
+		</property>
 		<property name="length">
 			<value>1.5675208333333333</value>
+		</property>
+		<property name="volume">
+			<value>5</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{dfa5d1ac-149a-4d92-af5f-39810e126518}</destination>

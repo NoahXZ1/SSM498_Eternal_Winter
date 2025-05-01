@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{117ecdbf-4b9e-47d7-9b0d-de7fbc66b9e1}">
+		<property name="assetPath">
+			<value>561923__mattruthsound__match-strike-with-ignition-lighting-flame-spark-blaze-fiz-ignite_96khz_mono_zoomh4n_nt5.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>96</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.93933333333333335</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{221bd733-b788-4a74-bd74-298c5bec6e36}</destination>
+		</relationship>
+	</object>
+</objects>
