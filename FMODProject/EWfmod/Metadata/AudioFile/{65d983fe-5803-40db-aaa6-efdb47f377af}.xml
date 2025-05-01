@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{65d983fe-5803-40db-aaa6-efdb47f377af}">
 		<property name="assetPath">
-			<value>394438__inspectorj__bamboo-swing-a9.wav</value>
+			<value>SFX/394438__inspectorj__bamboo-swing-a9.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>
