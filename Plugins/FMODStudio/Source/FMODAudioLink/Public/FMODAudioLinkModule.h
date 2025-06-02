@@ -1,3 +1,21 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:c019100a0862705ecad161dccaf8deeaeee3c34fe6be8025a10eecb0fc9ef937
-size 425
+// Copyright (c), Firelight Technologies Pty, Ltd. 2025-2025.
+
+#include "Modules/ModuleInterface.h"
+#include "Modules/ModuleManager.h"
+
+#include "FMODAudioLinkFactory.h"
+
+class FFMODAudioLinkModule
+{
+public:
+    FFMODAudioLinkModule()
+    {
+        Factory = MakeUnique<FFMODAudioLinkFactory>();
+    }
+    ~FFMODAudioLinkModule()
+    {
+        Factory.Reset();
+    }
+private:
+    TUniquePtr<FFMODAudioLinkFactory> Factory;
+};

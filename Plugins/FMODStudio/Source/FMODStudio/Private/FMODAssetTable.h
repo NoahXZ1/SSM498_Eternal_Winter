@@ -1,3 +1,47 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:d5bd65bfb3371c55e86240835e8e2b120e40006e0982a62a5607c7d722162e4a
-size 1412
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+#include "UObject/GCObject.h"
+
+class UDataTable;
+class UFMODAsset;
+class UFMODBank;
+class UFMODBankLookup;
+
+class FFMODAssetTable : public FGCObject
+{
+public:
+    FFMODAssetTable();
+
+    //~ FGCObject
+    void AddReferencedObjects(FReferenceCollector& Collector) override;
+    virtual FString GetReferencerName() const override
+    {
+        return TEXT("FFMODAssetTable");
+    }
+
+    void Load();
+
+    FString GetBankPath(const UFMODBank &Bank) const;
+    FString GetMasterBankPath() const;
+    FString GetMasterStringsBankPath() const;
+    FString GetMasterAssetsBankPath() const;
+    void SetLocale(const FString &LocaleCode);
+    FString GetLocale() const;
+    void GetAllBankPaths(TArray<FString> &BankPaths, bool IncludeMasterBank) const;
+
+    UFMODAsset *GetAssetByStudioPath(const FString &InStudioPath) const;
+
+    static inline FString PrivateDataPath() { return FString(TEXT("PrivateIntegrationData/")); }
+    static inline FString BankLookupName()  { return FString(TEXT("BankLookup")); }
+    static inline FString AssetLookupName() { return FString(TEXT("AssetLookup")); }
+
+private:
+    FString GetBankPathByGuid(const FGuid& Guid) const;
+    FString GetLocalizedBankPath(const UDataTable* BankTable) const;
+
+    FString ActiveLocale;
+    TObjectPtr<UFMODBankLookup> BankLookup;
+    TObjectPtr<UDataTable> AssetLookup;
+};

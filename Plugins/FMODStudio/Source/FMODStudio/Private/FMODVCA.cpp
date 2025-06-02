@@ -1,3 +1,20 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:382363bfe805b669de0cdf482e0b8aa3db3211fdfac60c830b4f2ec0138985db
-size 517
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#include "FMODVCA.h"
+#include "FMODStudioModule.h"
+
+UFMODVCA::UFMODVCA(const FObjectInitializer &ObjectInitializer)
+    : Super(ObjectInitializer)
+{
+}
+
+/** Get tags to show in content view */
+void UFMODVCA::GetAssetRegistryTags(FAssetRegistryTagsContext Context) const
+{
+    Super::GetAssetRegistryTags(Context);
+}
+
+FString UFMODVCA::GetDesc()
+{
+    return FString::Printf(TEXT("VCA %s"), *AssetGuid.ToString(EGuidFormats::DigitsWithHyphensInBraces));
+}

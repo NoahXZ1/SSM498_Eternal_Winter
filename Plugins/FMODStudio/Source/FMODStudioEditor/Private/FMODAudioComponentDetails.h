@@ -1,3 +1,26 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:8c9b3a4500cc0ff2444ee72e53e1d87e0d2133b41eae3e55009e0088161ef057
-size 746
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+//#include "PropertyEditing.h"
+#include "PropertyCustomizationHelpers.h"
+#include "IDetailCustomization.h"
+
+class IDetailLayoutBuilder;
+
+class FFMODAudioComponentDetails : public IDetailCustomization
+{
+public:
+    /** Makes a new instance of this detail layout class for a specific detail view requesting it */
+    static TSharedRef<IDetailCustomization> MakeInstance();
+
+private:
+    /** IDetailCustomization interface */
+    virtual void CustomizeDetails(IDetailLayoutBuilder &DetailBuilder) override;
+
+    FReply OnEditSoundClicked();
+    FReply OnPlaySoundClicked();
+    FReply OnStopSoundClicked();
+
+    TWeakObjectPtr<class UFMODAudioComponent> AudioComponent;
+};

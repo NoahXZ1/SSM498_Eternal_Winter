@@ -1,3 +1,25 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:1b43f14056e9a93d072c5fedf2d962af741e8b0452d9448cad0f3f7c1d38c6f3
-size 683
+// Copyright (c), Firelight Technologies Pty, Ltd. 2025.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Misc/Attribute.h"
+#include "Input/Reply.h"
+#include "IDetailCustomization.h"
+#include "PropertyHandle.h"
+
+class IDetailLayoutBuilder;
+
+class FFMODSettingsCustomization : public IDetailCustomization
+{
+public:
+    // Makes a new instance of this detail layout class for a specific detail view requesting it
+    static TSharedRef<IDetailCustomization> MakeInstance();
+
+    // IDetailCustomization interface
+    virtual void CustomizeDetails(IDetailLayoutBuilder& DetailLayout) override;
+    // End of IDetailCustomization interface
+
+private:
+    FFMODSettingsCustomization();
+};

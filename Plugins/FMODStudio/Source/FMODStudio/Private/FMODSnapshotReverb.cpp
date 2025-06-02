@@ -1,3 +1,19 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:97f7e8beab4403643a56590eea18cde4aaf654c0fb94476525c3277597cb7420
-size 464
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#include "FMODSnapshotReverb.h"
+
+UFMODSnapshotReverb::UFMODSnapshotReverb(const FObjectInitializer &ObjectInitializer)
+    : Super(ObjectInitializer)
+{
+}
+
+bool UFMODSnapshotReverb::IsAsset() const
+{
+    return this != GetClass()->GetDefaultObject();
+}
+
+#if WITH_EDITORONLY_DATA
+void UFMODSnapshotReverb::PostEditChangeProperty(FPropertyChangedEvent &PropertyChangedEvent)
+{
+}
+#endif // EDITORONLY_DATA

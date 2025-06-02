@@ -1,3 +1,65 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:02b75ee434e745d929288d29a0d3d0d47b3ee8dd009ae02b29c9b3f151fcb053
-size 1954
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+using System.IO;
+
+namespace UnrealBuildTool.Rules
+{
+    public class FMODStudioEditor : ModuleRules
+    {
+    #if WITH_FORWARDED_MODULE_RULES_CTOR
+        public FMODStudioEditor(ReadOnlyTargetRules Target) : base(Target)
+    #else
+        public FMODStudioEditor(TargetInfo Target)
+    #endif
+        {
+            PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+            PrivatePCHHeaderFile = "Private/FMODStudioEditorPrivatePCH.h";
+
+            bUseUnity = false;
+
+            PrivateIncludePaths.AddRange(
+                new string[] {
+                    "FMODStudio/Private",
+                    "FMODStudio/Public/FMOD",
+                    Path.Combine(ModuleDirectory, "Classes")
+                }
+                );
+
+            PublicDependencyModuleNames.AddRange(
+                new string[]
+                {
+                    "Core",
+                    "CoreUObject",
+                    "DeveloperToolSettings",
+                    "Engine",
+                    "FMODStudio",
+                    "InputCore",
+                    "UnrealEd",
+                    "Sequencer"
+                }
+                );
+
+            PrivateDependencyModuleNames.AddRange(
+                new string[]
+                {
+                    "AssetRegistry",
+                    "AssetTools",
+                    "EditorStyle",
+                    "LevelEditor",
+                    "LevelSequence",
+                    "MainFrame",
+                    "MovieScene",
+                    "MovieSceneTracks",
+                    "MovieSceneTools",
+                    "PropertyEditor",
+                    "Settings",
+                    "Slate",
+                    "SlateCore",
+                    "Sockets",
+                    "SourceControl",
+                    "ToolMenus",
+                    "WorkspaceMenuStructure",
+                }
+                );
+        }
+    }
+}

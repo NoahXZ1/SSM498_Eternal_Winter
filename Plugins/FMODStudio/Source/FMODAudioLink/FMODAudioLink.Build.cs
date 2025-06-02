@@ -1,3 +1,20 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:095886138a5d94d8c4f773b9cb0e52a828037e716e25607987d11b88c58becc4
-size 521
+// Copyright (c), Firelight Technologies Pty, Ltd. 2025-2025.
+
+using UnrealBuildTool;
+using System.IO;
+
+public struct FMODAudioLink
+{
+    public static void Apply(UnrealBuildTool.Rules.FMODStudio FMODModule, ReadOnlyTargetRules Target)
+    {
+        FMODModule.AddModule("FMODAudioLink");
+        FMODModule.PrivateDependencyModuleNames.AddRange(
+            new string[]
+            {
+                "AudioLinkCore",
+                "AudioLinkEngine",
+                "SignalProcessing"
+            }
+        );
+    }
+}

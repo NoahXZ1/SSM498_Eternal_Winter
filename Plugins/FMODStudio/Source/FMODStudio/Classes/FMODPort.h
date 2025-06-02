@@ -1,3 +1,22 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:a5db8afd538e8cf5f7b3924ab6da1d3271191d60eb981b2b79a624287eeea325
-size 466
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+#include "FMODAsset.h"
+#include "FMODPort.generated.h"
+
+/**
+ * FMOD Port Asset.
+ */
+UCLASS()
+class FMODSTUDIO_API UFMODPort : public UFMODAsset
+{
+    GENERATED_UCLASS_BODY()
+
+private:
+    /** Get tags to show in content view */
+    virtual void GetAssetRegistryTags(FAssetRegistryTagsContext Context) const override;
+
+    /** Descriptive name */
+    virtual FString GetDesc() override;
+};

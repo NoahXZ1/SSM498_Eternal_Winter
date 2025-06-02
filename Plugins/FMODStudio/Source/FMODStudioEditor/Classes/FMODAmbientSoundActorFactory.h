@@ -1,3 +1,20 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:0a5aa0bb28f956606a18ad7987e368f68cc1864dceacb0e809045f13467fcdbf
-size 709
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+#include "ActorFactories/ActorFactory.h"
+#include "FMODAmbientSoundActorFactory.generated.h"
+
+/** FMOD Ambient Sound Actor Factory.
+*/
+UCLASS(MinimalAPI, config = Editor, collapsecategories, hidecategories = Object)
+class UFMODAmbientSoundActorFactory : public UActorFactory
+{
+    GENERATED_UCLASS_BODY()
+
+    // Begin UActorFactory Interface
+    virtual void PostSpawnActor(UObject *Asset, AActor *NewActor) override;
+    virtual bool CanCreateActorFrom(const FAssetData &AssetData, FText &OutErrorMsg) override;
+    virtual UObject *GetAssetFromActorInstance(AActor *ActorInstance) override;
+    // End UActorFactory Interface
+};

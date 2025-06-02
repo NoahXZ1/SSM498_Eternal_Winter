@@ -1,3 +1,15 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:8665259b301fe77422bbf9d21f734521af8c73f108486c946c93fdde655190e1
-size 369
+// Copyright (c), Firelight Technologies Pty, Ltd. 2025-2025.
+
+using UnrealBuildTool;
+using System;
+
+public struct FMODAudioLinkEditor
+{
+    public static void Apply(UnrealBuildTool.Rules.FMODStudio FMODModule, ReadOnlyTargetRules Target)
+    {
+        if (Target.bBuildEditor)
+        {
+            FMODModule.AddModule("FMODAudioLinkEditor", false);
+        }
+    }
+}

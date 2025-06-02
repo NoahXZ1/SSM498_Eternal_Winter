@@ -1,3 +1,23 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:9e4c5228ba54199e526a15be5d93ed046d7a842a9a505b8c0bc11bd2e763e809
-size 921
+// Copyright (c), Firelight Technologies Pty, Ltd. 2025-2025.
+
+#pragma once
+#include "FMODAudioLinkInputClient.h"
+
+#include "IAudioLink.h"
+#include "IBufferedAudioOutput.h"
+
+struct FFMODAudioLinkSourcePushed : IAudioLinkSourcePushed
+{
+    int32 SourceId = INDEX_NONE;
+    int32 NumFramesReceivedSoFar = INDEX_NONE;
+    FSharedBufferedOutputPtr ProducerSP;
+    FSharedFMODAudioLinkInputClientPtr ConsumerSP;
+    IAudioLinkFactory::FAudioLinkSourcePushedCreateArgs CreateArgs;
+
+    FFMODAudioLinkSourcePushed(const IAudioLinkFactory::FAudioLinkSourcePushedCreateArgs& InArgs, IAudioLinkFactory* InFactory);
+    virtual ~FFMODAudioLinkSourcePushed() override;
+    void OnNewBuffer(const FOnNewBufferParams& InArgs) override;
+    void OnSourceDone(const int32 InSourceId) override;
+    void OnSourceReleased(const int32 InSourceId) override;
+    void OnUpdateWorldState(const FOnUpdateWorldStateParams& InParams) override;
+};

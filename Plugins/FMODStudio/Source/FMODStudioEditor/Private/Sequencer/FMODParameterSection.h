@@ -1,3 +1,21 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:7ca8d6bfb9e324726023713b1085bfeb9bc35c8985f85142e46c0f1a5f766560
-size 541
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+#include "ISequencerSection.h"
+
+class UMovieSceneSection;
+
+/** A movie scene section for Event parameters. */
+class FFMODParameterSection : public FSequencerSection
+{
+public:
+    FFMODParameterSection(UMovieSceneSection &InSectionObject)
+        : FSequencerSection(InSectionObject)
+    {
+    }
+
+    // Begin ISequencerSection interface
+    virtual bool RequestDeleteKeyArea(const TArray<FName> &KeyAreaNamePath) override;
+    // End ISequencerSection interface
+};

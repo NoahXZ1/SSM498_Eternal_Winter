@@ -1,3 +1,9 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:9c3baf237ace1264fa9db55c69e6dac944db9a9b8efbe38872c83231380489f4
-size 269
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/NoExportTypes.h"
+#include "Components/SceneComponent.h"
+#include "Runtime/Launch/Resources/Version.h"
+
+DECLARE_LOG_CATEGORY_EXTERN(LogFMOD, Log, All);

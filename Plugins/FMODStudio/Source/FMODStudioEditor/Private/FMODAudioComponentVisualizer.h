@@ -1,3 +1,13 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:699b506de80bf16ee8253a11a08ef625c035a977623d999c6835553ce42da21c
-size 409
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+#include "ComponentVisualizer.h"
+
+class FFMODAudioComponentVisualizer : public FComponentVisualizer
+{
+public:
+    // Begin FComponentVisualizer interface
+    virtual void DrawVisualization(const UActorComponent *Component, const FSceneView *View, FPrimitiveDrawInterface *PDI) override;
+    // End FComponentVisualizer interface
+};

@@ -1,3 +1,20 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:41bde0cae5f04702dd802f4e99c1888363439075fb41eba87a1d5603d704f2eb
-size 517
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#include "FMODBus.h"
+#include "FMODStudioModule.h"
+
+UFMODBus::UFMODBus(const FObjectInitializer &ObjectInitializer)
+    : Super(ObjectInitializer)
+{
+}
+
+/** Get tags to show in content view */
+void UFMODBus::GetAssetRegistryTags(FAssetRegistryTagsContext Context) const
+{
+    Super::GetAssetRegistryTags(Context);
+}
+
+FString UFMODBus::GetDesc()
+{
+    return FString::Printf(TEXT("Bus %s"), *AssetGuid.ToString(EGuidFormats::DigitsWithHyphensInBraces));
+}

@@ -1,3 +1,30 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:f49e1f6b7ab5758d0a2addc9b16011833e53d80690f4e177521b154a6b39ca18
-size 928
+// Copyright (c), Firelight Technologies Pty, Ltd. 2025-2025.
+
+#pragma once
+
+#include "Factories/Factory.h"
+#include "AssetTypeActions_Base.h"
+#include "AssetToolsModule.h"
+
+#include "FMODAudioLinkSettingsFactory.generated.h"
+
+UCLASS(hidecategories = Object, MinimalAPI)
+class UFMODAudioLinkSettingsFactory : public UFactory
+{
+    GENERATED_UCLASS_BODY()
+
+    virtual UObject* FactoryCreateNew(UClass* Class, UObject* InParent, FName Name, EObjectFlags Flags, UObject* Context,
+        FFeedbackContext* Warn) override;
+
+    virtual uint32 GetMenuCategories() const override;
+};
+
+class FAssetTypeActions_FMODAudioLinkSettings : public FAssetTypeActions_Base
+{
+public:
+    virtual FText GetName() const override;
+    virtual FColor GetTypeColor() const override;
+    virtual const TArray<FText>& GetSubMenus() const override;
+    virtual UClass* GetSupportedClass() const override;
+    virtual uint32 GetCategories() override;
+};

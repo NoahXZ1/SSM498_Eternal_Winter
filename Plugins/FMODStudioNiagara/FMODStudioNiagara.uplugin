@@ -1,3 +1,32 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:6461ccd874a4854cb058092af95754b0d6109b4a00b43f5931a20e4c033dab5a
-size 699
+{
+    "FileVersion": 3,
+
+    "FriendlyName": "FMOD Studio Niagara Integration",
+    "Version" : 20307,
+    "VersionName" : "2.03.07",
+    "CreatedBy": "Firelight Technologies",
+    "CreatedByURL" : "http://fmod.com",
+    "Description" : "FMOD Studio with Niagara Integration.",
+    "Category": "Audio",
+
+    "CanContainContent": true,
+    "Installed": true,
+
+    "Modules": [
+        {
+            "Name": "FMODStudioNiagara",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ],
+    "Plugins": [
+        {
+            "Name": "FMODStudio",
+            "Enabled": true
+        },
+        {
+            "Name": "Niagara",
+            "Enabled": true
+        }
+    ]
+}

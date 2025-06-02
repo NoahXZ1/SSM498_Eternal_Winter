@@ -1,3 +1,19 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e0ac7fa39229190cd5159c11545c64e8f9e4e7dc411b9dcb6ab3be3ded4caf6d
-size 344
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+#include "FMODEvent.h"
+#include "FMODSnapshot.generated.h"
+
+/**
+ * FMOD Snapshot Asset.
+ */
+UCLASS()
+class FMODSTUDIO_API UFMODSnapshot : public UFMODEvent
+{
+    GENERATED_UCLASS_BODY()
+
+private:
+    /** Descriptive name */
+    virtual FString GetDesc() override;
+};

@@ -1,3 +1,36 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:d12f646b0a77230d2bd571b8affaa6c0d6cddde8ff03437943f2ed897015b8f3
-size 976
+// Copyright (c), Firelight Technologies Pty, Ltd. 2025-2025.
+
+#pragma once
+
+#include "IAudioLink.h"
+#include "AudioDevice.h"
+#include "IBufferedAudioOutput.h"
+#include "FMODAudioLinkInputClient.h"
+
+//* AudioLink Instance, a container holding shared pointers for lifetime management. */
+struct FFMODAudioLink : IAudioLink
+{
+    FSharedBufferedOutputPtr ProducerSP;
+
+    FSharedFMODAudioLinkInputClientPtr ConsumerSP;
+
+    FAudioDevice* AudioDevice;
+
+    FFMODAudioLink(const FSharedBufferedOutputPtr& InProducerSP, const FSharedFMODAudioLinkInputClientPtr& InConsumerSP, FAudioDevice* InAudioDevice = nullptr)
+        : ProducerSP(InProducerSP)
+        , ConsumerSP(InConsumerSP)
+        , AudioDevice(InAudioDevice)
+    {}
+
+    virtual ~FFMODAudioLink() override
+    {
+        if (ConsumerSP.IsValid())
+        {
+            ConsumerSP->Stop();
+        }
+        if (AudioDevice && ProducerSP.IsValid())
+        {
+            ProducerSP->Stop(AudioDevice);
+        }
+    }
+};

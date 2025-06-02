@@ -1,3 +1,28 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:942c1d72b937c3818b18a8be550b272710e52e5f47ed23a592bece01e0013301
-size 541
+{
+    "FileVersion" : 3,
+	
+	"FriendlyName" : "FMOD Studio Integration",
+	"Version" : 20307,
+	"VersionName" : "2.03.07",
+	"CreatedBy" : "Firelight Technologies",
+	"CreatedByURL" : "http://fmod.com",
+	"Description" : "FMOD Studio Integration.",
+	"Category" : "Audio",
+	"EnabledByDefault" : true,
+
+	"Modules": [
+		{
+			"Name": "FMODStudio",
+			"Type": "Runtime",
+			"LoadingPhase": "PreDefault"
+		},
+		{
+			"Name": "FMODStudioEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+
+	"CanContainContent" : true,
+	"Installed" : true
+}

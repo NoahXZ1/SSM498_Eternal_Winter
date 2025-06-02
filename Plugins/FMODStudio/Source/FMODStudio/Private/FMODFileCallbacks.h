@@ -1,3 +1,13 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:221fc22a0a4b22d2d5969c3d22f56df69b721613f032df70e9d3ab7b551a5213
-size 572
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+#include "fmod.hpp"
+#include "GenericPlatform/GenericPlatform.h"
+
+FMOD_RESULT F_CALL FMODLogCallback(FMOD_DEBUG_FLAGS flags, const char *file, int line, const char *func, const char *message);
+FMOD_RESULT F_CALL FMODErrorCallback(FMOD_SYSTEM *system, FMOD_SYSTEM_CALLBACK_TYPE type, void *commanddata1, void *commanddata2, void *userdata);
+
+void AcquireFMODFileSystem();
+void ReleaseFMODFileSystem();
+void AttachFMODFileSystem(FMOD::System *system, FGenericPlatformTypes::int32 fileBufferSize);

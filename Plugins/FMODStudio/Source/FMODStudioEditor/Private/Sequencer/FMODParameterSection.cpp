@@ -1,3 +1,25 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:3fa5dc39ebda75da5e5f9fd13f06876a3bc1bc0efa1ccf563b605728be12d701
-size 804
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#include "FMODParameterSection.h"
+#include "ISectionLayoutBuilder.h"
+#include "ScopedTransaction.h"
+#include "Sections/MovieSceneParameterSection.h"
+
+#define LOCTEXT_NAMESPACE "FMODParameterSection"
+
+bool FFMODParameterSection::RequestDeleteKeyArea(const TArray<FName> &KeyAreaNamePath)
+{
+    if (KeyAreaNamePath.Num() == 1)
+    {
+        const FScopedTransaction Transaction(LOCTEXT("DeleteEventParameter", "Delete event parameter"));
+        UMovieSceneParameterSection *ParameterSection = Cast<UMovieSceneParameterSection>(WeakSection.Get());
+        if (ParameterSection->TryModify())
+        {
+            return ParameterSection->RemoveScalarParameter(KeyAreaNamePath[0]);
+        }
+    }
+
+    return true;
+}
+
+#undef LOCTEXT_NAMESPACE

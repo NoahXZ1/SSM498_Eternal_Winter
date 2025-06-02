@@ -1,3 +1,30 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:f86f2a59e8009b7220f922b916485bd5579989692a3f907bcb0db28927025ad1
-size 1148
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/ObjectMacros.h"
+#include "Evaluation/MovieSceneEvalTemplate.h"
+#include "FMODEventControlSection.h"
+#include "FMODEventControlSectionTemplate.generated.h"
+
+USTRUCT()
+struct FFMODEventControlSectionTemplate : public FMovieSceneEvalTemplate
+{
+    GENERATED_BODY()
+
+    FFMODEventControlSectionTemplate() {}
+    FFMODEventControlSectionTemplate(const UFMODEventControlSection &Section);
+
+    UPROPERTY()
+    FFMODEventControlChannel ControlKeys;
+
+private:
+    virtual UScriptStruct &GetScriptStructImpl() const override { return *StaticStruct(); }
+    virtual void Setup(FPersistentEvaluationData &PersistentData, IMovieScenePlayer &Player) const override;
+    virtual void TearDown(FPersistentEvaluationData &PersistentData, IMovieScenePlayer &Player) const override;
+    virtual void Evaluate(const FMovieSceneEvaluationOperand &Operand, const FMovieSceneContext &Context,
+        const FPersistentEvaluationData &PersistentData, FMovieSceneExecutionTokens &ExecutionTokens) const override;
+
+    mutable bool IsEditorSequence;
+};

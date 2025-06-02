@@ -1,3 +1,31 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:d86d0f9d39a8d7c1d48eb6989fec1d9644d0ab27f6519f18dffedfeb1feb99eb
-size 1079
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+#include "Modules/ModuleManager.h"
+
+/**
+ * The public interface to this module
+ */
+class IFMODStudioEditorModule : public IModuleInterface
+{
+
+public:
+    /**
+	 * Singleton-like access to this module's interface.  This is just for convenience!
+	 * Beware of calling this during the shutdown phase, though.  Your module might have been unloaded already.
+	 *
+	 * @return Returns singleton instance, loading the module on demand if needed
+	 */
+    static inline IFMODStudioEditorModule &Get() { return FModuleManager::LoadModuleChecked<IFMODStudioEditorModule>("FMODStudioEditor"); }
+
+    /**
+	 * Checks to see if this module is loaded and ready.  It is only valid to call Get() if IsAvailable() returns true.
+	 *
+	 * @return True if the module is loaded and ready to use
+	 */
+    static inline bool IsAvailable() { return FModuleManager::Get().IsModuleLoaded("FMODStudioEditor"); }
+
+	/** This event is fired after all banks were reloaded */
+	virtual FSimpleMulticastDelegate &BanksReloadedEvent() = 0;
+};

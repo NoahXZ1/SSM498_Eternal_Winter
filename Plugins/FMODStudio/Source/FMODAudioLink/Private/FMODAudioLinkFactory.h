@@ -1,3 +1,26 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e8e22c55387b59b800a4058ea0cf1ab4238019fad93e29f0829b83911a981c12
-size 950
+// Copyright (c), Firelight Technologies Pty, Ltd. 2025-2025.
+
+#pragma once
+
+#include "FMODAudioLink.h"
+#include "IAudioLinkFactory.h"
+
+class FFMODAudioLinkFactory : public IAudioLinkFactory
+{
+public:
+    FFMODAudioLinkFactory() = default;
+    virtual ~FFMODAudioLinkFactory() override = default;
+
+    static FName GetFactoryNameStatic();
+    static bool bHasSubmix;
+
+protected:
+    /** Begin IAudioLinkFactory */
+    FName GetFactoryName() const override;
+    TSubclassOf<UAudioLinkSettingsAbstract> GetSettingsClass() const override;
+    TUniquePtr<IAudioLink> CreateSubmixAudioLink(const FAudioLinkSubmixCreateArgs&) override;
+    TUniquePtr<IAudioLink> CreateSourceAudioLink(const FAudioLinkSourceCreateArgs&) override;
+    FAudioLinkSourcePushedSharedPtr CreateSourcePushedAudioLink(const FAudioLinkSourcePushedCreateArgs&) override;
+    FAudioLinkSynchronizerSharedPtr CreateSynchronizerAudioLink() override;
+    /** End IAudioLinkFactory */
+};

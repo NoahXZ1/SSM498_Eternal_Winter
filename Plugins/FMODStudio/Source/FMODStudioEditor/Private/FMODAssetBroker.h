@@ -1,3 +1,39 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:7705e7a86dac7c637e515a8a49ea965c58f94cf86cd5d98a49ea6cc08f5e4a92
-size 1090
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#pragma once
+
+#include "ComponentAssetBroker.h"
+#include "FMODEvent.h"
+
+//////////////////////////////////////////////////////////////////////////
+// FFMODAssetBroker
+
+class FFMODAssetBroker : public IComponentAssetBroker
+{
+public:
+    UClass *GetSupportedAssetClass() override { return UFMODEvent::StaticClass(); }
+
+    virtual bool AssignAssetToComponent(UActorComponent *InComponent, UObject *InAsset) override
+    {
+        if (UFMODAudioComponent *AudioComp = Cast<UFMODAudioComponent>(InComponent))
+        {
+            UFMODEvent *Event = Cast<UFMODEvent>(InAsset);
+
+            if ((Event != NULL) || (InAsset == NULL))
+            {
+                AudioComp->Event = Event;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    virtual UObject *GetAssetFromComponent(UActorComponent *InComponent) override
+    {
+        if (UFMODAudioComponent *AudioComp = Cast<UFMODAudioComponent>(InComponent))
+        {
+            return AudioComp->Event;
+        }
+        return NULL;
+    }
+};

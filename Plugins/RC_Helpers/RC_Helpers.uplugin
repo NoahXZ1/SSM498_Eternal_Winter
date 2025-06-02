@@ -1,3 +1,24 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:ae96bf0a79a196446f083dfa63ff18e363d7eb18b8d8d8d9605fc40df7d2f75c
-size 490
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "RC_Helpers",
+	"Description": "My personal Unreal helpers and extensions.",
+	"Category": "Other",
+	"CreatedBy": "Ryan Chang",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "RC_Helpers",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

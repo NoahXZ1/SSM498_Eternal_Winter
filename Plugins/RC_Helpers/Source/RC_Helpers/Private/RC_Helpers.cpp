@@ -1,3 +1,20 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:2e3c6e408b8630a3e4742ff06021c2b414586ed640ae13946430400941610be6
-size 592
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#include "RC_Helpers.h"
+
+#define LOCTEXT_NAMESPACE "FRC_HelpersModule"
+
+void FRC_HelpersModule::StartupModule()
+{
+	// This code will execute after your module is loaded into memory; the exact timing is specified in the .uplugin file per-module
+}
+
+void FRC_HelpersModule::ShutdownModule()
+{
+	// This function may be called during shutdown to clean up your module.  For modules that support dynamic reloading,
+	// we call this function before unloading the module.
+}
+
+#undef LOCTEXT_NAMESPACE
+	
+IMPLEMENT_MODULE(FRC_HelpersModule, RC_Helpers)

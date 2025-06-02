@@ -1,3 +1,20 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:988e1f452fd89cdc4e00b49a3ab0d192902823d34ff86bf2053b5785503ac3e1
-size 523
+// Copyright (c), Firelight Technologies Pty, Ltd. 2012-2025.
+
+#include "FMODBank.h"
+#include "FMODStudioModule.h"
+
+UFMODBank::UFMODBank(const FObjectInitializer &ObjectInitializer)
+    : Super(ObjectInitializer)
+{
+}
+
+/** Get tags to show in content view */
+void UFMODBank::GetAssetRegistryTags(FAssetRegistryTagsContext Context) const
+{
+    Super::GetAssetRegistryTags(Context);
+}
+
+FString UFMODBank::GetDesc()
+{
+    return FString::Printf(TEXT("Bank %s"), *AssetGuid.ToString(EGuidFormats::DigitsWithHyphensInBraces));
+}
